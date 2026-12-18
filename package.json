@@ -1,0 +1,37 @@
+{
+  "name": "warmlink",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node test/verify.mjs",
+    "browser": "node test/browser.cjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.1192.0",
+    "@aws-sdk/client-dynamodb": "^3.900.0",
+    "@aws-sdk/client-geo-routes": "^3.1192.0",
+    "@aws-sdk/client-sns": "^3.1192.0",
+    "@aws-sdk/lib-dynamodb": "^3.900.0",
+    "@fontsource-variable/dm-sans": "^5.2.6",
+    "@fontsource-variable/manrope": "^5.2.6",
+    "@huggingface/transformers": "^3.8.1",
+    "jsqr": "^1.4.0",
+    "leaflet": "1.9.4",
+    "lucide-react": "^1.94.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "vite": "^7.3.0"
+  }
+}

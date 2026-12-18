@@ -1,0 +1,124 @@
+.portal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+  background: #fffdf8;
+  padding: 0;
+}
+.portal aside {
+  background:
+    linear-gradient(0deg, #072d2be8, transparent 60%, #092d2b99),
+    url("/shift.webp") left center/max(200%, 150vh) auto;
+  background-color: #183b36;
+  color: white;
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.portal aside .brand {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.portal aside p {
+  color: #fff;
+  max-width: 390px;
+  font-size: 18px;
+}
+.portal aside h1 {
+  font-size: clamp(36px, 4vw, 64px);
+  line-height: 1.13;
+}
+.portal section {
+  display: grid;
+  place-items: center;
+  padding: 38px 18px;
+}
+.loginbox {
+  width: min(390px, 100%);
+  min-width: 0;
+}
+.loginbox h1 {
+  margin: 14px 0 24px;
+}
+.loginbox .tag,
+.loginlinks,
+.loginbox a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+}
+.loginlinks {
+  justify-content: space-between;
+  width: 100%;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.loginbox a,
+.authlink {
+  color: var(--green);
+  font-weight: 750;
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+.authlink {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.loginbox hr,
+dialog hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+.review {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+  overflow-wrap: anywhere;
+}
+.review select {
+  width: 100%;
+  margin-top: 10px;
+}
+.loginbox input {
+  min-width: 0;
+  width: 100%;
+}
+.email-warning {
+  color: #904711;
+  overflow-wrap: anywhere;
+  padding: 8px;
+  background: #fff3dc;
+  border-radius: 10px;
+}
+.email-warning .authlink {
+  white-space: normal;
+  word-break: break-word;
+  max-width: 100%;
+}
+.loginbox .notice {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .portal {
+    display: block;
+  }
+  .portal aside {
+    min-height: 160px;
+    background-position: left 35%;
+    padding: 22px;
+  }
+  .portal aside h1 {
+    font-size: 23px;
+    margin-top: 22px;
+  }
+  .portal aside p {
+    display: none;
+  }
+  .portal section {
+    padding-top: 26px;
+  }
+}

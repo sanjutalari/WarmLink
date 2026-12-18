@@ -1,0 +1,178 @@
+[
+  [
+    "alert",
+    7,
+    "THE PROBLEM",
+    "Both vans.|One shelter.",
+    "A delivery changes while the drivers are already on the road.",
+    "Two volunteers are driving to the same shelter. Halfway there, another group delivers forty blankets. Who tells the drivers?"
+  ],
+  [
+    "login",
+    6,
+    "WARMLINK",
+    "One shared|record.",
+    "A winter relief simulation in Delhi",
+    "This is WarmLink. Let’s follow a hundred blankets through one winter shift in Delhi."
+  ],
+  [
+    "join",
+    8,
+    "TEAM ACCESS",
+    "Verify once.|Keep access.",
+    "Owner approval stays through routine sign-outs.",
+    "Verify your email. The owner approves your role once. Sign out and come back tomorrow without waiting again."
+  ],
+  [
+    "admin",
+    7,
+    "OWNER & REVIEWERS",
+    "Who can|approve?",
+    "The owner decides. Sub-admins can inspect activity.",
+    "The owner invites teammates and appoints reviewers. Reviewers see the records. Only the owner grants access."
+  ],
+  [
+    "need",
+    8,
+    "THE REQUEST",
+    "140 needed.|100 in stock.",
+    "Park needs 100. Station needs 40.",
+    "Park needs a hundred blankets first. Station needs forty. Our depot has only a hundred, so we start with Park."
+  ],
+  [
+    "assign",
+    7,
+    "COORDINATOR",
+    "Two loads.|One plan.",
+    "Maya can carry 40. Dev can carry 60.",
+    "The coordinator checks capacity. Maya can carry forty and Dev can carry sixty. Both go to Park."
+  ],
+  [
+    "ai",
+    8,
+    "WARMLINK GUIDE",
+    "Ask the|Guide.",
+    "Optional Qwen chat runs on the device.",
+    "How much can Maya carry? The Guide answers from the current shift. Its optional language model runs on this device."
+  ],
+  [
+    "maya",
+    5,
+    "VOLUNTEER 01",
+    "Maya takes|40 blankets.",
+    "Assigned stock stays separate from receipts.",
+    "Maya checks her forty blankets at the collection desk."
+  ],
+  [
+    "dev",
+    5,
+    "VOLUNTEER 02",
+    "Dev takes|60 blankets.",
+    "Both loads are now in transit.",
+    "Dev collects sixty. Neither pickup counts as a completed delivery."
+  ],
+  [
+    "park",
+    7,
+    "ORIGINAL ROUTE",
+    "Heading|to Park.",
+    "Google Maps • Sample depot and destination",
+    "Both maps show Park. On real trips, volunteers can choose to refresh their route using GPS."
+  ],
+  [
+    "partner",
+    8,
+    "SHELTER STAFF",
+    "40 arrive|early.",
+    "A partner delivery changes the remaining need.",
+    "Here's the change. Staff at Park count forty blankets from a partner. They record the delivery while our volunteers are travelling."
+  ],
+  [
+    "alert",
+    8,
+    "ROUTE ALERT",
+    "Stop safely.|Review first.",
+    "Dev can cover Park’s remaining 60.",
+    "WarmLink spots the overlap. Dev alone can cover Park’s remaining sixty. Maya sees an alert and stops safely to review."
+  ],
+  [
+    "why",
+    8,
+    "THE DECISION",
+    "Why move|all 40?",
+    "Station’s gap matches Maya’s entire load.",
+    "Why reroute? Station needs exactly forty. Maya can decline if the trip is unsafe. This time she accepts."
+  ],
+  [
+    "station",
+    6,
+    "UPDATED ROUTE",
+    "Maya goes|to Station.",
+    "Dev keeps the original destination.",
+    "Maya’s map switches to Station. Dev continues to Park. Neither needs to return to the depot."
+  ],
+  [
+    "desks",
+    7,
+    "TWO RECEIVING DESKS",
+    "Check the|right door.",
+    "Each desk has its own one-use QR.",
+    "Our fourth teammate plays both receiving desks. Each shelter displays its own check-in code."
+  ],
+  [
+    "scan",
+    7,
+    "VOLUNTEER CHECK-IN",
+    "Scan.|Then count.",
+    "A QR verifies the stop. Staff confirm the quantity.",
+    "Maya scans Station’s code. That verifies the stop. Watch the delivery total. It hasn’t changed yet."
+  ],
+  [
+    "countMaya",
+    6,
+    "STATION SHELTER",
+    "40 counted.|40 received.",
+    "Station’s staff confirm the handoff.",
+    "Station staff count forty blankets and confirm Maya’s receipt. Now the total changes."
+  ],
+  [
+    "countDev",
+    6,
+    "PARK SHELTER",
+    "60 more|at Park.",
+    "60 team blankets + 40 partner blankets",
+    "Park confirms Dev’s sixty. With the partner’s forty, Park has all one hundred."
+  ],
+  [
+    "audit",
+    7,
+    "ADMIN AUDIT",
+    "Who made|the call?",
+    "The audit separates proposals from decisions.",
+    "A reviewer can trace the Guide’s proposal, Maya’s decision and the shelter’s receipt."
+  ],
+  [
+    "proof",
+    11,
+    "LIVE AWS CHECK",
+    "Read it|back.",
+    "Lambda • DynamoDB • EventBridge",
+    "Here’s the live AWS check. Lambda reads our room from DynamoDB. Its saved version matches this screen. EventBridge separately checks operational teams every five minutes."
+  ],
+  [
+    "receipt",
+    8,
+    "MEASURED IN THIS RUN",
+    "60 → 100",
+    "Useful team blankets after the partner delivery",
+    "Without rerouting, only sixty team blankets would have met a remaining need. The two receipts show a hundred, using the same stock."
+  ],
+  [
+    "impact",
+    6,
+    "WARMLINK",
+    "40 redirected.|Both covered.",
+    "Try the four-person relay • Link in the description",
+    "One update. Forty blankets redirected. Two shelters covered. Try the four-person relay yourself."
+  ]
+]

@@ -1,0 +1,43 @@
+Two volunteers are driving to the same shelter. Halfway there, another group delivers forty blankets. Who tells the drivers?
+
+This is WarmLink. Let’s follow a hundred blankets through one winter shift in Delhi.
+
+Verify your email. The owner approves your role once. Sign out and come back tomorrow without waiting again.
+
+The owner invites teammates and appoints reviewers. Reviewers see the records. Only the owner grants access.
+
+Park needs a hundred blankets first. Station needs forty. Our depot has only a hundred, so we start with Park.
+
+The coordinator checks capacity. Maya can carry forty and Dev can carry sixty. Both go to Park.
+
+How much can Maya carry? The Guide answers from the current shift. Its optional language model runs on this device.
+
+Maya checks her forty blankets at the collection desk.
+
+Dev collects sixty. Neither pickup counts as a completed delivery.
+
+Both maps show Park. On real trips, volunteers can choose to refresh their route using GPS.
+
+Here's the change. Staff at Park count forty blankets from a partner. They record the delivery while our volunteers are travelling.
+
+WarmLink spots the overlap. Dev alone can cover Park’s remaining sixty. Maya sees an alert and stops safely to review.
+
+Why reroute? Station needs exactly forty. Maya can decline if the trip is unsafe. This time she accepts.
+
+Maya’s map switches to Station. Dev continues to Park. Neither needs to return to the depot.
+
+Our fourth teammate plays both receiving desks. Each shelter displays its own check-in code.
+
+Maya scans Station’s code. That verifies the stop. Watch the delivery total. It hasn’t changed yet.
+
+Station staff count forty blankets and confirm Maya’s receipt. Now the total changes.
+
+Park confirms Dev’s sixty. With the partner’s forty, Park has all one hundred.
+
+A reviewer can trace the Guide’s proposal, Maya’s decision and the shelter’s receipt.
+
+Here’s the live AWS check. Lambda reads our room from DynamoDB. Its saved version matches this screen. EventBridge separately checks operational teams every five minutes.
+
+Without rerouting, only sixty team blankets would have met a remaining need. The two receipts show a hundred, using the same stock.
+
+One update. Forty blankets redirected. Two shelters covered. Try the four-person relay yourself.

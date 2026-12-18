@@ -1,0 +1,183 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: WarmLink single-region team workspace
+Parameters:
+  ReleaseBucket:
+    Type: String
+  ReleaseKey:
+    Type: String
+  InitialCoordinator:
+    Type: String
+    NoEcho: true
+  Traffic:
+    Type: String
+    Default: 'off'
+    AllowedValues: ['off','on']
+  TextAlerts:
+    Type: String
+    Default: 'off'
+    AllowedValues: ['off','on']
+Conditions:
+  UseTraffic: !Equals [!Ref Traffic, 'on']
+  UseAlerts: !Equals [!Ref TextAlerts, 'on']
+Resources:
+  OwnerAlerts:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: WarmLink
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref InitialCoordinator
+  Data:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 10
+        WriteCapacityUnits: 12
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      TimeToLiveSpecification: { AttributeName: expiresAt, Enabled: true }
+  Users:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      UserPoolTier: LITE
+      UsernameAttributes: [email]
+      UsernameConfiguration: { CaseSensitive: false }
+      AutoVerifiedAttributes: [email]
+      UserAttributeUpdateSettings:
+        AttributesRequireVerificationBeforeUpdate: [email]
+      AdminCreateUserConfig: { AllowAdminCreateUserOnly: false }
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - { Name: verified_email, Priority: 1 }
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 12
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+      VerificationMessageTemplate:
+        DefaultEmailOption: CONFIRM_WITH_CODE
+        EmailSubject: Verify your WarmLink account
+        EmailMessage: 'Enter {####} in WarmLink to verify your email. Do not share this code.'
+  Client:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref Users
+      GenerateSecret: false
+      ExplicitAuthFlows: [ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      AccessTokenValidity: 60
+      TokenValidityUnits: { AccessToken: minutes }
+      ReadAttributes: [email, email_verified]
+      WriteAttributes: [email]
+  Runtime:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: WorkspaceOnly
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: sns:Publish
+                Resource: !Ref OwnerAlerts
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:Query, dynamodb:PutItem, dynamodb:ConditionCheckItem]
+                Resource: !GetAtt Data.Arn
+              - !If
+                - UseTraffic
+                - Effect: Allow
+                  Action: geo-routes:CalculateRoutes
+                  Resource: !Sub 'arn:${AWS::Partition}:geo-routes:${AWS::Region}::provider/default'
+                - !Ref AWS::NoValue
+              - !If
+                - UseAlerts
+                - Effect: Allow
+                  Action: sns:Publish
+                  Resource: !Sub 'arn:${AWS::Partition}:sns:${AWS::Region}:${AWS::AccountId}:${AWS::StackName}-route-*'
+                - !Ref AWS::NoValue
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt Logs.Arn
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-site'
+      RetentionInDays: 3
+  Site:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-site'
+      Handler: index.handler
+      Role: !GetAtt Runtime.Arn
+      Runtime: nodejs24.x
+      Timeout: 15
+      MemorySize: 256
+      Environment:
+        Variables:
+          WL_TRAFFIC: !Ref Traffic
+          WL_SMS_PREFIX: !If [UseAlerts, !Sub 'arn:${AWS::Partition}:sns:${AWS::Region}:${AWS::AccountId}:${AWS::StackName}-route-', '']
+          WL_TABLE: !Ref Data
+          WL_CLIENT: !Ref Client
+          WL_COORDINATOR: !Ref InitialCoordinator
+          WL_OWNER_TOPIC: !Ref OwnerAlerts
+          WL_GOVERNED: 'on'
+      Code:
+        S3Bucket: !Ref ReleaseBucket
+        S3Key: !Ref ReleaseKey
+  GuideReview:
+    Type: AWS::Events::Rule
+    Properties:
+      ScheduleExpression: rate(5 minutes)
+      State: ENABLED
+      Targets:
+        - Id: Guide
+          Arn: !GetAtt Site.Arn
+  AllowGuideReview:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref Site
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt GuideReview.Arn
+  Endpoint:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt Site.Arn
+      AuthType: NONE
+  PublicUrl:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunctionUrl
+      FunctionName: !Ref Site
+      Principal: '*'
+      FunctionUrlAuthType: NONE
+  PublicInvoke:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref Site
+      Principal: '*'
+      InvokedViaFunctionUrl: true
+Outputs:
+  Address:
+    Value: !GetAtt Endpoint.FunctionUrl
+  HandlerName:
+    Value: !Ref Site

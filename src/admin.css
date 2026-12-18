@@ -1,0 +1,172 @@
+.ad-root {
+  padding-bottom: 50px;
+  color: #18352d;
+  overflow-wrap: anywhere;
+}
+.ad-root .wrap {
+  max-width: 1180px;
+}
+.ad-root .top {
+  padding: 16px 0;
+  margin-bottom: 26px;
+}
+.ad-root .top a {
+  color: white;
+}
+.ad-line,
+.ad-invite form,
+.ad-root .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.ad-root small,
+.push-card small {
+  display: block;
+  color: #516b61;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ad-root small svg,
+.push-card svg {
+  vertical-align: middle;
+}
+.ad-summary,
+.ad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+.ad-summary button {
+  min-height: 74px;
+  justify-content: flex-start;
+  color: #125142;
+  flex-wrap: wrap;
+}
+.ad-summary strong {
+  font-size: 24px;
+}
+.ad-grid {
+  grid-template-columns: 1.26fr 1fr;
+  align-items: start;
+}
+.ad-grid > div,
+.ad-grid input,
+.ad-grid select {
+  min-width: 0;
+  max-width: 100%;
+}
+.ad-grid section,
+.push-card {
+  background: white;
+  border: 1px solid #d8e3dd;
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 14px;
+}
+.ad-grid section p {
+  line-height: 1.5;
+  margin: 5px 0 12px;
+}
+.ad-grid article,
+.ad-invite {
+  padding: 15px 0;
+  border-top: 1px solid #e3eae6;
+}
+.ad-grid h2 {
+  margin-bottom: 12px;
+}
+.ad-grid h3 {
+  font-size: 16px;
+  margin: 4px 0;
+}
+.ad-grid article div {
+  font-size: 14px;
+}
+.ad-grid article p,
+.ad-invite p {
+  font-size: 14px;
+  color: #406756;
+}
+.ad-invite form,
+.ad-grid .ad-line {
+  margin-bottom: 12px;
+}
+.ad-grid select {
+  background: white;
+  min-height: 42px;
+  border: 1px solid #dae4df;
+  padding: 5px;
+  border-radius: 10px;
+}
+.ad-grid input {
+  flex: 1;
+  min-width: 150px;
+}
+.ad-grid .review {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr;
+}
+.ad-grid .review > * {
+  min-width: 0;
+}
+.ad-grid .actions {
+  justify-content: flex-start;
+}
+.ad-grid header {
+  display: flex;
+  flex-wrap: wrap;
+}
+.push-card {
+  padding: 14px 18px;
+}
+.push-card summary,
+.conversation summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #0a5e4d;
+}
+.push-card small,
+.guide-ask small {
+  margin-top: 10px;
+}
+.chat-reply,
+.conversation {
+  background: white;
+  color: #20473b;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.conversation {
+  max-height: 200px;
+  overflow: auto;
+}
+@media (max-width: 790px) {
+  .ad-summary {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+  .ad-grid {
+    display: block;
+  }
+  .ad-summary button {
+    padding: 10px;
+    min-height: 60px;
+  }
+  .ad-grid section {
+    padding: 15px;
+  }
+  .ad-root h1 {
+    font-size: 29px;
+  }
+  .ad-grid .ad-line input {
+    width: 100%;
+  }
+}

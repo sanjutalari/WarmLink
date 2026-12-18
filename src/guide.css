@@ -1,0 +1,158 @@
+.guide {
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  border: 1px solid #b8d7cb;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #e2f4ec, #f7fcf9);
+  color: var(--dark);
+  overflow-wrap: anywhere;
+}
+.guide-alert {
+  border-color: #ecc99a;
+  background: linear-gradient(110deg, #fff0d9, #fffaf1);
+}
+.guide-line,
+.guide-controls,
+.guide-chips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.guide-line {
+  gap: 14px;
+}
+.guide-mark {
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--green);
+  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+}
+.guide-alert .guide-mark {
+  background: #9c521c;
+}
+.guide-title {
+  flex: 1;
+  min-width: 135px;
+}
+.guide-title span {
+  display: block;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #346858;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+.guide-alert .guide-title span {
+  color: #834419;
+}
+.guide strong {
+  font: 800 17px/1.4 var(--head);
+}
+.guide-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  padding-top: 16px;
+  margin-top: 14px;
+  border-top: 1px solid #16453923;
+}
+.guide-copy p {
+  font-weight: 450;
+  margin: 5px 0 12px;
+  line-height: 1.55;
+  color: #294e44;
+}
+.guide-ask form {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0;
+}
+.guide-ask input {
+  width: 100%;
+  min-width: 0;
+  border-radius: 10px;
+  border: 1px solid #aac7bc;
+  padding: 9px 12px;
+  font-size: 16px;
+}
+.guide-chips {
+  gap: 6px;
+}
+.guide-chips button {
+  font-size: 13px;
+  border-radius: 24px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-color: #aacabd;
+}
+.guide-chips button[aria-pressed="true"] {
+  background: #18473b;
+  color: white;
+}
+.guide small {
+  display: block;
+  color: #4d645d;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+[id^="guide-"] {
+  scroll-margin: 85px;
+}
+[id^="guide-"]:focus {
+  outline: 3px solid #c97526;
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+.wl-roads .wl-actions a {
+  background: white;
+  color: #115846;
+  border: 1px solid #a5caba;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  text-decoration: none;
+}
+.wl-roads .wl-actions {
+  margin: 10px 0;
+}
+@media (max-width: 740px) {
+  .guide-body {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .guide {
+    padding: 13px;
+  }
+  .guide-controls {
+    width: 100%;
+    gap: 8px;
+  }
+  .guide-controls button {
+    padding: 6px 10px;
+    flex: 1;
+    font-size: 13px;
+  }
+  .guide-line {
+    gap: 10px;
+  }
+  .guide-title {
+    min-width: 0;
+  }
+  .guide strong {
+    font-size: 16px;
+  }
+}
+.wl-demo + div > .guide {
+  margin-top: 14px;
+}
+.wl-network .wl-count-warning {
+  color: #863d14;
+  padding: 10px;
+  background: #fff1dd;
+  border-radius: 9px;
+}

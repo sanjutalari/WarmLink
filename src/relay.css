@@ -1,0 +1,362 @@
+.rl {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top right, #dfede6, transparent 55%), #f6f7f3;
+  padding-bottom: 48px;
+}
+.rl .guide-alert {
+  position: sticky;
+  top: 6px;
+  z-index: 5;
+  box-shadow: 0 4px 20px #6f471224;
+}
+.rl .guide-alert:has(.guide-body) {
+  position: static;
+}
+.rl-wrap {
+  width: min(1060px, 92%);
+  margin: auto;
+}
+.rl .evidence h2 {
+  margin-top: 6px;
+  font-size: 21px;
+}
+.rl .evidence .rl-site {
+  border-left: 3px solid #e9bb68;
+  padding-left: 14px;
+}
+.rl .evidence .rl-site p {
+  margin: 4px 0;
+}
+.rl .evidence small {
+  line-height: 1.5;
+}
+.rl a {
+  color: var(--green);
+  font-weight: 700;
+}
+.rl-row,
+.rl-title,
+.rl-top a,
+.rl-title small,
+.rl-share summary,
+.rl-tabs a,
+.rl-driver,
+.rl-win,
+.rl-log {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rl-row,
+.rl-title {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.rl-top {
+  background: #0e382f;
+  color: white;
+  padding: 16px 0;
+}
+.rl-top a {
+  color: white;
+  font: 800 21px var(--head);
+  text-decoration: none;
+}
+.rl-share {
+  position: relative;
+  z-index: 12;
+}
+.rl-share summary,
+.rl-notes summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.rl-share summary {
+  padding: 10px 14px;
+  background: #245043;
+  border-radius: 12px;
+}
+.rl-share > div {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  display: grid;
+  gap: 10px;
+  background: white;
+  padding: 20px;
+  color: var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px #112a2444;
+  width: min(340px, 90vw);
+}
+.rl-share svg {
+  margin: auto;
+}
+.rl input,
+.rl select {
+  min-width: 0;
+  border-radius: 10px;
+  min-height: 42px;
+}
+.rl-title {
+  margin: 28px 0 20px;
+}
+.rl-title small,
+.rl-eyebrow {
+  font-weight: 800;
+  color: #35685d;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.rl-title h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15;
+}
+.rl-tabs,
+.rl-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.rl-tabs {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 5px;
+}
+.rl-tabs a {
+  border-radius: 11px;
+  justify-content: center;
+  text-decoration: none;
+  min-height: 44px;
+}
+.rl-tabs a[aria-current] {
+  background: #103f35;
+  color: #fff;
+}
+.rl-steps {
+  grid-template-columns: repeat(5, 1fr);
+  margin: 22px 0;
+}
+.rl-steps span {
+  border-top: 4px solid #dce4de;
+  padding-top: 6px;
+  font-size: 13px;
+  color: #596b66;
+}
+.rl-steps [data-on="true"] {
+  border-color: #178467;
+  color: #115241;
+  font-weight: 800;
+}
+.rl-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+}
+.rl-grid > div {
+  min-width: 0;
+}
+.rl-box,
+.rl-win,
+.rl-notes {
+  padding: 24px;
+  background: white;
+  border: 1px solid #dfe7de;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 20px #19392f06;
+}
+.rl-box h2 {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+  margin: 6px 0 16px;
+}
+.rl-box fieldset {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border: 0;
+}
+.rl-box p,
+.rl-share p,
+.rl-notes p,
+.rl-win {
+  line-height: 1.55;
+}
+.rl-box p,
+.rl-share p {
+  color: #455b55;
+}
+.rl-driver {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rl-driver span {
+  display: grid;
+  place-items: center;
+  background: #e9f3ed;
+  color: var(--green);
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.rl-driver b {
+  margin-left: auto;
+  font-size: 13px;
+}
+.rl-box small:not(.rl-eyebrow) {
+  font-size: 13px;
+  color: #536b63;
+  display: block;
+  margin-top: 5px;
+}
+.rl-box form {
+  margin: 14px 0;
+}
+.rl-box form input {
+  width: 125px;
+  flex: 1;
+}
+.rl-box .wl-tool {
+  margin-bottom: 10px;
+}
+.rl-alert {
+  padding: 16px;
+  background: #fff1d8;
+  border: 1px solid #f1c57c;
+  border-radius: 14px;
+  color: #7c400a;
+}
+.rl-desk {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.rl-desk .wl-ticket {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.rl-desk .wl-ticket strong {
+  display: block;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+.rl-total {
+  margin: 12px 0;
+  font-weight: 600;
+}
+.rl-total b {
+  font: 800 32px var(--head);
+  color: var(--green);
+}
+.rl-site {
+  margin-top: 18px;
+}
+.rl-meter {
+  display: flex;
+  height: 10px;
+  background: #eaf0eb;
+  overflow: hidden;
+  border-radius: 8px;
+  margin: 9px 0 6px;
+}
+.rl-meter span,
+.rl-meter i {
+  flex: none;
+  transition: width 0.4s;
+  background: #0a7659;
+}
+.rl-meter i {
+  background: repeating-linear-gradient(115deg, #f3c574 0 5px, #ffdd9d 5px 8px);
+}
+.rl-log {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  align-items: baseline;
+  font-size: 14px;
+}
+.rl-log time {
+  font-size: 12px;
+  color: var(--mute);
+}
+.rl-log:first-of-type {
+  font-weight: 700;
+  color: var(--green);
+}
+.rl-log:last-of-type {
+  border: none;
+  padding-bottom: 0;
+}
+.rl-notes {
+  padding: 17px 22px;
+}
+.rl-foot {
+  text-align: center;
+  font-size: 13px;
+  color: var(--mute);
+}
+.rl-win {
+  background: #103f35;
+  color: white;
+}
+.rl-win svg {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  color: #a3f3cd;
+}
+.rl-win h2 {
+  color: #fff;
+}
+@media (max-width: 740px) {
+  .rl-grid {
+    display: block;
+  }
+  .rl-tabs a {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    padding: 6px 1px;
+  }
+  .rl-box {
+    padding: 17px;
+  }
+  .rl-title {
+    margin: 18px 0;
+  }
+  .rl-title small {
+    letter-spacing: 0.4px;
+    font-size: 10px;
+  }
+  .rl-title a {
+    font-size: 12px;
+  }
+  .rl-steps {
+    margin: 15px 0;
+  }
+  .rl-steps span {
+    font-size: 12px;
+  }
+  .rl-box h2 {
+    font-size: 20px;
+  }
+  .rl-win {
+    display: block;
+  }
+  .rl-share summary {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .rl-top a {
+    font-size: 18px;
+  }
+  .rl-tabs {
+    grid-template-columns: 1.25fr 1fr 1fr 1fr;
+  }
+}
