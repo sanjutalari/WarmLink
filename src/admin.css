@@ -1,31 +1,25 @@
 .ad-root {
-  padding-bottom: 50px;
-  color: #18352d;
+  padding-bottom: 56px;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 .ad-root .wrap {
   max-width: 1180px;
-}
-.ad-root .top {
-  padding: 16px 0;
-  margin-bottom: 26px;
-}
-.ad-root .top a {
-  color: white;
+  padding-top: 24px;
 }
 .ad-line,
 .ad-invite form,
 .ad-root .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
   justify-content: space-between;
 }
 .ad-root small,
 .push-card small {
   display: block;
-  color: #516b61;
+  color: var(--mute);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -37,17 +31,37 @@
 .ad-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
+  gap: 16px;
   margin: 20px 0;
 }
 .ad-summary button {
-  min-height: 74px;
+  min-height: 76px;
   justify-content: flex-start;
-  color: #125142;
+  background: var(--surface);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: var(--green);
   flex-wrap: wrap;
+  padding: 16px;
+  transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+[data-theme="dark"] .ad-summary button {
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.ad-summary button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-pop), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+[data-theme="dark"] .ad-summary button:hover:not(:disabled) {
+  box-shadow: var(--shadow-pop), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 .ad-summary strong {
-  font-size: 24px;
+  font: 600 26px var(--head);
+  color: var(--ink);
 }
 .ad-grid {
   grid-template-columns: 1.26fr 1fr;
@@ -61,20 +75,27 @@
 }
 .ad-grid section,
 .push-card {
-  background: white;
-  border: 1px solid #d8e3dd;
-  padding: 20px;
-  border-radius: 18px;
-  margin-bottom: 14px;
+  background: var(--surface);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+}
+[data-theme="dark"] .ad-grid section,
+[data-theme="dark"] .push-card {
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .ad-grid section p {
-  line-height: 1.5;
-  margin: 5px 0 12px;
+  line-height: 1.55;
+  margin: 4px 0 12px;
 }
 .ad-grid article,
 .ad-invite {
-  padding: 15px 0;
-  border-top: 1px solid #e3eae6;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
 }
 .ad-grid h2 {
   margin-bottom: 12px;
@@ -89,18 +110,19 @@
 .ad-grid article p,
 .ad-invite p {
   font-size: 14px;
-  color: #406756;
+  color: var(--ink-soft);
 }
 .ad-invite form,
 .ad-grid .ad-line {
   margin-bottom: 12px;
 }
 .ad-grid select {
-  background: white;
+  background: var(--surface);
   min-height: 42px;
-  border: 1px solid #dae4df;
-  padding: 5px;
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
 }
 .ad-grid input {
   flex: 1;
@@ -122,13 +144,13 @@
   flex-wrap: wrap;
 }
 .push-card {
-  padding: 14px 18px;
+  padding: 16px 20px;
 }
 .push-card summary,
 .conversation summary {
   cursor: pointer;
-  font-weight: 700;
-  color: #0a5e4d;
+  font-weight: 600;
+  color: var(--green);
 }
 .push-card small,
 .guide-ask small {
@@ -136,9 +158,10 @@
 }
 .chat-reply,
 .conversation {
-  background: white;
-  color: #20473b;
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: var(--radius-md);
   padding: 12px;
   margin-bottom: 12px;
   line-height: 1.5;
@@ -148,25 +171,19 @@
   max-height: 200px;
   overflow: auto;
 }
-@media (max-width: 790px) {
+@media (max-width: 820px) {
   .ad-summary {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 7px;
+    grid-template-columns: 1fr 1fr;
   }
   .ad-grid {
-    display: block;
+    grid-template-columns: 1fr;
   }
-  .ad-summary button {
-    padding: 10px;
-    min-height: 60px;
+}
+@media (max-width: 480px) {
+  .ad-summary {
+    grid-template-columns: 1fr;
   }
   .ad-grid section {
-    padding: 15px;
-  }
-  .ad-root h1 {
-    font-size: 29px;
-  }
-  .ad-grid .ad-line input {
-    width: 100%;
+    padding: 16px;
   }
 }

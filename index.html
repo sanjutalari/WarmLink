@@ -4,8 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>WarmLink · Winter relief</title>
-    <meta name="theme-color" content="#123c35" />
+    <meta name="theme-color" content="#F4F1EA" />
     <link rel="icon" href="data:," />
+    <script>
+      try {
+        var t = localStorage.getItem("wltheme");
+        if (t === "dark") document.documentElement.dataset.theme = "dark";
+      } catch (e) {}
+    </script>
   </head>
   <body style="margin: 0">
     <div id="root"></div>

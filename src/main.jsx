@@ -33,8 +33,10 @@ import {
   Activity,
 } from "lucide-react";
 import "@fontsource-variable/dm-sans";
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/lora";
+import "./theme.css";
 import "./style.css";
+import { MotionRoot, GlassBar, ModeStrip, JourneyRail, MotionStage, PineDivider } from "./ui.jsx";
 import RouteMap from "./RouteMap";
 import { Fields, History, Compare, Impact, Icon, Modal, csv } from "./AppParts";
 import { plan, names, clock, need, net, sum, stale } from "../api/policy.mjs";
@@ -1184,38 +1186,58 @@ function App() {
   const dialog = modal.startsWith("site")
     ? [names[+modal[4]], sitePanel(+modal[4])]
     : dialogs[modal];
+  const dockItems = menu.map((k) => ({ key: k, label: k, icon: icons[k] }));
+  const modeItems = [
+    { key: "shift", label: "Shift", icon: LayoutDashboard, href: location.pathname + location.search },
+    ...(demo
+      ? [{ key: "relay", label: "4-person relay", icon: Users, href: "/demo#relay" }]
+      : []),
+    {
+      key: "network",
+      label: "Dispatch network",
+      icon: Warehouse,
+      href: location.pathname + location.search + "#network",
+    },
+    ...(demo || account?.owner
+      ? [{ key: "admin", label: "Admin", icon: Activity, href: location.pathname + location.search + "#admin" }]
+      : []),
+  ];
+  const journeySteps = ["Stock ready", "Pickup", "In transit", "Reroute", "Delivered"];
+  const journeyIndex =
+    !r
+      ? s.received > 0
+        ? 4
+        : 0
+      : r.status === "offered" || r.status === "claimed"
+        ? 1
+        : r.status === "moving"
+          ? p || r.pending
+            ? 3
+            : 2
+          : r.status === "arrived"
+            ? 4
+            : 2;
   return (
     <>
-      <div className="top">
-        <div className="wrap bar">
-          <button className="brand" onClick={() => nav(menu[0])}>
-            <Layers />
-            WarmLink
-          </button>
-          <nav>
-            {menu.map((k) => {
-              const I = icons[k];
-              return (
-                <button
-                  key={k}
-                  className={current === k ? "active" : ""}
-                  onClick={() => nav(k)}
-                >
-                  <I />
-                  {k}
-                </button>
-              );
-            })}
-          </nav>
+      <GlassBar
+        brandLabel="WarmLink"
+        onBrand={() => nav(menu[0])}
+        items={dockItems}
+        activeKey={current}
+        onSelect={nav}
+        navId="shift-dock"
+        showMobileDock
+        right={
           <button
-            className="user"
+            className="wl-user-btn"
             onClick={() => open(demo ? "roles" : "account")}
           >
-            <span>{roles[role][0]}</span>
-            {roles[role]} <ChevronDown />
+            <span className="wl-user-avatar">{roles[role][0]}</span>
+            <span>{roles[role]}</span>
+            <ChevronDown size={14} />
           </button>
-        </div>
-      </div>
+        }
+      />
       <main className="wrap">
         <div className="heading">
           <div>
@@ -1274,6 +1296,8 @@ function App() {
             )}
           </div>
         </div>
+        <ModeStrip modes={modeItems} active="shift" />
+        <JourneyRail steps={journeySteps} currentIndex={journeyIndex} />
         <Guide
           key={role}
           board={s}
@@ -1300,17 +1324,6 @@ function App() {
               open(target);
           }}
         />
-        <div className="wl-entry">
-          <button
-            onClick={() =>
-              location.assign(location.pathname + location.search + "#network")
-            }
-          >
-            <Warehouse size={18} />
-            Dispatch network <ArrowRight size={17} />
-          </button>
-          <span>Teams, depot stock, donations and parallel deliveries</span>
-        </div>
         {s.closed && <p className="notice">Shift closed · read-only</p>}
         {err && (
           <div role="alert" className="notice">
@@ -1325,45 +1338,48 @@ function App() {
             Connection lost. Last saved counts are shown. Waiting to reconnect.
           </p>
         )}
-        <div inert={busy || offline || !!retry}>
-          {current === "Overview" ? (
-            overview
-          ) : current === "Inventory" ? (
-            inventory
-          ) : current === "Impact" ? (
-            <Impact s={s} />
-          ) : current === "History" ? (
-            <History all s={s} />
-          ) : current === "My shelter" ? (
-            <div className="dual">
-              <section className="card">
-                <h2>My requirement</h2>
-                {sitePanel(si)}
-              </section>
-              {slot?.i === si ? (
-                dispatch
-              ) : (
+        <MotionStage idKey={current}>
+          <div inert={busy || offline || !!retry}>
+            {current === "Overview" ? (
+              overview
+            ) : current === "Inventory" ? (
+              inventory
+            ) : current === "Impact" ? (
+              <Impact s={s} />
+            ) : current === "History" ? (
+              <History all s={s} />
+            ) : current === "My shelter" ? (
+              <div className="dual">
                 <section className="card">
-                  <h2>Incoming</h2>
-                  <p>
-                    {unit(si)
-                      ? unit(si) + " blankets assigned. Waiting for arrival."
-                      : "No incoming delivery."}
-                  </p>
-                  {r && showRole(nextRole)}
+                  <h2>My requirement</h2>
+                  {sitePanel(si)}
                 </section>
-              )}
-            </div>
-          ) : (
-            <div className="dual">
-              {dispatch}
-              {map}
-            </div>
-          )}
-        </div>
+                {slot?.i === si ? (
+                  dispatch
+                ) : (
+                  <section className="card">
+                    <h2>Incoming</h2>
+                    <p>
+                      {unit(si)
+                        ? unit(si) + " blankets assigned. Waiting for arrival."
+                        : "No incoming delivery."}
+                    </p>
+                    {r && showRole(nextRole)}
+                  </section>
+                )}
+              </div>
+            ) : (
+              <div className="dual">
+                {dispatch}
+                {map}
+              </div>
+            )}
+          </div>
+        </MotionStage>
+        <PineDivider />
         <footer>
-          <span>
-            {demo ? "Sample data" : "Team workspace"} · DynamoDB · v{s.v}
+          <span className="wl-foot-pill">
+            {demo ? "Sample data" : "Team workspace"} · v{s.v}
           </span>
           {demo && location.protocol === "https:" && <a href="/">Team login</a>}
           {demo && <a href="/demo#relay">Four-person relay</a>}
@@ -1404,11 +1420,13 @@ function Workspace() {
 }
 window.addEventListener("hashchange", () => location.reload());
 createRoot(document.getElementById("root")).render(
-  location.hash === "#give" && !demo ? (
-    <PublicNeeds />
-  ) : (
-    <Gate>
-      <Workspace />
-    </Gate>
-  ),
+  <MotionRoot>
+    {location.hash === "#give" && !demo ? (
+      <PublicNeeds />
+    ) : (
+      <Gate>
+        <Workspace />
+      </Gate>
+    )}
+  </MotionRoot>,
 );

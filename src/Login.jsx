@@ -9,6 +9,7 @@ import {
 import "./login.css";
 import { gmailHint } from "../email.mjs";
 import Push, { detach } from "./Push.jsx";
+import { ThemeToggle } from "./ui.jsx";
 const options = {
   co: "Coordinator",
   donor: "Public donor",
@@ -350,10 +351,15 @@ export function Gate({ children }) {
   const pending = ["pending", "denied"].includes(stage);
   return (
     <main className="portal">
+      <div className="portal-theme-corner">
+        <ThemeToggle />
+      </div>
       <aside>
         <div className="brand">
-          <Layers />
-          WarmLink
+          <span className="wl-brand-mark">
+            <Layers size={18} strokeWidth={2} />
+          </span>
+          <span>WarmLink</span>
         </div>
         <div>
           <h1>
@@ -515,21 +521,23 @@ export function Gate({ children }) {
             )}
           </div>
           <hr />
-          <a href="/#give">
-            Match a donation <ArrowRight size={16} />
-          </a>
-          <br />
-          <a href="/demo">
-            Explore the judges’ demo <ArrowRight size={16} />
-          </a>
-          <small>Sample shift · No account required</small>
-          <a href="/demo#admin">
-            Preview admin dashboard <ArrowRight size={16} />
-          </a>
-          <br />
-          <a href="/demo#relay">
-            Play the four-person relay <ArrowRight size={16} />
-          </a>
+          <div className="portal-demo-grid">
+            <a href="/#give">
+              <span>Match a donation</span> <ArrowRight size={16} />
+            </a>
+            <a href="/demo">
+              <span>Explore the judges’ demo</span> <ArrowRight size={16} />
+            </a>
+            <a href="/demo#relay">
+              <span>Play the four-person relay</span> <ArrowRight size={16} />
+            </a>
+            <a href="/demo#admin">
+              <span>Preview admin dashboard</span> <ArrowRight size={16} />
+            </a>
+          </div>
+          <small style={{ marginTop: 10 }}>
+            Sample shifts require no account.
+          </small>
         </div>
       </section>
     </main>

@@ -2,15 +2,17 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 100dvh;
-  background: #fffdf8;
+  background: var(--bg);
   padding: 0;
+  position: relative;
 }
 .portal aside {
+  position: relative;
   background:
-    linear-gradient(0deg, #072d2be8, transparent 60%, #092d2b99),
+    linear-gradient(10deg, rgba(35, 43, 46, 0.92), rgba(47, 74, 68, 0.48) 62%, rgba(35, 43, 46, 0.68)),
     url("/shift.webp") left center/max(200%, 150vh) auto;
-  background-color: #183b36;
-  color: white;
+  background-color: #2F4A44;
+  color: #F4F1EA;
   padding: 7%;
   display: flex;
   flex-direction: column;
@@ -18,29 +20,45 @@
 }
 .portal aside .brand {
   display: flex;
-  gap: 9px;
+  gap: 10px;
   align-items: center;
+  color: #F4F1EA;
 }
 .portal aside p {
-  color: #fff;
-  max-width: 390px;
-  font-size: 18px;
+  color: #E6ECEE;
+  max-width: 400px;
+  font-size: 17px;
+  line-height: 1.6;
 }
 .portal aside h1 {
-  font-size: clamp(36px, 4vw, 64px);
-  line-height: 1.13;
+  color: #FFFFFF;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 .portal section {
   display: grid;
   place-items: center;
-  padding: 38px 18px;
+  padding: 32px 24px;
+  position: relative;
 }
 .loginbox {
-  width: min(390px, 100%);
+  width: min(410px, 100%);
   min-width: 0;
+  background: var(--surface);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+[data-theme="dark"] .loginbox {
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .loginbox h1 {
-  margin: 14px 0 24px;
+  margin: 14px 0 20px;
+  font-size: 28px;
 }
 .loginbox .tag,
 .loginlinks,
@@ -53,46 +71,53 @@
 .loginlinks {
   justify-content: space-between;
   width: 100%;
-  margin: 10px 0;
+  margin: 12px 0;
   flex-wrap: wrap;
 }
 .loginbox a,
 .authlink {
   color: var(--green);
-  font-weight: 750;
+  font-weight: 600;
   text-decoration: none;
   margin-bottom: 4px;
+}
+.loginbox a:hover,
+.authlink:hover {
+  text-decoration: underline;
 }
 .authlink {
   border: none;
   background: transparent;
   padding: 0;
+  box-shadow: none;
+  min-height: 36px;
 }
 .loginbox hr,
 dialog hr {
   border: 0;
-  border-top: 1px solid var(--line);
-  margin: 22px 0;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
 }
 .review {
-  border-top: 1px solid var(--line);
-  padding: 15px 0;
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
   overflow-wrap: anywhere;
 }
 .review select {
   width: 100%;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 .loginbox input {
   min-width: 0;
   width: 100%;
 }
 .email-warning {
-  color: #904711;
+  color: var(--accent-ink);
   overflow-wrap: anywhere;
-  padding: 8px;
-  background: #fff3dc;
-  border-radius: 10px;
+  padding: 8px 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
 }
 .email-warning .authlink {
   white-space: normal;
@@ -102,23 +127,64 @@ dialog hr {
 .loginbox .notice {
   overflow-wrap: anywhere;
 }
+.portal-theme-corner {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+}
+.portal-demo-grid {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.portal-demo-grid a {
+  width: 100%;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  margin: 0;
+  font-size: 14px;
+  transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+[data-theme="dark"] .portal-demo-grid a {
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.portal-demo-grid a:hover {
+  transform: translateY(-2px);
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+}
+[data-theme="dark"] .portal-demo-grid a:hover {
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
 @media (max-width: 760px) {
   .portal {
     display: block;
   }
   .portal aside {
-    min-height: 160px;
+    min-height: 168px;
     background-position: left 35%;
-    padding: 22px;
+    padding: 20px;
   }
   .portal aside h1 {
-    font-size: 23px;
-    margin-top: 22px;
+    font-size: 26px;
+    margin-top: 20px;
   }
   .portal aside p {
     display: none;
   }
   .portal section {
-    padding-top: 26px;
+    padding: 20px 16px 40px;
+  }
+  .loginbox {
+    padding: 24px 18px;
   }
 }

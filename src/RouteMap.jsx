@@ -46,7 +46,7 @@ export default function RouteMap({ run: r, p, detail, large }) {
             patternTransform="rotate(-19)"
             patternUnits="userSpaceOnUse"
           >
-            <rect width="88" height="69" fill="#faf9f2" />
+            <rect width="88" height="69" fill="#F4F1EA" />
             {[
               [2, 2, 27, 22],
               [32, 2, 54, 22],
@@ -62,13 +62,13 @@ export default function RouteMap({ run: r, p, detail, large }) {
                 width={w}
                 height={h}
                 rx="2"
-                fill={i % 2 ? "#eae9de" : "#e6e6dc"}
+                fill={i % 2 ? "#E8E6DF" : "#E3E2DC"}
               />
             ))}
           </pattern>
         </defs>
         <rect width="600" height="288" fill="url(#blocks)" />
-        <g fill="#c4dfbf">
+        <g fill="#D7E0DC">
           {[
             "M0 20 L89 35 70 94 25 89 0 69",
             "M130 214 L165 180 207 189 185 252 133 273",
@@ -81,7 +81,7 @@ export default function RouteMap({ run: r, p, detail, large }) {
         </g>
         <path
           d="M588 -10Q517 50 588 103 T596 310"
-          stroke="#add9df"
+          stroke="#CBD8DC"
           strokeWidth="31"
           fill="none"
         />
@@ -98,7 +98,7 @@ export default function RouteMap({ run: r, p, detail, large }) {
             ))}
           </g>
         ))}
-        <g fontSize="10" letterSpacing="1.3" fontWeight="700" fill="#768078">
+        <g fontSize="10" letterSpacing="1.3" fontWeight="600" fill="#5E6B70">
           <text x="174" y="49">
             KIDWAI NAGAR
           </text>
@@ -117,8 +117,8 @@ export default function RouteMap({ run: r, p, detail, large }) {
             key={i}
             d={route(active[i], q)}
             fill="none"
-            stroke="#067963"
-            strokeWidth="5.5"
+            stroke="#2F4A44"
+            strokeWidth="5"
             strokeLinejoin="round"
           />
         ))}
@@ -128,8 +128,8 @@ export default function RouteMap({ run: r, p, detail, large }) {
               key={i}
               d={route(i ? next[i - 1] : r?.from || 0, q)}
               fill="none"
-              stroke="#ce531f"
-              strokeWidth="5"
+              stroke="#C07A3A"
+              strokeWidth="4.5"
               strokeDasharray="8 6"
             />
           ),
@@ -154,10 +154,10 @@ export default function RouteMap({ run: r, p, detail, large }) {
               r="16"
               fill={
                 !i
-                  ? "#183b36"
+                  ? "#232B2E"
                   : next.includes(i) && !current.includes(i)
-                    ? "#ce531f"
-                    : "#087764"
+                    ? "#C07A3A"
+                    : "#2F4A44"
               }
               stroke="white"
               strokeWidth="3"
@@ -187,7 +187,7 @@ export default function RouteMap({ run: r, p, detail, large }) {
               <text
                 textAnchor="middle"
                 y="4"
-                fill="#293f37"
+                fill="#232B2E"
                 fontSize="11.3"
                 fontWeight="800"
               >
@@ -198,8 +198,8 @@ export default function RouteMap({ run: r, p, detail, large }) {
         ))}
         {r?.status === "moving" && !r.from && current[0] === 1 && (
           <g transform="translate(184 144)">
-            <circle r="15" fill="#fcac51" stroke="white" strokeWidth="2" />
-            <Truck x="-9" y="-9" size="18" color="#263832" />
+            <circle r="15" fill="#C07A3A" stroke="#FFFFFF" strokeWidth="2" />
+            <Truck x="-9" y="-9" size="18" color="#FFFFFF" />
           </g>
         )}
       </svg>

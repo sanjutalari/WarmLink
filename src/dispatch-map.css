@@ -1,21 +1,28 @@
 .wl-dispatch-map {
   min-width: 0;
   margin: 4px 0;
-  font-family: "DM Sans Variable", system-ui;
+  font-family: var(--body);
   font-weight: 500;
-  color: var(--dark);
+  color: var(--ink);
 }
 .wl-dispatch-map .wl-show-map {
-  background: #e3f4ec;
-  border-color: #acd5bf;
-  color: var(--dark);
-  font-weight: 750;
+  background: var(--surface);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: var(--green);
+  font-weight: 600;
   width: 100%;
+  border-radius: var(--radius-md);
+}
+[data-theme="dark"] .wl-dispatch-map .wl-show-map {
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .wl-dispatch-map .wl-show-map:hover,
 .wl-map-tools [aria-pressed="true"] {
-  background: var(--dark);
-  color: white;
+  background: var(--primary);
+  color: #FFFFFF;
 }
 .wl-dispatch-map small {
   font-size: 13px;
@@ -25,20 +32,18 @@
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  border-radius: 14px;
-  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
 }
 .wl-sheet .wl-streets {
   width: 100%;
   height: clamp(280px, 44vh, 440px);
-  background-color: #e3f4ec;
+  background-color: var(--bg-frosted);
   background-image:
-    linear-gradient(#113a3212 1px, transparent 1px),
-    linear-gradient(90deg, #113a3212 1px, transparent 1px);
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 32px 32px;
-  font:
-    600 14px "DM Sans Variable",
-    system-ui;
+  font: 600 14px var(--body);
   isolation: isolate;
   z-index: 0;
 }
@@ -50,33 +55,38 @@
   bottom: 0;
   right: 0;
   font-size: 12px;
-  padding: 4px 7px;
-  background: white;
-  color: var(--dark);
+  padding: 4px 8px;
+  background: var(--surface);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  color: var(--ink);
   display: block;
-  border-top-left-radius: 7px;
+  border-top-left-radius: 6px;
 }
 .wl-sheet .leaflet-bar a {
   display: block;
   height: 40px;
   width: 40px;
   line-height: 40px;
-  color: var(--dark);
+  color: #232B2E;
 }
 .wl-sheet .leaflet-popup-content {
   margin: 12px 24px 12px 13px;
   overflow-wrap: anywhere;
+  color: #232B2E;
 }
 .wl-sheet a.leaflet-popup-close-button {
   display: block;
 }
 .wl-dispatch-map .wl-stop {
-  --pin: #ffb363;
-  --text: var(--dark);
+  --pin: #C07A3A;
+  --text: #FFFFFF;
 }
 .wl-dispatch-map .wl-depot {
-  --pin: var(--dark);
-  --text: white;
+  --pin: #2F4A44;
+  --text: #FFFFFF;
 }
 .wl-pin span,
 .wl-map-tools button span {
@@ -88,15 +98,15 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  font: 800 13px var(--head);
+  font: 700 13px var(--head);
 }
 .wl-pin span {
   position: relative;
   width: 34px;
   height: 34px;
-  border: 2px solid white;
-  box-shadow: 0 2px 7px #113a3273;
-  font-size: 16px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(35, 43, 46, 0.35);
+  font-size: 15px;
 }
 .wl-pin span:after {
   position: absolute;
@@ -105,35 +115,39 @@
   background: var(--pin);
   height: 9px;
   width: 9px;
-  border-right: 2px solid white;
-  border-bottom: 2px solid white;
+  border-right: 2px solid #FFFFFF;
+  border-bottom: 2px solid #FFFFFF;
   transform: rotate(45deg);
 }
 .wl-map-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
-  margin-top: 9px;
+  margin-top: 8px;
   overflow-y: auto;
   max-height: 180px;
 }
 .wl-map-tools button {
-  padding: 5px 10px;
+  padding: 5px 12px;
   font-size: 13px;
   min-width: 0;
-  gap: 7px;
+  gap: 6px;
+  border-radius: var(--radius-sm);
   overflow-wrap: anywhere;
 }
-.wl-map-tools button:focus-visible {
-  outline-offset: -3px;
-}
 .wl-map-status {
-  background: #ffead5;
-  padding: 9px;
-  margin-top: 6px;
+  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent-soft) 84%, transparent);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-border);
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  margin-top: 8px;
   font-size: 14px;
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
 }
 .wl-me {
   background: transparent;
@@ -141,14 +155,16 @@
 }
 .wl-me svg {
   display: block;
-  filter: drop-shadow(0 2px 3px #113a3266);
+  filter: drop-shadow(0 2px 3px rgba(35, 43, 46, 0.35));
 }
 .wl-map-key:before {
   display: inline-block;
   content: "";
-  background: #1265c6;
+  background: #2F4A44;
   width: 10px;
   height: 10px;
+  border: 2px solid #FFFFFF;
   border-radius: 50%;
+  vertical-align: middle;
   margin-right: 6px;
 }

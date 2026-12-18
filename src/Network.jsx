@@ -14,6 +14,7 @@ import { Voice, Ticket, Scan, Directions } from "./FieldTools";
 import "./network.css";
 import Guide, { jumpTo } from "./Guide.jsx";
 import DispatchMap from "./DispatchMap";
+import { GlassBar, ModeStrip } from "./ui.jsx";
 
 const exampleRoles = {
   co: "Coordinator",
@@ -36,15 +37,27 @@ const api = (a) => post(a, "/network");
 function Frame({ children, tools }) {
   return (
     <>
-      <div className="top">
-        <div className="wrap wl-head">
-          <div className="brand">
-            <Layers /> WarmLink
-          </div>
-          <div className="wl-actions">{tools}</div>
-        </div>
-      </div>
-      <main className="wrap wl-network">{children}</main>
+      <GlassBar
+        brandLabel="WarmLink"
+        brandHref={location.pathname + location.search}
+        right={tools}
+      />
+      <main className="wrap wl-network">
+        <ModeStrip
+          active="network"
+          modes={[
+            { key: "shift", label: "Shift", icon: Layers, href: location.pathname + location.search },
+            ...(demo
+              ? [{ key: "relay", label: "4-person relay", icon: Truck, href: "/demo#relay" }]
+              : []),
+            { key: "network", label: "Dispatch network", icon: Warehouse, href: location.pathname + location.search + "#network" },
+            ...(demo || account?.owner
+              ? [{ key: "admin", label: "Admin", icon: HeartHandshake, href: location.pathname + location.search + "#admin" }]
+              : []),
+          ]}
+        />
+        {children}
+      </main>
     </>
   );
 }

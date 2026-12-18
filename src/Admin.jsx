@@ -18,6 +18,7 @@ import {
 } from "./Login";
 import Guide, { jumpTo } from "./Guide.jsx";
 import Push from "./Push.jsx";
+import { GlassBar, ModeStrip } from "./ui.jsx";
 import "./admin.css";
 const call = (a) => post(a, "/control");
 const clock = (t) =>
@@ -238,24 +239,34 @@ export default function Admin() {
   );
   return (
     <div className="ad-root">
-      <div className="top">
-        <div className="wrap ad-line">
-          <div className="brand">
-            <Layers /> WarmLink
-          </div>
+      <GlassBar
+        brandLabel="WarmLink"
+        brandHref={demo ? "/demo" : "/"}
+        right={
           <div className="wl-actions">
             {demo ? (
-              <a href="/demo#relay">Four-player relay</a>
+              <a className="wl-mode-chip" href="/demo#relay">Four-player relay</a>
             ) : (
               <>
-                {owner && <a href="/">Team workspace</a>}
+                {owner && <a className="wl-mode-chip" href="/">Team workspace</a>}
                 <SignOut />
               </>
             )}
           </div>
-        </div>
-      </div>
+        }
+      />
       <main className="wrap">
+        <ModeStrip
+          active="admin"
+          modes={[
+            { key: "shift", label: "Shift", icon: Layers, href: demo ? "/demo" : "/" },
+            ...(demo
+              ? [{ key: "relay", label: "4-person relay", icon: Users, href: "/demo#relay" }]
+              : []),
+            { key: "network", label: "Dispatch network", icon: Truck, href: (demo ? "/demo" : "/") + "#network" },
+            { key: "admin", label: "Admin", icon: ShieldCheck, href: (demo ? "/demo" : "/") + "#admin" },
+          ]}
+        />
         <div className="ad-line">
           <div>
             <small>

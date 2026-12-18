@@ -15,6 +15,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { post } from "./Login";
 import { GoogleRoute, Ticket, Scan } from "./FieldTools";
 import Guide, { jumpTo } from "./Guide.jsx";
+import { GlassBar, ModeStrip, JourneyRail } from "./ui.jsx";
 import "./relay.css";
 
 const params = new URLSearchParams(location.search),
@@ -509,14 +510,11 @@ export default function Relay() {
   const stage = done ? 4 : s.redirected ? 3 : s.partner ? 2 : s.sent ? 1 : 0;
   return (
     <div className="rl">
-      <div className="rl-top">
-        <div className="rl-wrap rl-row">
-          <a href="/demo">
-            <Layers /> WarmLink
-          </a>
-          <Share id={room} />
-        </div>
-      </div>
+      <GlassBar
+        brandLabel="WarmLink"
+        brandHref="/demo"
+        right={<Share id={room} />}
+      />
       <main className="rl-wrap">
         <div className="rl-title">
           <div>
@@ -528,6 +526,15 @@ export default function Relay() {
           </div>
           <a href="/demo#relay">New room</a>
         </div>
+        <ModeStrip
+          active="relay"
+          modes={[
+            { key: "shift", label: "Shift", icon: Layers, href: "/demo" },
+            { key: "relay", label: "4-person relay", icon: Users, href: "/demo#relay" },
+            { key: "network", label: "Dispatch network", icon: Route, href: "/demo#network" },
+            { key: "admin", label: "Admin", icon: CheckCircle2, href: "/demo#admin" },
+          ]}
+        />
         <div className="rl-tabs">
           {Object.entries(players).map(([k, n], i) => {
             const Icon = [Users, Truck, Truck, Building2][i];
@@ -543,13 +550,10 @@ export default function Relay() {
             );
           })}
         </div>
-        <div className="rl-steps">
-          {["Assign", "Collect", "Reroute", "Verify", "Impact"].map((v, i) => (
-            <span key={v} data-on={i <= stage}>
-              {v}
-            </span>
-          ))}
-        </div>
+        <JourneyRail
+          steps={["Assign", "Collect", "Reroute", "Verify", "Impact"]}
+          currentIndex={stage}
+        />
         <Guide
           board={{ ...s, relay: true }}
           role={as}

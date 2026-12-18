@@ -1,0 +1,837 @@
+/* ==========================================================================
+   WarmLink — Calm Winter Liquid Glass Design System
+   Natural, muted palette: Pine (#2F4A44) + Cabin Lamp (#C07A3A)
+   + warm snow & slate neutrals, paired with optical Liquid Glass floating
+   capsule docks and subtle natural ambient mist refraction.
+   Type pairing: Lora (serif headings) + DM Sans (body).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Neutrals & frosted winter glass surfaces */
+  --bg: #F4F1EA;                            /* Warm snow off-white */
+  --surface: rgba(255, 255, 255, 0.72);     /* Glass card surface */
+  --surface-solid: #FFFFFF;                 /* Solid fallback */
+  --bg-frosted: rgba(230, 236, 238, 0.74);  /* Frosted section tint */
+  --bg-frosted-solid: #E6ECEE;              /* Solid fallback */
+  --surface-alt: rgba(250, 248, 244, 0.78); /* Subtle inset surface */
+  --surface-hover: rgba(238, 242, 243, 0.88);
+  --header-bg: rgba(255, 255, 255, 0.62);   /* Floating capsule dock glass */
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-tint: rgba(230, 236, 238, 0.62);
+  --glass-rim: rgba(255, 255, 255, 0.85);
+  --glass-edge: rgba(47, 74, 68, 0.14);
+  --glass-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.1) 52%,
+    rgba(255, 255, 255, 0) 100%
+  );
+
+  --border: #D5DDE0;
+  --border-glass: rgba(47, 74, 68, 0.14);
+  --border-strong: #BCC7CB;
+
+  /* Text (WCAG AA+ on #F4F1EA, #E6ECEE, #FFFFFF) */
+  --ink: #232B2E;             /* Charcoal */
+  --ink-soft: #3D494E;
+  --mute: #5E6B70;            /* Secondary text */
+
+  /* 1 Primary — Pine */
+  --primary: #2F4A44;
+  --primary-hover: #253B36;
+  --primary-ink: #FFFFFF;
+  --primary-soft: rgba(47, 74, 68, 0.09);
+  --primary-tint: #E6ECEE;
+
+  /* 1 Accent — Cabin Lamp (warm amber-ochre, used sparingly) */
+  --accent: #C07A3A;
+  --accent-solid: #A3632B;    /* Darker tint for WCAG AA white text on buttons */
+  --accent-hover: #8C5322;
+  --accent-soft: #F7EFE5;
+  --accent-border: #E2CBB1;
+  --accent-ink: #6E3F16;      /* WCAG AA on #F7EFE5 and #FFFFFF */
+
+  /* Subtle semantic aliases (strictly Pine + Cabin Lamp + Neutral) */
+  --dark: #2F4A44;
+  --green: #2F4A44;
+  --line: #D5DDE0;
+  --line-strong: #BCC7CB;
+
+  /* Elevation — soft, natural winter depth */
+  --shadow-sm: 0 1px 2px rgba(35, 43, 46, 0.06);
+  --shadow-card:
+    0 4px 16px -4px rgba(35, 43, 46, 0.08),
+    0 1px 2px rgba(35, 43, 46, 0.04);
+  --shadow-dock:
+    0 14px 36px -12px rgba(35, 43, 46, 0.16),
+    0 4px 12px -4px rgba(35, 43, 46, 0.07),
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 -1px 0 rgba(47, 74, 68, 0.06);
+  --shadow-pop:
+    0 16px 40px -10px rgba(35, 43, 46, 0.16),
+    0 2px 8px rgba(35, 43, 46, 0.05);
+
+  /* Typography */
+  --head: "Lora Variable", Georgia, serif;
+  --body: "DM Sans Variable", system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #171D20;
+  --surface: rgba(34, 43, 47, 0.72);
+  --surface-solid: #222B2F;
+  --bg-frosted: rgba(29, 37, 41, 0.74);
+  --bg-frosted-solid: #1D2529;
+  --surface-alt: rgba(28, 36, 39, 0.78);
+  --surface-hover: rgba(41, 52, 57, 0.88);
+  --header-bg: rgba(29, 37, 41, 0.68);
+  --glass-bg: rgba(29, 37, 41, 0.64);
+  --glass-tint: rgba(23, 29, 32, 0.56);
+  --glass-rim: rgba(232, 236, 236, 0.22);
+  --glass-edge: rgba(232, 236, 236, 0.14);
+  --glass-sheen: linear-gradient(
+    180deg,
+    rgba(232, 236, 236, 0.1) 0%,
+    rgba(232, 236, 236, 0.025) 52%,
+    rgba(232, 236, 236, 0) 100%
+  );
+
+  --border: #323E43;
+  --border-glass: rgba(232, 236, 236, 0.14);
+  --border-strong: #435258;
+
+  --ink: #E8ECEC;
+  --ink-soft: #C8D1D3;
+  --mute: #9BA8AC;
+
+  /* Pine (lifted for legibility on dark charcoal) */
+  --primary: #4B746B;
+  --primary-hover: #5A877D;
+  --primary-ink: #FFFFFF;
+  --primary-soft: rgba(114, 158, 148, 0.16);
+  --primary-tint: #283635;
+
+  /* Cabin Lamp accent */
+  --accent: #D48E4E;
+  --accent-solid: #B57236;
+  --accent-hover: #C88242;
+  --accent-soft: #31271E;
+  --accent-border: #5C432D;
+  --accent-ink: #F2CFA8;
+
+  --dark: #1D2529;
+  --green: #8FB8AE;
+  --line: #323E43;
+  --line-strong: #435258;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-card:
+    0 4px 18px -4px rgba(0, 0, 0, 0.34),
+    0 1px 2px rgba(0, 0, 0, 0.22);
+  --shadow-dock:
+    0 18px 42px -12px rgba(0, 0, 0, 0.56),
+    0 4px 14px -4px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+  --shadow-pop:
+    0 16px 40px -10px rgba(0, 0, 0, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Base canvas */
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition:
+    background-color 0.28s var(--ease),
+    color 0.2s var(--ease);
+}
+
+/* Subtle natural winter mist depth layer behind snow so glass refraction
+   has soft tonal variation to bend (strictly muted mist & faint warm lamp) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(64% 48% at 14% 8%, rgba(230, 236, 238, 0.92) 0%, rgba(230, 236, 238, 0) 70%),
+    radial-gradient(56% 42% at 86% 12%, rgba(247, 239, 229, 0.8) 0%, rgba(247, 239, 229, 0) 68%),
+    radial-gradient(52% 46% at 72% 84%, rgba(230, 236, 238, 0.72) 0%, rgba(230, 236, 238, 0) 72%),
+    radial-gradient(48% 40% at 18% 78%, rgba(247, 239, 229, 0.48) 0%, rgba(247, 239, 229, 0) 70%);
+}
+
+[data-theme="dark"] body::before {
+  background:
+    radial-gradient(60% 46% at 14% 10%, rgba(40, 54, 53, 0.62) 0%, rgba(23, 29, 32, 0) 70%),
+    radial-gradient(52% 40% at 86% 14%, rgba(49, 39, 30, 0.56) 0%, rgba(23, 29, 32, 0) 68%),
+    radial-gradient(54% 44% at 74% 86%, rgba(34, 43, 47, 0.72) 0%, rgba(23, 29, 32, 0) 72%),
+    radial-gradient(46% 38% at 18% 80%, rgba(49, 39, 30, 0.34) 0%, rgba(23, 29, 32, 0) 70%);
+}
+
+/* Hidden SVG optical lens filter definition */
+.wl-liquid-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Lightweight canvas snowfall sits behind all UI and never blocks clicks */
+.wl-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Keep app UI above ambient mist and snowfall without trapping fixed/sticky chrome */
+#root > :not(.wl-snow-canvas):not(.wl-liquid-defs):not(.wl-header-wrap):not(.wl-mobile-nav) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Floating Capsule Liquid Glass Top Dock
+   ========================================================================== */
+.wl-header-wrap {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  width: min(1220px, 94%);
+  margin: 12px auto 0;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-dock);
+  isolation: isolate;
+  transition:
+    background 0.28s var(--ease),
+    border-color 0.28s var(--ease),
+    box-shadow 0.28s var(--ease);
+}
+
+.wl-header-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-sheen);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Progressive optical liquid refraction in supporting browsers */
+@supports (backdrop-filter: url(#wl-liquid-lens)) {
+  .wl-header-wrap {
+    backdrop-filter: url(#wl-liquid-lens) blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+  }
+}
+
+.wl-header {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0 auto;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 10px 6px 14px;
+}
+
+.wl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px 4px 0 !important;
+  min-height: 44px;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font: 600 21px/1 var(--head);
+  letter-spacing: -0.02em;
+  color: var(--ink) !important;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wl-brand:hover:not(:disabled) {
+  background: transparent !important;
+  transform: none;
+}
+
+.wl-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: #F4F1EA;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    var(--shadow-sm);
+}
+
+.wl-brand-mark svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Frosted pill navigation track inside the floating dock */
+.wl-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-tint);
+  border: 1px solid var(--border-glass);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  height: auto !important;
+}
+
+[data-theme="dark"] .wl-nav {
+  box-shadow: inset 0 1px 0 rgba(232, 236, 236, 0.08);
+}
+
+.wl-nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: var(--radius-pill) !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--mute) !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.18s var(--ease);
+}
+
+.wl-nav-item:hover {
+  color: var(--ink) !important;
+  background: transparent !important;
+  transform: none !important;
+}
+
+.wl-nav-item[aria-current="page"],
+.wl-nav-item.active {
+  color: var(--primary-ink) !important;
+}
+
+.wl-nav-item svg,
+.wl-nav-label {
+  position: relative;
+  z-index: 2;
+}
+
+.wl-nav-item svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Crisp Pine spring-morphing active pill with specular top highlight */
+.wl-nav-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 12px -4px rgba(35, 43, 46, 0.28);
+  z-index: 1;
+}
+
+.wl-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.wl-icon-btn {
+  width: 40px;
+  height: 40px;
+  min-height: 40px !important;
+  padding: 0 !important;
+  border-radius: var(--radius-pill) !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border-glass) !important;
+  color: var(--ink) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    var(--shadow-sm);
+  display: grid !important;
+  place-items: center;
+}
+
+.wl-icon-btn:hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.wl-user-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px !important;
+  padding: 4px 14px 4px 5px !important;
+  border-radius: var(--radius-pill) !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border-glass) !important;
+  color: var(--ink) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    var(--shadow-sm);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wl-user-btn:hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.wl-user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font: 600 13px/1 var(--head);
+  flex-shrink: 0;
+  border: 1px solid var(--accent-border);
+}
+
+/* Soft snow-drift SVG curve gently tapered below the floating dock */
+.wl-drift {
+  display: block;
+  width: min(1160px, 90%);
+  height: 14px;
+  margin: 4px auto 6px;
+  pointer-events: none;
+  color: var(--bg-frosted-solid);
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+/* Thin minimalist pine-tree hairline divider above footer */
+.wl-pine-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 32px 0 8px;
+  color: var(--border-strong);
+  pointer-events: none;
+}
+
+.wl-pine-divider::before,
+.wl-pine-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.wl-pine-divider svg {
+  width: 48px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--mute);
+  opacity: 0.72;
+}
+
+/* ==========================================================================
+   Floating Capsule Liquid Glass Mobile Bottom Dock
+   ========================================================================== */
+.wl-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  body {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  .wl-header-wrap {
+    width: 94%;
+    top: 10px;
+    margin-top: 10px;
+  }
+  .wl-header {
+    min-height: 56px;
+    padding: 5px 8px 5px 12px;
+  }
+  .wl-header .wl-nav {
+    display: none;
+  }
+  .wl-mobile-nav {
+    display: flex;
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(94vw, 440px);
+    z-index: 45;
+    padding: 6px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--shadow-dock);
+    justify-content: space-around;
+    gap: 4px;
+    isolation: isolate;
+  }
+  .wl-mobile-nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--glass-sheen);
+    pointer-events: none;
+    z-index: 0;
+  }
+  @supports (backdrop-filter: url(#wl-liquid-lens)) {
+    .wl-mobile-nav {
+      backdrop-filter: url(#wl-liquid-lens) blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+    }
+  }
+  .wl-mobile-nav .wl-nav-item {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 6px;
+    min-height: 48px;
+    font-size: 11px;
+    line-height: 1.1;
+    z-index: 1;
+  }
+  .wl-mobile-nav .wl-nav-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Frosted Glass Mode Strip & Journey Rail
+   ========================================================================== */
+.wl-mode-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 16px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-frosted);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    var(--shadow-sm);
+  flex-wrap: wrap;
+}
+
+.wl-mode-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px !important;
+  padding: 0 15px !important;
+  border-radius: var(--radius-pill) !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--mute) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.18s var(--ease);
+}
+
+.wl-mode-chip:hover {
+  color: var(--ink) !important;
+  transform: none !important;
+}
+
+.wl-mode-chip.is-active {
+  color: var(--primary-ink) !important;
+}
+
+.wl-mode-chip svg,
+.wl-mode-chip span:not(.wl-nav-pill) {
+  position: relative;
+  z-index: 2;
+}
+
+.wl-mode-chip svg {
+  width: 15px;
+  height: 15px;
+}
+
+.wl-journey {
+  display: grid;
+  grid-template-columns: repeat(var(--steps, 4), 1fr);
+  gap: 12px;
+  padding: 16px;
+  margin: 0 0 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-frosted);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    var(--shadow-card);
+}
+
+.wl-journey-step {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wl-journey-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-glass);
+  overflow: hidden;
+}
+
+.wl-journey-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--primary);
+  transform-origin: left center;
+}
+
+.wl-journey-step[data-state="active"] .wl-journey-fill {
+  background: var(--accent);
+}
+
+.wl-journey-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wl-journey-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.wl-journey-step[data-state="done"] .wl-journey-meta {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.wl-journey-step[data-state="done"] .wl-journey-dot {
+  background: var(--green);
+}
+
+.wl-journey-step[data-state="active"] .wl-journey-meta {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.wl-journey-step[data-state="active"] .wl-journey-dot {
+  background: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .wl-journey {
+    padding: 12px;
+    gap: 6px;
+  }
+  .wl-journey-meta {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .wl-journey-dot {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* ==========================================================================
+   Tactile Buttons with Natural Glass Sheen Sweep
+   ========================================================================== */
+button {
+  background: var(--surface);
+  border-color: var(--border-glass);
+  color: var(--ink);
+  transition:
+    background-color 0.16s var(--ease),
+    border-color 0.16s var(--ease),
+    color 0.16s var(--ease),
+    box-shadow 0.18s var(--ease),
+    transform 0.14s var(--ease);
+}
+
+button:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button.primary {
+  position: relative;
+  overflow: hidden;
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    var(--shadow-sm);
+}
+
+button.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 76%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.55s var(--ease);
+  pointer-events: none;
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 6px 16px -6px rgba(35, 43, 46, 0.34);
+}
+
+button.primary:hover:not(:disabled)::after {
+  transform: translateX(115%);
+}
+
+button.accent {
+  background: var(--accent-solid);
+  color: #FFFFFF;
+  border-color: var(--accent-solid);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    var(--shadow-sm);
+}
+
+[data-theme="dark"] button.accent {
+  color: #141A1D;
+}
+
+button.accent:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* ==========================================================================
+   Accessibility Fallbacks
+   ========================================================================== */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --surface: var(--surface-solid);
+    --bg-frosted: var(--bg-frosted-solid);
+    --surface-alt: #FAF8F4;
+    --surface-hover: #EEF2F3;
+    --header-bg: var(--surface-solid);
+    --glass-bg: var(--surface-solid);
+    --glass-tint: var(--bg-frosted-solid);
+    --glass-sheen: none;
+  }
+  [data-theme="dark"] {
+    --surface: var(--surface-solid);
+    --bg-frosted: var(--bg-frosted-solid);
+    --surface-alt: #1C2427;
+    --surface-hover: #293439;
+    --header-bg: var(--surface-solid);
+    --glass-bg: var(--surface-solid);
+    --glass-tint: var(--bg-frosted-solid);
+    --glass-sheen: none;
+  }
+  .wl-header-wrap,
+  .wl-mobile-nav,
+  .wl-mode-strip,
+  .wl-journey {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-snow-canvas {
+    display: none;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -7,6 +7,7 @@ import {
   X,
   CircleAlert,
 } from "lucide-react";
+import { m, AnimatePresence } from "motion/react";
 import "./guide.css";
 import { answerGuide } from "./guide.mjs";
 import { predict } from "./intent.mjs";
@@ -199,9 +200,16 @@ export default function Guide({
           </button>
         </div>
       </div>
+      <AnimatePresence initial={false}>
       {expanded && (
-        <div
+        <m.div
+          key="guide-panel"
           className="guide-body"
+          initial={{ opacity: 0, height: 0, y: -6 }}
+          animate={{ opacity: 1, height: "auto", y: 0 }}
+          exit={{ opacity: 0, height: 0, y: -6 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          style={{ overflow: "hidden" }}
           onKeyDown={(e) => {
             if (e.key === "Escape") {
               toggle(false);
@@ -316,8 +324,9 @@ export default function Guide({
               confirm every change.
             </small>
           </div>
-        </div>
+        </m.div>
       )}
+      </AnimatePresence>
     </aside>
   );
 }
