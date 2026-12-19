@@ -1,10 +1,12 @@
 # WarmLink
 
+[Judge walkthrough](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#judges) · [Android and Windows](https://github.com/sanjutalari/WarmLink/releases/tag/v1.0.0) · [Plain-English guide](QUICK-GUIDE.md) · [Current video script](film/STORY.md) · [Release procedure](RELEASE.md)
+
 **Move winter supplies when shelter needs change.** A coordinator can dispatch two loads, then discover another group has already covered part of a shelter’s request. WarmLink finds a useful destination, asks the carrier to confirm and waits for the shelter’s count before reporting a delivery.
 
 [Play the four-person scenario](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#relay) · [Inspect the sample audit](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#admin) · [Explore dispatch](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#network) · [Team sign-in](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/)
 
-**Presentation materials** · [Shot list and presenter prompt](film/VIDEO.md) · [Silent phone walkthrough, 2 min 36 s](film/WarmLink-Presenter-Plate.mp4) · [Narration](film/NARRATION.txt) · [Captions](film/WarmLink.srt)
+**Earlier presentation materials** · [Shot list and presenter prompt](film/VIDEO.md) · [Silent phone walkthrough, 2 min 36 s](film/WarmLink-Presenter-Plate.mp4) · [Narration](film/NARRATION.txt) · [Captions](film/WarmLink.srt)
 
 ## In two minutes
 
@@ -60,7 +62,7 @@ node test/assets.mjs
 
 With DynamoDB Local running, use `node test/approval.mjs`, `node test/admin.mjs`, `node test/network-access.mjs`, `node test/access.mjs`, `node test/monitor.mjs` and `npm run verify`. Use a separate local test database and unset production environment variables. Browser tests require Microsoft Edge. Set `WL_URL` to the target base URL ending with a slash. The AI test downloads model weights. The notification test uses an isolated profile. See [agent.md](agent.md) for scope and limits.
 
-For deployment, build the client and run `node infra/package.mjs`. Upload the generated ZIP privately to a unique key in the same AWS region. Use [the Sydney template](infra/personal.yml) with the release bucket, release key and a privately supplied owner email. Confirm the SNS subscription. The older template and publish script are historical. Never commit a real database, credentials, signed URLs or authentication codes.
+For routine updates, follow [the protected release procedure](RELEASE.md). For initial deployment, build the client and run `node infra/package.mjs`. Upload the generated ZIP privately to a unique key in the same AWS region. Use [the Sydney template](infra/personal.yml) with the release bucket, release key and a privately supplied owner email. Confirm the SNS subscription. The older template and publish script are historical. Never commit a real database, credentials, signed URLs or authentication codes.
 
 ## Credits
 

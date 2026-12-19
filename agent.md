@@ -1,8 +1,10 @@
 # WarmLink | Handoff for developers and AI assistants
 
-**Last reviewed on 19 December 2026.** The winter theme release is at Git revision `34e09a1`, based on the design update `1834826` and application baseline `c47658c`. Check `git log -1` and `git status -sb` before assuming a later checkout is identical.
+**Reviewed 19 December 2026.** Live web revision 6df2215. Launcher build 5d60916. Public app version 1.0.0. Check the active stack and current branch before planning another update.
 
-[Team sign-in](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/) · [Four-person relay](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#relay) · [GitHub](https://github.com/sanjutalari/WarmLink) · [Video kit](film/VIDEO.md)
+[Judge walkthrough](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#judges) · [Android and Windows](https://github.com/sanjutalari/WarmLink/releases/tag/v1.0.0) · [Plain-English guide](QUICK-GUIDE.md) · [Current video script](film/STORY.md) · [Release procedure](RELEASE.md)
+
+[Team sign-in](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/) · [Four-person relay](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#relay) · [GitHub](https://github.com/sanjutalari/WarmLink) · [Current video kit](film/STORY.md)
 
 [Workspaces](#pick-the-correct-workspace) · [Roles](#roles-and-access) · [Allocation](#core-operations-and-rules-to-preserve) · [Code and data](#architecture-and-where-to-make-changes) · [Troubleshooting](#guide-navigation-and-messages) · [Trade-offs and priorities](#advantages-limitations-and-next-work) · [Local setup](#run-locally) · [Tests and history](#verification-and-release-history) · [Deployment](#release-procedure)
 
@@ -36,7 +38,8 @@ WarmLink coordinates winter supplies from a depot to shelters. A driver can be h
 | `/#network` | Operational teams, stock and trips | Teams share coordinators. Field roles need assignment. The original shift and network have separate inventories. Record each physical load in one place. |
 | `/#give` | Public needs and drop-off locations | Visitors see published desks and unmet quantities. Approved donors can pledge after sign-in. |
 | `/demo`, `/demo#network` | Classic three-shelter shift and network practice | Selectable sample roles. The classic map uses fixed example travel times. |
-| `/demo#relay` | Four people sharing a rehearsed shift | Create one room, then use **Invite players**. Anyone with the room link can switch roles. The room expires after 72 hours. |
+| /demo#judges | Guided walkthrough, access to all three practice workspaces | Public, synthetic data only. |
+| /demo#relay | Four people sharing a rehearsed shift | Create one room, then use **Invite players**. Anyone with the room link can switch roles. The room expires after 72 hours. |
 | `/demo#admin` | Teacher preview of membership and audit | Independent synthetic example. It does not display the relay room's live audit. |
 
 ### One-minute explanation of the relay
@@ -139,7 +142,7 @@ These are product trade-offs. The comparison uses WarmLink's own workflow and sy
 | Alerts can reach a closed tab without a paid model service. | Browser support varies. Messages are best effort. A device may be offline or alerts may be disabled. | Run an opt-in phone test from a real team event through reopening. Record platform, latency and failures. Consider a retry queue with duplicate protection. |
 | A private owner controls approvals and reviewers can audit decisions. | All coordinators share this installation. Audit data includes private identities. | Review access and retention before onboarding independent organizations. Prove cross-organization isolation before sharing a database. |
 | Local chat avoids cloud inference charges and manual input is available. | The model can be wrong or slow. Downloads may repeat. QR focus, speech and GPS depend on devices. | Test a low-memory phone and poor network. Keep standard forms, manual codes and deterministic answers available. |
-| The public relay is reproducible without credentials. | Link holders can change roles. The phone film is a silent plate. Simulation does not establish real-life impact. | Finish the presenter recording using the [shot list](film/VIDEO.md). For a pilot, track inspected, offered, received, damaged and returned items separately with consent. |
+| The public relay is reproducible without credentials. | Link holders can change roles. The phone film is a silent plate. Simulation does not establish real-life impact. | Finish the presenter recording using the [shot list](film/STORY.md). For a pilot, track inspected, offered, received, damaged and returned items separately with consent. |
 
 **Suggested order for the next session** — first verify mobile push and physical handoffs with consenting testers, then review scale and privacy ahead of a broader rollout. Treat these as proposed improvements. The owner's next request sets the scope.
 
@@ -176,16 +179,24 @@ Packaging writes `.local/function.zip`. Keep a separate private copy of any pack
 
 ## Verification and release history
 
+### 19 December 2026 · apps and deployment recovery
+
+- The active CloudFormation release is stable/app-7bdfa28c2e1149a7.zip. Two guarded deployments completed. The previous winter build now has a durable rollback key. Stack resource identifiers for the site, endpoint, users, app client, notification topic and database stayed unchanged. The owner is still approved, the subscription active and the schedule enabled. See RELEASE.md for exact checks, remaining risks and signing instructions.
+- Added /demo#judges, Settings & about, persistent theme and snow controls, device alerts, a web app manifest, an offline reconnect page and Android association. The worker caches the offline page and logo only. Read src/Companion.jsx, public/sw.js, src/Push.jsx and test/app-browser.cjs.
+- The Android APK uses a Trusted Web Activity. Windows launches the site in an Edge or Chrome app window with a browser fallback. Both use the live workspace. The app workflow builds an unsigned Android artifact, which must be signed locally before publishing. Keep signing material on the release PC and out of the repository.
+- Live checks passed for the exact UI bundle, responsive settings, install metadata, offline recovery, simulated GPS changes, QR decoding, real closed-tab browser push and four-player delivery of 100 blankets. The web workflow passed 37 tests and asset checks. The Windows runner installed and removed the app. Android signatures were verified. Physical devices and actual road use still need field testing.
+- Current production material is in film/STORY.md. The downloadable editor kit includes the 157-second phone layer, four raw recordings, sample screenshots, narration and caption timing. It is separate from the historic presenter plate.
+
 **Earlier work.** The project began with a comparison of winter relief workflows, a product brief, role-specific screen plans and a four-day implementation plan. The team then built the original shift, added a multi-team dispatch network and launched a separate personal Sydney deployment. Maps, device alerts, audit, on-device chat and a shared relay followed. The presentation slides and long-form planning documents were prepared separately. See [README credits](README.md#credits) and the [rehearsal guide](RELAY.md) for the public materials.
 
 ### 19 December 2026 · winter design
 
-**Deployment exception.** The active Sydney Lambda uses `releases/winter-fbf8f2e9bf63d513.zip` with SHA-256 in Base64 `+/jy6b9j1RPVqLUY7ZHEmrzgq+IvewasF4zeuWyacI8=`. The public site serves `index-BW8e-HBi.js`. Two CloudFormation updates rolled back after a token error on the first attempt. A revision-checked, code-only Lambda update succeeded. The stack is stable at `UPDATE_ROLLBACK_COMPLETE` with the previous `ReleaseKey`. On the next authorized infrastructure update, verify the active hash and package availability, refresh deployment access and explicitly reconcile that parameter with the intended build. A blind reuse of the old parameter can restore the previous UI. Preserve the user pool, table and owner topic.
+**Historical incident, resolved.** A temporary direct Lambda deployment put the winter theme ahead of the stack. The code release role and verified change sets described above restored agreement. Use the release guide for future changes.
 
 - Adopted the new light and dark themes, Lora headings, DM Sans text, translucent navigation, progress indicators and Motion animations. The theme preference is stored locally under `wltheme`. Keep the startup script in `public/theme.js` because Lambda blocks inline scripts. Preserve the reduced-motion setting, keyboard navigation and the manual alternatives for field tools.
 - Fixed mobile header overflow in the shift and network, kept the role picker and refresh controls accessible, allowed narrow progress labels to wrap and preserved fixed toast positioning. Checked four workspaces at seven widths from 320 to 1280 pixels. The 37 unit tests and packaged asset checks passed. The packaged backend is byte-for-byte identical to the prior release.
 - Run `node test/theme-browser.cjs` after building. With `WL_URL` unset, the test uses the local Lambda handler and an isolated sign-in page. With the hosted base URL it checks that the served application matches the local build. It verifies both themes across reloads and checks for browser policy violations.
-- The film kit still shows the previous design. Re-record phone footage using the latest theme before presenting it as the current interface. The quantities and story remain the same.
+- The original silent presenter plate and VIDEO.md remain available as history. The new STORY.md, Asha.txt and Captions.srt use the working winter interface.
 - Live regression checks passed for the exact browser bundle, saved themes, sign-up recovery with email actions intercepted, read-only admin demo, Guide, role switching, Google route refresh with simulated GPS, four relay participants, QR pixels, two receipts and a 100 of 100 team count on the AWS readback.
 
 ### 18 December 2026 · follow-up checks
@@ -219,6 +230,8 @@ Packaging writes `.local/function.zip`. Keep a separate private copy of any pack
 The browser suite includes `test/verification.cjs`, `test/admin-browser.cjs`, `test/guide-browser.cjs` and `test/relay-browser.cjs`. The optional `test/ai.cjs` downloads model files. In `test/closed-push.cjs`, distinguish the real browser push service result from the simulated fallback.
 
 ## Release procedure
+
+Read [RELEASE.md](RELEASE.md) first. The stable S3 prefix and dedicated CloudFormation service role are required by the guarded release helper. Keep the existing protection policy in place.
 
 Check the target account, region and existing stack before changing AWS. If rollback is needed, deploy the last compatible private package under a new key and repeat verification. Keep production data intact.
 

@@ -1,0 +1,39 @@
+Two vans are heading to Park. Forty blankets are about to go to the wrong place.
+
+It’s a cold evening in Delhi. Let me take you back to the call that started our shift.
+
+I’m Asha, tonight’s coordinator. I call Maya and Dev. “Can you both help? We have a hundred blankets to move.”
+
+Our volunteers are already approved. They sign in, check their settings and get ready for updates.
+
+Park needs a hundred. Station still needs forty. Our collection lead, Ravi, counts the stock twice. We only have a hundred.
+
+I check who can carry what. Maya takes forty. Dev takes sixty. Park needs its delivery first, so I send both there.
+
+Ravi checks Maya’s load at pickup. She confirms forty. The blankets are now her responsibility.
+
+Dev takes the other sixty. Both loads are moving. So far, neither shelter has confirmed a single blanket.
+
+Then Park calls. “Another group just brought forty.” The shelter lead records the count. Suddenly, Park only needs sixty.
+
+Dev already has sixty. If Maya follows him, Station gets nothing. WarmLink spots the overlap and flags it for her.
+
+Maya asks the Guide, “Why reroute?” It shows her the numbers. Station needs exactly forty. Her entire load fits.
+
+Maya checks the route. She can decline. She accepts, and her map switches to Station.
+
+Dev continues to Park. Maya goes straight to Station. Neither volunteer needs a trip back to the depot.
+
+At Station, the shelter lead shows Maya a one-use code. Park has its own. Each volunteer checks in at the right door.
+
+Maya scans the code. Look at the total. It hasn’t moved. Checking in proves arrival. Staff still need to count.
+
+Station counts forty and confirms Maya’s receipt. Now those blankets count as delivered.
+
+Park confirms Dev’s sixty. Add the partner’s forty and Park has all one hundred.
+
+Back at my desk, a reviewer can trace the Guide’s suggestion, the driver’s choice and the shelter’s count.
+
+I tap Verify AWS activity. Lambda reads our saved record from DynamoDB. The figures match. EventBridge also checks active teams every five minutes.
+
+With the original routes, only sixty of our blankets would have met a need. We delivered all one hundred. Same stock. Two shelters covered.

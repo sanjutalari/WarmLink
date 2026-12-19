@@ -29,7 +29,7 @@ Lambda evaluates each shift or network delivery write and includes a review in t
 | Amazon DynamoDB | Two volunteers try to reserve one load. A conditional transaction gives it to one volunteer. Show accepted counts and returns. |
 | Amazon Cognito Lite | Show a verified member and the owner approval process. Keep private details out of recordings. |
 | AWS CloudFormation, IAM and CloudWatch Logs | Show the Sydney stack and function status with identifiers redacted. The runtime uses a scoped role and three-day log retention. |
-| Amazon S3 | The private release bucket stores the package with automatic expiry after seven days. Keep a local copy for rollback. |
+| Amazon S3 | Active and rollback packages use the stable/ prefix. Only the legacy releases/ prefix has the seven-day cleanup rule. |
 | Leaflet and OpenStreetMap | In-app maps display permitted locations and the volunteer's GPS pin. GPS requires permission. Street tiles are requested only when a map opens. |
 | Google Maps URLs | Embedded map and route preview with optional external walking and driving navigation. No Google Maps Platform API key is bundled. |
 
@@ -51,10 +51,10 @@ The [official Winter Hacks rules](https://www.wemakedevs.org/aws/winter/rules) r
 
 ## Maintenance
 
-**19 December 2026.** The winter theme went live through a code-only Lambda update. The CloudFormation release parameter still references the prior ZIP. Read the [handoff and release details](agent.md#verification-and-release-history) before updating this stack or choosing a rollback artifact.
+**19 December 2026.** The CloudFormation pointer and live Lambda now match. See [the current release guide](RELEASE.md) for stable package storage, change set checks and rollback.
 
 The CloudFormation stack is `warmlink-personal` in `ap-southeast-2`. Use `infra/personal.yml` for this copy. The old `infra/publish.ps1` targets Mumbai. Never use it for the personal copy.
 
-Build with Node.js 24. Run `npm ci`, `npm test`, `npm run build` and `node infra/package.mjs`. Test on a fresh phone-size page with `test/guide-browser.cjs` and `test/browser.cjs` using WL_URL ending in a slash. These write only synthetic demo records. For a release, check the personal account and active plan, upload the new ZIP to the private Sydney release bucket under a new versioned key and update ReleaseKey in the stack. Preserve other parameter values. Compare Lambda CodeSha256 with the base64 SHA-256 of the local ZIP. Recheck sign-in, anonymous access denial, the demo and the map. Restore an earlier package under a new key for a code rollback. A code rollback leaves data unchanged.
+Build with Node.js 24. Run `npm ci`, `npm test`, `npm run build` and `node infra/package.mjs`. Test on a fresh phone-size page with `test/guide-browser.cjs` and `test/browser.cjs` using WL_URL ending in a slash. These write only synthetic demo records. For a release, check the personal account and active plan, use the guarded code release procedure in RELEASE.md. Preserve other parameter values. Compare Lambda CodeSha256 with the base64 SHA-256 of the local ZIP. Recheck sign-in, anonymous access denial, the demo and the map. Restore an earlier package under a new key for a code rollback. A code rollback leaves data unchanged.
 
 Sources include the [Google Maps URL guide](https://developers.google.com/maps/documentation/urls/get-started) and [AWS project region guide](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html).
