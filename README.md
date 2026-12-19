@@ -1,6 +1,6 @@
 # WarmLink
 
-**Windows notice** · The 1.0.0 installer has been withdrawn after a security alert. Leave it blocked. [Install directly from Edge](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/#install). Android users with the old app can install the signed 1.0.1 update over it.
+**Windows notice** · The 1.0.0 installer has been withdrawn after a security alert. Leave it blocked. [Install directly from Edge](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/#install). [Download the Android 1.1.0 APK](https://github.com/sanjutalari/WarmLink/releases/download/v1.1.0/WarmLink-Android-1.1.0.apk). Sign in inside WarmLink, then select Alerts → Enable team alerts and allow notifications.
 
 [Judge walkthrough](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#judges) · [Install WarmLink](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/#install) · [Android update](https://github.com/sanjutalari/WarmLink/releases/latest) · [Plain-English guide](QUICK-GUIDE.md) · [Current video script](film/STORY.md) · [Release procedure](RELEASE.md)
 

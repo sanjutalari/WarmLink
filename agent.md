@@ -1,6 +1,6 @@
 # WarmLink | Handoff for developers and AI assistants
 
-**Reviewed 19 December 2026.** Live web revision 52f9a3b. Android 1.0.1. Windows uses a browser installation. Check the active stack and current branch before planning another update.
+**Reviewed 19 December 2026.** Live web revision 60deb38. Android 1.1.0. Windows uses a browser installation. Check the active stack and current branch before planning another update.
 
 [Judge walkthrough](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#judges) · [Install WarmLink](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/#install) · [Android update](https://github.com/sanjutalari/WarmLink/releases/latest) · [Plain-English guide](QUICK-GUIDE.md) · [Current video script](film/STORY.md) · [Release procedure](RELEASE.md)
 
@@ -181,9 +181,11 @@ Packaging writes `.local/function.zip`. Keep a separate private copy of any pack
 
 ### 19 December 2026 · apps and deployment recovery
 
-- The active CloudFormation release is stable/app-3506cce3dbbfbf1f.zip. The previous release is stable/app-7bdfa28c2e1149a7.zip. The previous winter build now has a durable rollback key. Stack resource identifiers for the site, endpoint, users, app client, notification topic and database stayed unchanged. The owner is still approved, the subscription active and the schedule enabled. See RELEASE.md for exact checks, remaining risks and signing instructions.
+- The active CloudFormation release is stable/app-c9068df9335a3bfe.zip. The previous release is stable/app-3506cce3dbbfbf1f.zip. The previous winter build now has a durable rollback key. Stack resource identifiers for the site, endpoint, users, app client, notification topic and database stayed unchanged. The owner is still approved, the subscription active and the schedule enabled. See RELEASE.md for exact checks, remaining risks and signing instructions.
 - Added /demo#judges, Settings & about, persistent theme and snow controls, device alerts, a web app manifest, an offline reconnect page and Android association. The worker caches the offline page and logo only. Read src/Companion.jsx, public/sw.js, src/Push.jsx and test/app-browser.cjs.
-- Android 1.0.1 keeps the original package and Trusted Web Activity. The original build crashed on Android 15 during shortcut creation because the manifest omitted ManageDataLauncherActivity. Keep its declaration, the origin settings and the launch test. Only sign the tested Android artifact locally. See RELEASE.md.
+- Android 1.1.0 replaces the browser launcher with MainActivity hosting a WebView, native permissions, app menu and Android alerts. The app uses the live site and needs a connection. Its cookies are separate from Chrome. Keep the existing signing key and application ID.
+- The approved /control androidOn operation returns an alert-only device token. Android WorkManager calls /android using that token. See api/android.mjs, Alerts.java, test/android-inbox.mjs and android/notification_test.py. Standard alerts expire in 24 hours. A targeted owner test can wait seven days. Acknowledgement means Android reported posting it, never proof of reading.
+- The first poll is scheduled after 30 seconds. Subsequent polls use 15-minute intervals with Android scheduling delays. Force stop prevents checks until reopened. There is no Firebase dependency. The separate web app still uses Web Push.
 - The 1.0.0 release was withdrawn following an antivirus alert for WarmLink.exe. Classification is unknown. Leave it blocked. Windows now uses Edge installation via /#install. No executable is built or published. Do not reissue the old installer.
 - Live checks passed for the exact UI bundle, responsive settings, install metadata, offline recovery, simulated GPS changes, QR decoding, real closed-tab browser push and four-player delivery of 100 blankets. The web workflow passed 37 tests and asset checks. Edge installability passed at 1360 and 360 pixels. Mobile WebKit reached the login page, installation help, walkthrough and relay. Physical devices and actual road use still need field testing.
 - Current production material is in film/STORY.md. The downloadable editor kit includes the 157-second phone layer, four raw recordings, sample screenshots, narration and caption timing. It is separate from the historic presenter plate.
