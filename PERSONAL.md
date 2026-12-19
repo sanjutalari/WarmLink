@@ -4,7 +4,7 @@
 
 The site on the personal project has its own team records and login directory. The original Mumbai website still has its own URL. No team records, credentials or approvals were transferred. Use one workspace per real load to avoid counting supplies twice.
 
-See [the admin guide](ADMIN.md) for current access, alerts and on-device chat.
+See [the admin guide](README.md#field-use-and-permissions) for current access, alerts and on-device chat.
 
 ## First shift
 
@@ -37,7 +37,7 @@ The Sydney release leaves Amazon Location traffic and SMS alerts off. A separate
 
 ## Four-player recording
 
-Open [the relay script](RELAY.md) for the new live four-person rehearsal.
+Open [the relay script](README.md#in-two-minutes) for the new live four-person rehearsal.
 
 ## Alternative recording using the classic shift
 

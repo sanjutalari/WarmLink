@@ -2,13 +2,12 @@
 
 **Windows notice** · The 1.0.0 installer has been withdrawn after a security alert. Leave it blocked. [Install directly from Edge](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/#install). [Download the Android 1.1.0 APK](https://github.com/sanjutalari/WarmLink/releases/download/v1.1.0/WarmLink-Android-1.1.0.apk). Sign in inside WarmLink, then select Alerts → Enable team alerts and allow notifications.
 
-[Judge walkthrough](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#judges) · [Install WarmLink](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/#install) · [Android update](https://github.com/sanjutalari/WarmLink/releases/latest) · [Plain-English guide](QUICK-GUIDE.md) · [Current video script](film/STORY.md) · [Release procedure](RELEASE.md)
+[Judge walkthrough](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#judges) · [Install WarmLink](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/#install) · [Android update](https://github.com/sanjutalari/WarmLink/releases/latest) · [Release procedure](RELEASE.md)
 
 **Move winter supplies when shelter needs change.** A coordinator can dispatch two loads, then discover another group has already covered part of a shelter’s request. WarmLink finds a useful destination, asks the carrier to confirm and waits for the shelter’s count before reporting a delivery.
 
 [Play the four-person scenario](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#relay) · [Inspect the sample audit](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#admin) · [Explore dispatch](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#network) · [Team sign-in](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/)
 
-**Earlier presentation materials** · [Shot list and presenter prompt](film/VIDEO.md) · [Silent phone walkthrough, 2 min 36 s](film/WarmLink-Presenter-Plate.mp4) · [Narration](film/NARRATION.txt) · [Captions](film/WarmLink.srt)
 
 ## In two minutes
 
@@ -35,12 +34,19 @@ The baseline is a calculated comparison. Two recorded receipts establish the rer
 - **Lambda** serves the React application, checks roles, calculates allocations and validates each handoff. **DynamoDB** stores versioned records with conditional writes, custody locks and an audit trail.
 - **EventBridge** invokes network reviews every five minutes. The same route logic responds immediately to dispatch changes. Eligible full loads get a proposal. The volunteer can decline.
 - **SNS** delivers new membership notices to the confirmed owner inbox. Web Push serves opted-in devices. **CloudWatch** receives operational logs. The Sydney deployment uses CloudFormation, IAM and private S3 release packages.
-- **Qwen2.5 0.5B Instruct** runs on demand on the user’s device. A small intent model and guided actions remain available without the large download. AI text has no write authority. The Guide logs topics and operational decisions, excluding raw chat messages.
+- **Qwen2.5 0.5B Instruct** is an optional download on desktop. Phones use the built-in English and Hinglish topic classifier and role-specific answers. A small intent model and guided actions remain available without the large download. AI text has no write authority. The Guide logs topics and operational decisions, excluding raw chat messages.
 - The Google Maps web route refreshes as the volunteer moves with the screen open. The Google Maps app handles full spoken navigation. Leaflet and OpenStreetMap provide the separate map view.
 
-## Documentation
+## Field use and permissions
 
-[Start here for developers and AI assistants](agent.md) · [Owner setup](ADMIN.md) · [Field workflow](NETWORK.md) · [Role rehearsal](RELAY.md) · [Sydney deployment](PERSONAL.md)
+Sign in after verifying your email. The owner reviews requests and grants roles. Collection leads check inventory, coordinators dispatch, volunteers accept or decline changes, and shelter staff count each receipt. Reviewers can inspect activity without approving members.
+
+On an assigned trip choose **Start in Google Maps** while parked. Google uses your device location unless a GPS fix is already available in WarmLink. Accepting a change updates the destination here. Start again for the new stop in Google Maps. Sample trips offer a preview only.
+
+The Android app uses its own WebView and checks AWS through WorkManager. Choose Alerts → Enable team alerts and allow notifications. Initial checks are scheduled after 30 seconds, then every 15 minutes. Battery policies can delay them. Force stop pauses checks. Browser alerts require separate permission.
+
+[Cloud setup](infra/AWS.md) · [Sydney deployment](PERSONAL.md) · [Release checks](RELEASE.md)
+
 
 ## Local setup
 
