@@ -9,12 +9,23 @@ keytool -genkeypair -keystore "$RUNNER_TEMP/emulator.p12" -alias emulator -keyal
 adb install -r smoke.apk
 adb shell pm grant org.warmlink.relief android.permission.POST_NOTIFICATIONS
 adb logcat -c
-adb shell monkey -p org.warmlink.relief -c android.intent.category.LAUNCHER 1
+adb shell am start -W -n org.warmlink.relief/.MainActivity
 for i in {1..24}; do
   sleep 2
   if adb logcat -b crash -d | grep -q 'Process: org.warmlink.relief'; then exit 1; fi
   adb shell uiautomator dump /sdcard/window.xml >/dev/null || continue
   adb exec-out cat /sdcard/window.xml > current.xml
+  # A cold emulator can show a system dialog for its home screen. Never dismiss a WarmLink error.
+  if grep -q "Pixel Launcher isn't responding" current.xml; then
+    python3 - <<'PY'
+import re, subprocess, xml.etree.ElementTree as ET
+button = ET.parse("current.xml").find(".//node[@text='Wait']")
+if button is not None and button.get("package") == "android":
+    x, y, r, b = map(int, re.findall(r"\d+",button.get("bounds")))
+    subprocess.run(["adb","shell","input","tap",str((x+r)//2),str((y+b)//2)],check=True)
+PY
+    continue
+  fi
   if grep -qi 'Welcome back' current.xml && grep -qi 'Sign in' current.xml; then
     echo 'WarmLink sign-in screen is visible'
     grep -q 'package="org.warmlink.relief"' current.xml
@@ -23,5 +34,6 @@ for i in {1..24}; do
   fi
 done
 adb shell dumpsys activity activities | grep 'mResumedActivity' || true
+adb logcat -d -s chromium:E | tail -10 || true
 grep -oE 'text="[^"]+"' current.xml | head -20 || true
 exit 1
