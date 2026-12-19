@@ -58,24 +58,19 @@ const assert = require("node:assert/strict");
     await click("Navigation");
     await click("Find my stop");
     await page.getByText("Road directions in Google Maps").click();
-    const drive = page.locator('a[href*="google.com/maps"]').first();
+    const drive = page.locator('.wl-roads a[href*="travelmode=driving"]');
     assert.equal(
       new URL(await drive.getAttribute("href")).searchParams.get("destination"),
       "28.56,77.21",
     );
-    await click("Navigate in map");
-    await streetMap.locator(".leaflet-container").waitFor();
-    assert.equal(await mapToggle.count(), 0);
-    await page
-      .getByText("Direct guide · straight line, not road directions")
-      .waitFor();
+    const removed = /Navigate in map|Start GPS|Use while stopped|OpenStreetMap|km straight line/;
+    assert.doesNotMatch(await page.locator("body").innerText(), removed);
     await fits();
-    await click("End navigation");
-    assert.equal(await streetMap.count(), 0);
-    assert.equal(await mapToggle.count(), 0);
     await click("Show Google Maps here");
-    await click("Use current GPS in Google Maps");
     const preview = page.locator(".wl-google iframe");
+    assert.match(await preview.getAttribute("src"), /q=28.56,77.21/);
+    await click("Use current GPS in Google Maps");
+    await page.getByLabel("Google route mode").waitFor();
     assert.match(
       await preview.getAttribute("src"),
       /saddr=28.551,77.201&daddr=28.56,77.21/,
@@ -93,10 +88,14 @@ const assert = require("node:assert/strict");
       { timeout: 19000 },
     );
     await click("Stop live route");
+    assert.doesNotMatch(await page.locator("body").innerText(), removed);
     console.log("Live Google route followed a simulated GPS change.");
     await fits();
     await click("Hide Google Maps");
-    await click("Stop GPS");
+    assert.equal(await preview.count(), 0);
+    await click("Show Google Maps here");
+    assert.match(await preview.getAttribute("src"), /q=28.56,77.21/);
+    await click("Hide Google Maps");
     await role("lead");
     await click("View delivery");
     await page.getByLabel("Physical count").waitFor();

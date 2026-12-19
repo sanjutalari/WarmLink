@@ -3,7 +3,6 @@ import {
   Camera,
   Mic,
   Navigation,
-  LocateFixed,
   ArrowUp,
   CornerUpLeft,
   CornerUpRight,
@@ -34,6 +33,9 @@ export function GoogleRoute({
   destination,
   origin,
   fix,
+  requestGps,
+  stopGps,
+  locating,
   sample = false,
   preview = sample,
 }) {
@@ -46,6 +48,10 @@ export function GoogleRoute({
     if (!fix && !origin) {
       track(false);
       start(origin);
+      return;
+    }
+    if (open && fix && !from && !origin) {
+      start([...fix]);
       return;
     }
     if (!follow || !fix || !open) return;
@@ -63,7 +69,7 @@ export function GoogleRoute({
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [fix, follow, open, from]);
+  }, [fix, follow, open, from, origin]);
   const coords = (p) => p[1] + "," + p[0];
   const url =
     "https://www.google.com/maps?" +
@@ -146,9 +152,13 @@ export function GoogleRoute({
                 <option value="w">Walking</option>
               </select>
             )}
-            {fix && !origin && !follow && (
-              <button type="button" onClick={() => start([...fix])}>
-                Use current GPS in Google Maps
+            {requestGps && !origin && !follow && (
+              <button
+                type="button"
+                disabled={locating && !fix}
+                onClick={() => (fix ? start([...fix]) : requestGps())}
+              >
+                {locating && !fix ? "Finding your position…" : "Use current GPS in Google Maps"}
               </button>
             )}
             {fix && !origin && (
@@ -169,9 +179,10 @@ export function GoogleRoute({
             <button
               type="button"
               onClick={() => {
-                start(origin);
-                track(false);
-                show(false);
+                  start(origin);
+                  track(false);
+                  stopGps?.();
+                  show(false);
               }}
             >
               Hide Google Maps
@@ -184,7 +195,7 @@ export function GoogleRoute({
                 ? "Live route · Google receives updated GPS points as you move. Keep this screen open. Use Drive or Walk for voice navigation."
                 : from
                   ? "Route from your last shared position. Update it while stopped."
-                  : "Start GPS and choose Use current GPS for a road route. Google will receive both points."}
+                  : "Use current GPS for a road route. Google will receive both points."}
           </small>
         </>
       )}
@@ -497,12 +508,6 @@ export function Directions({
         })
       : null;
 
-  function startNavigation() {
-    msg("");
-    tried.current = false;
-    setNavigating(true);
-    if (!active) setActive(true);
-  }
   function stopGps() {
     ++lookup.current;
     setRequesting(false);
@@ -537,6 +542,12 @@ export function Directions({
         <GoogleRoute
           destination={destination}
           fix={fix}
+          locating={active}
+          requestGps={() => {
+            msg("");
+            setActive(true);
+          }}
+          stopGps={stopGps}
           sample={sample}
           preview={false}
         />
@@ -570,59 +581,6 @@ export function Directions({
             ))}
           </div>
         </details>
-      )}
-      {fix ? (
-        <b>{distanceKm(fix, destination.point).toFixed(2)} km straight line</b>
-      ) : active ? (
-        <small role="status">Finding your position…</small>
-      ) : (
-        <small>
-          Start GPS to see your position. The map provider may see your
-          approximate area.
-        </small>
-      )}
-      <div className="wl-actions">
-        <button
-          type="button"
-          onClick={() => {
-            if (active) stopGps();
-            else {
-              msg("");
-              setActive(true);
-            }
-          }}
-        >
-          <LocateFixed size={17} />
-          {active ? "Stop GPS" : "Start GPS"}
-        </button>
-        {navigating ? (
-          <button
-            type="button"
-            onClick={() => {
-              setNavigating(false);
-              msg("");
-            }}
-          >
-            End navigation
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="wl-nav-start"
-            onClick={startNavigation}
-          >
-            <Navigation size={16} />
-            Navigate in map
-          </button>
-        )}
-      </div>
-      {!navigating && (
-        <small>
-          Use while stopped. Navigate in map keeps you on this page.
-          Navigation shares the map area with OpenStreetMap.
-          {query &&
-            " Starting in-map navigation sends your position to Amazon Location for a driving route."}
-        </small>
       )}
       {navigating && (
         <section

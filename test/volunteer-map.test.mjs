@@ -22,7 +22,7 @@ const directions = (destination) =>
     React.createElement(module.exports.Directions, { destination }),
   );
 
-test("Volunteer directions keep GPS and navigation without a street map preview", () => {
+test("Volunteer directions remove straight navigation controls without removing Google Maps", () => {
   const html = directions({
     name: "Campus depot",
     point: [77.21, 28.56],
@@ -30,19 +30,18 @@ test("Volunteer directions keep GPS and navigation without a street map preview"
   });
   assert.match(html, /Next · Campus depot/);
   assert.doesNotMatch(html, /Show map|Hide map|wl-dispatch-map/);
-  assert.match(html, /Start GPS/);
-  assert.match(html, /Navigate in map/);
+  assert.doesNotMatch(html, /Start GPS|Navigate in map|Use while stopped|OpenStreetMap/);
   assert.doesNotMatch(html, /Google Maps|google\.com\/maps|destination=/);
   assert.doesNotMatch(
     html,
     /tile\.openstreetmap\.org|<img|<iframe|Check traffic/,
   );
 });
-test("Names remain plain text, polar coordinates keep the in-page guide", () => {
+test("Names remain plain text and polar coordinates retain a coverage warning", () => {
   const html = directions({ name: "<img src=x>", point: [0, 89] });
   assert.match(html, /&lt;img src=x&gt;/);
   assert.match(html, /outside street map coverage/);
-  assert.match(html, /Navigate in map/);
+  assert.doesNotMatch(html, /Start GPS|Navigate in map|Use while stopped|OpenStreetMap/);
   assert.doesNotMatch(html, /<img|Show map|Google Maps|target="_blank"/);
 });
 
@@ -61,6 +60,7 @@ test("Start is a direct Maps link for accepted live stops, previews never reques
     assert.equal(html.includes("dir_action=navigate"), !sample);
     assert.ok(html.includes("destination=28%2C77"));
     assert.doesNotMatch(html, /Show map|Hide map|wl-dispatch-map/);
+    assert.doesNotMatch(html, /Start GPS|Navigate in map|Use while stopped|OpenStreetMap/);
     assert.match(html, /Show Google Maps here/);
     assert.match(html, /Road directions in Google Maps/);
     assert.match(html, /travelmode=walking/);
