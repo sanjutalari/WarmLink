@@ -237,7 +237,9 @@ public class MainActivity extends Activity {
         text.setText((active ? "Team alerts enabled\n"+last : "Sign in with an approved account to enable team alerts.")+
             "\n\nAndroid checks AWS about every 15 minutes. Battery limits or poor signal can delay alerts. Force stop pauses checks.\n\nThe sample test runs after 30 seconds. Close the app normally to try it.");
         panel.addView(text);
-        AlertDialog dlg=new AlertDialog.Builder(this).setTitle("Android alerts").setView(panel).setPositiveButton("Done",null).create();
+        ScrollView scroll=new ScrollView(this);
+        scroll.addView(panel);
+        AlertDialog dlg=new AlertDialog.Builder(this).setTitle("Android alerts").setView(scroll).setPositiveButton("Done",null).create();
         String[] names={active?"Check now":"Enable team alerts","Test in 30 seconds","Android settings",active?"Turn off team alerts":""};
         for(String name:names){
             if(name.isEmpty())continue;

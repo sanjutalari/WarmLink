@@ -36,7 +36,8 @@ public final class Alerts extends Worker {
     }
     static void schedule(Context c) {
         WorkManager.getInstance(c).enqueueUniquePeriodicWork(REGULAR, ExistingPeriodicWorkPolicy.KEEP,
-            new PeriodicWorkRequest.Builder(Alerts.class,15,TimeUnit.MINUTES).setConstraints(network()).build());
+            new PeriodicWorkRequest.Builder(Alerts.class,15,TimeUnit.MINUTES)
+                .setInitialDelay(15,TimeUnit.MINUTES).setConstraints(network()).build());
     }
     static void once(Context c, String name, int seconds) {
         WorkManager.getInstance(c).enqueueUniqueWork(name,ExistingWorkPolicy.REPLACE,
