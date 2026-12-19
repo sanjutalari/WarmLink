@@ -88,6 +88,7 @@ export function Preferences() {
   }, [show]);
   const approved = !demo && account?.status === "approved";
   const installed =
+    !!window.WarmLinkPhone ||
     window.matchMedia("(display-mode: standalone)").matches ||
     navigator.standalone;
   function change(key, value) {
@@ -215,8 +216,8 @@ export function Preferences() {
               <p>In Edge, open … → More tools → Apps → Install this site as an app.
                 The old Windows installer was withdrawn. Keep it blocked.</p>
               <strong>Android</strong>
-              <p>In Chrome, select ⋮ → Add to Home screen → Install.
-                If the old app closes on launch, update to version 1.0.1.</p>
+                <p>Install the signed APK. Sign in, open Alerts and enable team alerts.
+                Allow notifications when Android asks.</p>
               <a href={download} target="_blank" rel="noreferrer">
                 Android update on GitHub <ArrowUpRight size={15} />
               </a>
@@ -227,7 +228,7 @@ export function Preferences() {
               <Info size={17} /> About WarmLink
             </h3>
             <p>
-              Winter relief · App 1.0.1
+              Winter relief · App 1.1.0
               <br />
               Coordinate pickups, check changing shelter needs and record what
               each desk receives. Live records require a connection.

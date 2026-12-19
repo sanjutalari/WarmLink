@@ -4,6 +4,7 @@ import { dispatch, monitor } from "./dispatch.mjs";
 import { relay } from "./relay.mjs";
 import { team } from "./team.mjs";
 import { control } from "./control.mjs";
+import { phoneRequest } from "./android.mjs";
 import { check } from "./shift.mjs";
 import { create, read, write } from "./store.mjs";
 const messages = {
@@ -80,6 +81,10 @@ export async function handler(e) {
         "Invalid request.",
         400,
       );
+    }
+    if (path === "/android") {
+      check(post, "POST only.", 405);
+      return reply(await phoneRequest(a));
     }
     if (path === "/control") {
       check(post, "POST only.", 405);

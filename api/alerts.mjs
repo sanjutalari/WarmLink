@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { db, get, TableName } from "./store.mjs";
 import { check } from "./shift.mjs";
 import { audit } from "./ledger.mjs";
+import { mobileEvent } from "./android.mjs";
 const sns = new SNSClient({ maxAttempts: 1 });
 const put = (Item, extra = {}) =>
   db.send(new PutCommand({ TableName, Item, ...extra }));
@@ -149,6 +150,9 @@ export async function alertMembers(ids, kind) {
         const member = await get("MEMBERS", sub);
         if (!member || (member.status !== "approved" && kind !== "access"))
           return;
+        if (member.status === "approved") {
+          await mobileEvent(sub,kind).catch(() => console.warn("Android notification unavailable"));
+        }
         const sessions = (await rows("PUSH#" + sub)).filter(
           (r) => r.expiresAt > Date.now() / 1000 && r.subscription,
         );

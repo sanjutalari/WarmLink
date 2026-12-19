@@ -8,6 +8,10 @@ const supported = () =>
   "PushManager" in window &&
   "Notification" in window;
 export async function detach() {
+  if (window.WarmLinkPhone) {
+    window.WarmLinkPhone.postMessage("off");
+    return;
+  }
   if (!supported()) return;
   const reg = await navigator.serviceWorker.getRegistration();
   const sub = await reg?.pushManager.getSubscription();
@@ -95,6 +99,15 @@ export default function Push({ user }) {
       wait(false);
     }
   }
+  if (window.WarmLinkPhone)
+    return (
+      <div className="push-card">
+        <p>Set up Android notifications, check the last sync or test a closed-app alert.</p>
+        <button className="primary" onClick={() => window.WarmLinkPhone.postMessage("alerts")}>
+          <Bell size={16} /> Android alerts
+        </button>
+      </div>
+    );
   return (
     <details className="push-card">
       <summary>

@@ -4,6 +4,7 @@ import { check } from "./shift.mjs";
 import { audit } from "./ledger.mjs";
 import { rows, subscription } from "./alerts.mjs";
 import { access } from "./team.mjs";
+import { enrollPhone } from "./android.mjs";
 export const isOwner = (m) =>
   !!m?.owner &&
   m.email === process.env.WL_COORDINATOR?.toLowerCase() &&
@@ -16,6 +17,7 @@ export async function control(identity, a) {
     "Approved account required.",
     403,
   );
+  if (a.type === "androidOn") return enrollPhone(m,a,await rows("ANDROID#" + m.sub));
   if (a.type.startsWith("push")) return subscription(m, a);
   const owner = isOwner(m);
   if (a.type === "asked") {
