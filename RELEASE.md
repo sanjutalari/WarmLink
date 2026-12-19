@@ -3,8 +3,8 @@
 ## Current verified deployment
 
 - Personal AWS project, Sydney (`ap-southeast-2`), stack `warmlink-personal`. The other deployment in Mumbai is separate.
-- Live source `60deb38`. Both CloudFormation and Lambda were checked against `stable/app-c9068df9335a3bfe.zip`. Lambda CodeSha256 was `yQaN+TNaO/7YWbhsDu3BoZgz1hfdDd81c+fr5zK9KR4=`.
-- Previous working build `stable/app-3506cce3dbbfbf1f.zip`. Both packages are outside the seven-day lifecycle rule on `releases/`. Retain the active package and at least the previous compatible build. Review storage charges and lifecycle rules before removing older copies.
+- Live source `fd02110`. Both CloudFormation and Lambda were checked against `stable/app-980549d1e5d91c1a.zip`. Lambda CodeSha256 was `mAVJ0eXZHBptZaWHBjiDSK+onl5MKphv9/lq/Xpa5pA=`.
+- Previous working build `stable/app-c9068df9335a3bfe.zip`. Both packages are outside the seven-day lifecycle rule on `releases/`. Retain the active package and at least the previous compatible build. Review storage charges and lifecycle rules before removing older copies.
 - The previous failure reported an invalid security token in the stack's Lambda update. A dedicated CloudFormation role, `warmlink-personal-CodeRelease`, now has permission to read the named release objects, inspect related deployment resources and update code on the one site function. It has no database row access or permission to manage accounts. CloudFormation retains the role for future stack operations. Only trusted release operators should have stack update rights.
 - The stack policy denies replacement and deletion during updates for Data, Users, Client, OwnerAlerts, Endpoint and Site. The table and user pool also have retention policies. These protections do not back up application data or stop destructive application writes, in-place configuration errors or all effects of deleting a stack. Review backups and restore procedures separately before any schema or data migration.
 
