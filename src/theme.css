@@ -210,7 +210,7 @@ body::before {
 }
 
 /* Keep app UI above ambient mist and snowfall without trapping fixed/sticky chrome */
-#root > :not(.wl-snow-canvas):not(.wl-liquid-defs):not(.wl-header-wrap):not(.wl-mobile-nav) {
+#root > :not(.wl-snow-canvas):not(.wl-liquid-defs):not(.wl-header-wrap):not(.wl-mobile-nav):not(.toast) {
   position: relative;
   z-index: 1;
 }
@@ -384,7 +384,71 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 84px;
+}
+
+.wl-header-right .wl-icon-btn {
+  flex: none;
+}
+
+.wl-header-right select,
+.wl-header-right .wl-user-btn,
+.wl-header-right .wl-actions {
+  min-width: 0;
+}
+
+.wl-header-right .wl-user-btn span:nth-child(2),
+.wl-header-right select {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+@media (max-width: 560px) {
+  .wl-header-wrap .wl-header {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .wl-header .wl-brand {
+    gap: 6px;
+    font-size: 17px;
+    padding-right: 0 !important;
+  }
+  .wl-header-right {
+    gap: 5px;
+  }
+  /* Shift is already linked by the brand and the workspace switcher. */
+  .wl-header-right .wl-shift-shortcut {
+    display: none;
+  }
+  .wl-header-right select {
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+  .wl-header-right .wl-user-btn {
+    padding-right: 8px !important;
+    gap: 5px;
+  }
+  .wl-header:has(select, .wl-actions, .wl-shift-shortcut) .wl-brand > span:last-child {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 369px) {
+  .wl-header .wl-brand > span:last-child {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
 }
 
 .wl-icon-btn {
@@ -704,6 +768,9 @@ body::before {
   .wl-journey-meta {
     font-size: 11px;
     gap: 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    align-items: baseline;
   }
   .wl-journey-dot {
     width: 6px;
@@ -796,6 +863,12 @@ button.accent:hover:not(:disabled) {
 /* ==========================================================================
    Accessibility Fallbacks
    ========================================================================== */
+@media (max-width: 380px) {
+  .wl-journey-dot {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --surface: var(--surface-solid);

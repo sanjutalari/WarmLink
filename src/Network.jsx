@@ -867,7 +867,7 @@ export default function Network({ shift }) {
       tools={
         <>
           {(demo || !donor) && (
-            <a href={location.pathname + location.search}>
+            <a className="wl-shift-shortcut" href={location.pathname + location.search}>
               <ArrowLeft size={16} /> Shift
             </a>
           )}
