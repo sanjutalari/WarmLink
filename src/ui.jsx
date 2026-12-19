@@ -6,7 +6,7 @@ import {
   m,
   AnimatePresence,
 } from "motion/react";
-import { Layers, Sun, Moon } from "lucide-react";
+import { Layers, Sun, Moon, Settings2 } from "lucide-react";
 
 export const spring = {
   type: "spring",
@@ -36,6 +36,13 @@ export function initTheme() {
 }
 
 export function useTheme() {
+  useEffect(() => {
+    const sync = ({ detail }) => {
+      if (detail.key === "wltheme") setTheme(detail.value);
+    };
+    window.addEventListener("wl-preference", sync);
+    return () => window.removeEventListener("wl-preference", sync);
+  }, []);
   const [theme, setTheme] = useState(() =>
     typeof document !== "undefined" && document.documentElement.dataset.theme === "dark"
       ? "dark"
@@ -57,6 +64,7 @@ export function ThemeToggle() {
   const { theme, toggle } = useTheme();
   const dark = theme === "dark";
   return (
+    <>
     <button
       type="button"
       className="wl-icon-btn"
@@ -66,6 +74,11 @@ export function ThemeToggle() {
     >
       {dark ? <Sun size={17} /> : <Moon size={17} />}
     </button>
+    <button type="button" className="wl-icon-btn" aria-label="Settings and about"
+      onClick={() => window.dispatchEvent(new Event("wl-settings"))}>
+      <Settings2 size={17} />
+    </button>
+    </>
   );
 }
 
@@ -258,14 +271,22 @@ function LiquidLensFilter() {
 }
 
 export function MotionRoot({ children }) {
+  const [snow, setSnow] = useState(() => {
+    try { return localStorage.getItem("wl-snow") !== "off" } catch { return true }
+  });
   useEffect(() => {
     initTheme();
+    const sync = ({ detail }) => {
+      if (detail.key === "wl-snow") setSnow(detail.value === "on");
+    };
+    window.addEventListener("wl-preference", sync);
+    return () => window.removeEventListener("wl-preference", sync);
   }, []);
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domMax}>
         <LiquidLensFilter />
-        <Snowfall count={78} />
+        {snow && <Snowfall count={78} />}
         {children}
       </LazyMotion>
     </MotionConfig>

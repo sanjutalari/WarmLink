@@ -15,5 +15,15 @@ dist/
 *.har
 *.webm
 *.mp4
+*.p12
+*.jks
+*.keystore
+*.dpapi
+*.apk
+*.exe
+android/.gradle/
+android/app/build/
+android/local.properties
+desktop/out/
 playwright-report/
 test-results/

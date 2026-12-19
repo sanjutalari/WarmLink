@@ -19,20 +19,33 @@ export async function detach() {
     }
   }
   localStorage.removeItem("wl-push");
+  window.dispatchEvent(new Event("wl-alerts"));
 }
 export default function Push({ user }) {
   const [active, set] = useState(false),
     [busy, wait] = useState(false),
     [note, msg] = useState("");
   useEffect(() => {
-    if (supported())
+    if (!supported()) return;
+    const sync = () =>
       navigator.serviceWorker
         .getRegistration()
         .then((r) => r?.pushManager.getSubscription())
         .then((sub) =>
-          set(!!sub && localStorage.getItem("wl-push") === user.sub),
+          set(
+            !!sub &&
+              Notification.permission === "granted" &&
+              localStorage.getItem("wl-push") === user.sub,
+          ),
         )
         .catch(() => {});
+    sync();
+    window.addEventListener("wl-alerts", sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("wl-alerts", sync);
+      window.removeEventListener("storage", sync);
+    };
   }, [user.sub]);
   async function run(mode) {
     wait(true);
@@ -72,6 +85,7 @@ export default function Push({ user }) {
       }
       await call("pushOn", sub);
       localStorage.setItem("wl-push", user.sub);
+      window.dispatchEvent(new Event("wl-alerts"));
       set(true);
       await call("pushTest", sub);
       msg("Test sent. Keep browser notifications enabled.");

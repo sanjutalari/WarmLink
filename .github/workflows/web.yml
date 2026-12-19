@@ -1,0 +1,35 @@
+name: Verify WarmLink web release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['api/**', 'src/**', 'public/**', 'index.html', 'infra/**', 'package*.json', 'test/**', 'email.mjs', '.github/workflows/web.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: node infra/package.mjs
+      - run: node test/assets.mjs
+      - run: python -m py_compile infra/release.py
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: tested-lambda-package
+          path: .local/function.zip
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error

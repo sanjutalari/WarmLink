@@ -1418,10 +1418,14 @@ function Workspace() {
     <App />
   );
 }
+import { Preferences, JudgeWalkthrough } from "./Companion.jsx";
 window.addEventListener("hashchange", () => location.reload());
 createRoot(document.getElementById("root")).render(
   <MotionRoot>
-    {location.hash === "#give" && !demo ? (
+    <Preferences />
+    {demo && location.hash === "#judges" ? (
+      <JudgeWalkthrough />
+    ) : location.hash === "#give" && !demo ? (
       <PublicNeeds />
     ) : (
       <Gate>

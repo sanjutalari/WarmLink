@@ -1,0 +1,37 @@
+{
+  "id": "/",
+  "name": "WarmLink · Winter relief",
+  "short_name": "WarmLink",
+  "description": "Coordinate relief, reserve pickups and confirm shelter deliveries.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#214640",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dispatch network",
+      "url": "/#network"
+    },
+    {
+      "name": "Judge walkthrough",
+      "url": "/demo#judges"
+    },
+    {
+      "name": "Four-person relay",
+      "url": "/demo#relay"
+    }
+  ]
+}

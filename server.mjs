@@ -99,7 +99,7 @@ const server = http.createServer(async (req, res) => {
     }
     const file = url.pathname === "/demo" ? "/index.html" : url.pathname;
     check(
-      /^\/(assets\/)?[a-zA-Z0-9_.-]+$/.test(file) &&
+      (file === "/.well-known/assetlinks.json" || /^\/(assets\/)?[a-zA-Z0-9_.-]+$/.test(file)) &&
         existsSync("dist" + file) &&
         !file.includes(".."),
       "Not found",
@@ -114,6 +114,8 @@ const server = http.createServer(async (req, res) => {
         ".png": "image/png",
         ".webp": "image/webp",
         ".svg": "image/svg+xml",
+        ".json": "application/json",
+        ".webmanifest": "application/manifest+json",
         ".woff2": "font/woff2",
       }[path.extname(file)] || "application/octet-stream",
     );

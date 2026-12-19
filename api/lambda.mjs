@@ -116,9 +116,10 @@ export async function handler(e) {
     check(!post, "Method unavailable", 405);
     const key = path === "/" || path === "/demo" ? "index.html" : path.slice(1);
     check(
-      /^(assets\/)?[a-zA-Z0-9_-]+(?:\.worker-[a-zA-Z0-9_-]+)?\.(css|js|html|woff2|png|webp)$/.test(
-        key,
-      ) && existsSync("dist/" + key),
+      (key === ".well-known/assetlinks.json" ||
+        key === "manifest.webmanifest" ||
+        /^(assets\/)?[a-zA-Z0-9_-]+(?:\.worker-[a-zA-Z0-9_-]+)?\.(css|js|html|woff2|png|webp)$/.test(key)) &&
+        existsSync("dist/" + key),
       "File unavailable.",
       404,
     );
@@ -130,8 +131,10 @@ export async function handler(e) {
       html: "text/html",
       png: "image/png",
       webp: "image/webp",
+      webmanifest: "application/manifest+json",
+      json: "application/json",
     }[ext];
-    if (ext !== "html" && key !== "sw.js")
+    if (key.startsWith("assets/"))
       headers["cache-control"] = "public, max-age=86400";
     return {
       statusCode: 200,

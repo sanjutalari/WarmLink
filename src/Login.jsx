@@ -522,6 +522,9 @@ export function Gate({ children }) {
           </div>
           <hr />
           <div className="portal-demo-grid">
+            <a href="/demo#judges">
+              <span>Judge walkthrough</span> <ArrowRight size={16} />
+            </a>
             <a href="/#give">
               <span>Match a donation</span> <ArrowRight size={16} />
             </a>

@@ -210,7 +210,7 @@ body::before {
 }
 
 /* Keep app UI above ambient mist and snowfall without trapping fixed/sticky chrome */
-#root > :not(.wl-snow-canvas):not(.wl-liquid-defs):not(.wl-header-wrap):not(.wl-mobile-nav):not(.toast) {
+#root > :not(.wl-snow-canvas):not(.wl-liquid-defs):not(.wl-header-wrap):not(.wl-mobile-nav):not(.toast):not(dialog) {
   position: relative;
   z-index: 1;
 }

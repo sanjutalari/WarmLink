@@ -1,0 +1,332 @@
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  Bell,
+  Check,
+  Cloud,
+  Download,
+  Info,
+  Layers,
+  MapPin,
+  Moon,
+  Play,
+  QrCode,
+  Settings2,
+  Snowflake,
+  Users,
+  X,
+} from "lucide-react";
+import { GlassBar } from "./ui.jsx";
+import { account, demo, label } from "./Login.jsx";
+import Push from "./Push.jsx";
+import "./companion.css";
+
+let installPrompt;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  window.dispatchEvent(new Event("wl-install"));
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  window.dispatchEvent(new Event("wl-install"));
+});
+if (isSecureContext && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+const repo = "https://github.com/sanjutalari/WarmLink";
+const download = repo + "/releases/latest";
+const setting = (key) => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+export function Preferences() {
+  const ref = useRef(null);
+  const [show, open] = useState(false);
+  const [dark, setDark] = useState(false);
+  const [snow, setSnow] = useState(setting("wl-snow") !== "off");
+  const [canInstall, install] = useState(!!installPrompt);
+  const [message, note] = useState("");
+  const [online, update] = useState(navigator.onLine);
+  useEffect(() => {
+    const sync = () => update(navigator.onLine);
+    const prompt = () => install(!!installPrompt);
+    const reveal = () => {
+      setDark(document.documentElement.dataset.theme === "dark");
+      open(true);
+      if (!ref.current.open) ref.current.showModal();
+    };
+    window.addEventListener("wl-settings", reveal);
+    window.addEventListener("wl-install", prompt);
+    window.addEventListener("online", sync);
+    window.addEventListener("offline", sync);
+    return () => {
+      window.removeEventListener("wl-settings", reveal);
+      window.removeEventListener("wl-install", prompt);
+      window.removeEventListener("online", sync);
+      window.removeEventListener("offline", sync);
+    };
+  }, []);
+  const approved = !demo && account?.status === "approved";
+  const installed =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    navigator.standalone;
+  function change(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      note("Storage is unavailable. Preferences may reset.");
+    }
+    window.dispatchEvent(
+      new CustomEvent("wl-preference", { detail: { key, value } }),
+    );
+  }
+  async function add() {
+    if (!installPrompt) return;
+    try {
+      const prompt = installPrompt;
+      await prompt.prompt();
+      const result = await prompt.userChoice;
+      note(
+        result.outcome === "accepted"
+          ? "Installation requested."
+          : "You can install later from your browser menu.",
+      );
+    } catch {
+      note("Use Install app in your browser menu.");
+    }
+    installPrompt = null;
+    install(false);
+  }
+  return (
+    <dialog
+      className="companion"
+      ref={ref}
+      aria-labelledby="prefs-title"
+      onClose={() => open(false)}
+    >
+      {show && (
+        <>
+          <div className="prefs-head">
+            <Settings2 size={21} />
+            <h2 id="prefs-title">Settings & about</h2>
+            <button
+              aria-label="Close settings"
+              className="wl-icon-btn"
+              onClick={() => ref.current.close()}
+            >
+              <X size={19} />
+            </button>
+          </div>
+          <div className="prefs-body">
+            <div className="app-sign">
+              <img alt="" src="/icon-192.png" />
+              <div>
+                <strong>WarmLink</strong>
+                <p>
+                  {demo
+                    ? "Sample workspace"
+                    : approved
+                      ? account.owner
+                        ? "Owner"
+                        : label(account.role)
+                      : "Team sign-in"}{" "}
+                  · {online ? "Online" : "Offline"}
+                </p>
+              </div>
+            </div>
+            <h3>Appearance</h3>
+            <div className="prefs-group">
+              <label>
+                <Moon size={18} />
+                Dark theme
+                <input
+                  type="checkbox"
+                  role="switch"
+                  checked={dark}
+                  onChange={(e) => {
+                    setDark(e.target.checked);
+                    change("wltheme", e.target.checked ? "dark" : "light");
+                  }}
+                />
+              </label>
+              <label>
+                <Snowflake size={18} />
+                Snow animation
+                <input
+                  type="checkbox"
+                  role="switch"
+                  checked={snow}
+                  onChange={(e) => {
+                    setSnow(e.target.checked);
+                    change("wl-snow", e.target.checked ? "on" : "off");
+                  }}
+                />
+              </label>
+              <p>Your device’s reduced motion preference takes priority.</p>
+            </div>
+            <h3>
+              <Bell size={17} /> Notifications
+            </h3>
+            {approved ? (
+              <Push user={account} />
+            ) : (
+              <p>
+                Sign in with an approved account to enable and test alerts on
+                this device. Sample rooms use on-screen alerts.
+              </p>
+            )}
+            <h3>
+              <Download size={17} /> Get the app
+            </h3>
+            {installed ? (
+              <p>Running as an installed app.</p>
+            ) : canInstall ? (
+              <button className="primary" onClick={add}>
+                Install WarmLink
+              </button>
+            ) : (
+              <p>
+                In your browser, choose Install app. On iPhone, open Safari and
+                choose Share → Add to Home Screen.
+              </p>
+            )}
+            <p role="status">{message}</p>
+            <a href={download} target="_blank" rel="noreferrer">
+              Android & Windows downloads <ArrowUpRight size={15} />
+            </a>
+            <h3>
+              <Info size={17} /> About WarmLink
+            </h3>
+            <p>
+              Winter relief · App 1.0.0
+              <br />
+              Coordinate pickups, check changing shelter needs and record what
+              each desk receives. Live records require a connection.
+            </p>
+            <p>
+              Only start GPS when needed. Google directions share the selected
+              locations with Google. Stop safely to review route changes. Never
+              enter private data in a demo.
+            </p>
+            <div className="prefs-links">
+              <a href="/demo#judges">Judge walkthrough</a>
+              <a href={repo} target="_blank" rel="noreferrer">
+                Source & help <ArrowUpRight size={15} />
+              </a>
+            </div>
+          </div>
+        </>
+      )}
+    </dialog>
+  );
+}
+
+export function JudgeWalkthrough() {
+  const points = [
+    [
+      Users,
+      "Dispatch two loads",
+      "As coordinator, send Maya with 40 and Dev with 60 to Park. Switch roles to collect both loads.",
+    ],
+    [
+      MapPin,
+      "Report a change",
+      "At Shelters, record 40 from a partner. Ask the Guide why Maya can now cover Station. Accept while stopped.",
+    ],
+    [
+      QrCode,
+      "Check in and count",
+      "Use each desk’s QR or six digits. Confirm 40 at Station and 60 at Park. A scan alone adds nothing to the total.",
+    ],
+    [
+      Cloud,
+      "Verify both receipts",
+      "Return to Coordinator and tap Verify AWS activity. Match the saved DynamoDB count and room version to the screen.",
+    ],
+  ];
+  return (
+    <div className="showcase">
+      <GlassBar
+        brandHref="/"
+        right={
+          <a className="wl-mode-chip" href="/">
+            Team sign-in
+          </a>
+        }
+      />
+      <main>
+        <section className="judges-cover">
+          <div>
+            <small>JUDGE WALKTHROUGH · DELHI SIMULATION</small>
+            <h1>Two vans. One change of plan.</h1>
+            <p>
+              Another group reaches Park first. Can you get the remaining
+              blankets to the right doors?
+            </p>
+            <a className="judge-play" href="/demo#relay">
+              <Play size={18} fill="currentColor" />
+              Start the relay
+            </a>
+            <span>No login needed · Play solo or invite three people</span>
+          </div>
+          <div className="judge-math">
+            <div>
+              <Layers size={19} />
+              Useful team blankets
+            </div>
+            <span>Fixed routes · calculated</span>
+            <strong>60 / 100</strong>
+            <i />
+            <span>After the two handoffs · target</span>
+            <strong>100 / 100</strong>
+            <i />
+            <p>
+              Another 40 come from the partner. Keep those separate from the
+              team’s 100.
+            </p>
+          </div>
+        </section>
+        <h2>Run the shift</h2>
+        <p>
+          Open one room. Use Invite players to share it across devices. Allow
+          about three minutes.
+        </p>
+        <div className="judge-steps">
+          {points.map(([Icon, title, body], i) => (
+            <article key={title}>
+              <div>
+                <Icon size={20} />
+                <small>0{i + 1}</small>
+              </div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </article>
+          ))}
+        </div>
+        <h2>Explore another view</h2>
+        <div className="judge-links">
+          {[
+            ["/demo", "Three-shelter shift"],
+            ["/demo#network", "Dispatch network"],
+            ["/demo#admin", "Sample admin audit"],
+            [repo, "GitHub & architecture"],
+          ].map(([href, title]) => (
+            <a key={href} href={href}>
+              {title}
+              <ArrowUpRight size={18} />
+            </a>
+          ))}
+        </div>
+        <p>
+          <Check size={16} /> Practice data only. The admin preview uses a
+          separate sample. The simulation measures blankets, not people served.
+        </p>
+      </main>
+    </div>
+  );
+}

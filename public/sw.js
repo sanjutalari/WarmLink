@@ -1,3 +1,20 @@
+// Keep only the public offline screen and its logo. Never store account data.
+const shellCache = "warmlink-offline-1";
+self.addEventListener("install", (event) => event.waitUntil(
+  caches.open(shellCache).then((c) => c.addAll(["/offline.html", "/icon-192.png"]))
+    .catch(() => {}).then(() => self.skipWaiting())
+));
+self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  if (req.mode === "navigate" || new URL(req.url).pathname === "/icon-192.png") {
+    event.respondWith(fetch(req).catch(async () => {
+      const key = req.mode === "navigate" ? "/offline.html" : "/icon-192.png";
+      return (await caches.match(key)) || Response.error();
+    }));
+  }
+});
 const notices = {
   route: [
     "Route change waiting",
@@ -49,6 +66,7 @@ self.addEventListener("push", (e) => {
   e.waitUntil(
     self.registration.showNotification("WarmLink · " + title, {
       body,
+      icon: "/icon-192.png",
       data: { url },
       tag: "wl-" + kind,
       renotify: true,
