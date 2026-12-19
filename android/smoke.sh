@@ -7,7 +7,9 @@ adb shell "echo 'chrome --no-first-run --disable-fre --no-default-browser-check'
 adb shell am force-stop com.android.chrome
 # Exercise the same release APK as the signing artifact with an ephemeral CI key.
 signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-"$signer" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android --out smoke.apk WarmLink-unsigned.apk
+keytool -genkeypair -keystore "$RUNNER_TEMP/emulator.p12" -alias emulator -keyalg RSA -keysize 2048 \
+  -validity 1 -dname "CN=Disposable Emulator" -storepass android -keypass android
+"$signer" sign --ks "$RUNNER_TEMP/emulator.p12" --ks-pass pass:android --out smoke.apk WarmLink-unsigned.apk
 adb install -r smoke.apk
 adb logcat -c
 adb shell monkey -p org.warmlink.relief -c android.intent.category.LAUNCHER 1
