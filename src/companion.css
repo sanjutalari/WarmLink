@@ -101,6 +101,10 @@ html:has(.companion[open]) {
   font-size: 13px;
   margin-bottom: 0;
 }
+.prefs-group p + strong {
+  display: block;
+  margin-top: 14px;
+}
 .prefs-group input[role="switch"] {
   appearance: none;
   cursor: pointer;

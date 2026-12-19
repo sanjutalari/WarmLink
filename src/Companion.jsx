@@ -46,6 +46,7 @@ const setting = (key) => {
 
 export function Preferences() {
   const ref = useRef(null);
+  const installTitle = useRef(null);
   const [show, open] = useState(false);
   const [dark, setDark] = useState(false);
   const [snow, setSnow] = useState(setting("wl-snow") !== "off");
@@ -59,18 +60,32 @@ export function Preferences() {
       setDark(document.documentElement.dataset.theme === "dark");
       open(true);
       if (!ref.current.open) ref.current.showModal();
+      ref.current.scrollTop = 0;
     };
+    const installation = () => {
+      if (location.hash !== "#install") return;
+      reveal();
+    };
+    installation();
+    window.addEventListener("hashchange", installation);
     window.addEventListener("wl-settings", reveal);
     window.addEventListener("wl-install", prompt);
     window.addEventListener("online", sync);
     window.addEventListener("offline", sync);
     return () => {
       window.removeEventListener("wl-settings", reveal);
+      window.removeEventListener("hashchange", installation);
       window.removeEventListener("wl-install", prompt);
       window.removeEventListener("online", sync);
       window.removeEventListener("offline", sync);
     };
   }, []);
+  useEffect(() => {
+    if (show && location.hash === "#install") {
+      installTitle.current?.focus({ preventScroll: true });
+      installTitle.current?.scrollIntoView({ block: "start" });
+    }
+  }, [show]);
   const approved = !demo && account?.status === "approved";
   const installed =
     window.matchMedia("(display-mode: standalone)").matches ||
@@ -107,7 +122,11 @@ export function Preferences() {
       className="companion"
       ref={ref}
       aria-labelledby="prefs-title"
-      onClose={() => open(false)}
+      onClose={() => {
+        open(false);
+        if (location.hash === "#install")
+          history.replaceState(history.state, "", location.pathname + location.search);
+      }}
     >
       {show && (
         <>
@@ -180,7 +199,7 @@ export function Preferences() {
                 this device. Sample rooms use on-screen alerts.
               </p>
             )}
-            <h3>
+            <h3 tabIndex={-1} ref={installTitle} style={{ scrollMarginTop: 84 }}>
               <Download size={17} /> Get the app
             </h3>
             {installed ? (
@@ -189,21 +208,26 @@ export function Preferences() {
               <button className="primary" onClick={add}>
                 Install WarmLink
               </button>
-            ) : (
-              <p>
-                In your browser, choose Install app. On iPhone, open Safari and
-                choose Share → Add to Home Screen.
-              </p>
-            )}
+            ) : null}
             <p role="status">{message}</p>
-            <a href={download} target="_blank" rel="noreferrer">
-              Android & Windows downloads <ArrowUpRight size={15} />
-            </a>
+            <div className="prefs-group">
+              <strong>Windows</strong>
+              <p>In Edge, open … → More tools → Apps → Install this site as an app.
+                The old Windows installer was withdrawn. Keep it blocked.</p>
+              <strong>Android</strong>
+              <p>In Chrome, select ⋮ → Add to Home screen → Install.
+                If the old app closes on launch, update to version 1.0.1.</p>
+              <a href={download} target="_blank" rel="noreferrer">
+                Android update on GitHub <ArrowUpRight size={15} />
+              </a>
+              <p><strong>iPhone and iPad</strong><br />
+                In Safari, tap Share → Add to Home Screen, then Add.</p>
+            </div>
             <h3>
               <Info size={17} /> About WarmLink
             </h3>
             <p>
-              Winter relief · App 1.0.0
+              Winter relief · App 1.0.1
               <br />
               Coordinate pickups, check changing shelter needs and record what
               each desk receives. Live records require a connection.

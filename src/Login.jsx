@@ -537,6 +537,9 @@ export function Gate({ children }) {
             <a href="/demo#admin">
               <span>Preview admin dashboard</span> <ArrowRight size={16} />
             </a>
+            <a href="#install">
+              <span>Install WarmLink on this device</span> <ArrowRight size={16} />
+            </a>
           </div>
           <small style={{ marginTop: 10 }}>
             Sample shifts require no account.
