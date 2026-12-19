@@ -8,6 +8,11 @@ keytool -genkeypair -keystore "$RUNNER_TEMP/emulator.p12" -alias emulator -keyal
 "$signer" sign --ks "$RUNNER_TEMP/emulator.p12" --ks-pass pass:android --out smoke.apk WarmLink-unsigned.apk
 adb install -r smoke.apk
 adb shell pm grant org.warmlink.relief android.permission.POST_NOTIFICATIONS
+# Fresh Android images sometimes boot before the emulator has a default network.
+for attempt in {1..30}; do
+  if adb shell dumpsys connectivity | grep 'NET_CAPABILITY_VALIDATED\|&VALIDATED' >/dev/null; then break; fi
+  sleep 2
+done
 adb logcat -c
 adb shell am start -W -n org.warmlink.relief/.MainActivity
 for i in {1..24}; do
@@ -24,6 +29,10 @@ if button is not None and button.get("package") == "android":
     x, y, r, b = map(int, re.findall(r"\d+",button.get("bounds")))
     subprocess.run(["adb","shell","input","tap",str((x+r)//2),str((y+b)//2)],check=True)
 PY
+    continue
+  fi
+  if grep -q 'net::ERR_INTERNET_DISCONNECTED' current.xml && (( i % 4 == 0 )); then
+    adb shell am start -S -W -n org.warmlink.relief/.MainActivity
     continue
   fi
   if grep -qi 'Welcome back' current.xml && grep -qi 'Sign in' current.xml; then
