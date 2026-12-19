@@ -23,8 +23,9 @@ After the partner arrives, Park needs 60 and Station needs 40. With unchanged ro
 ## 02 · Using the app on a real shift
 
 ### Install and sign in
-- Android users can install the signed APK. Windows users can run the per-user installer. Both open the live service using a compatible browser. The Windows installer has no publisher signature. Use the official release link and check the listed hashes.
-- On iPhone, open the website in Safari and choose Share, then Add to Home Screen. On supported desktop browsers choose Install app. An internet connection is needed for live work.
+- [Open WarmLink](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/#install) in a browser. On Windows, use Edge → … → More tools → Apps → Install this site as an app. Keep the withdrawn Windows installer blocked. Avoid the old desktop shortcut.
+- On Android, open Chrome → ⋮ → Add to Home screen → Install. If you have the original Android app, use the [signed Android update](https://github.com/sanjutalari/WarmLink/releases/latest) and choose Update. Use a current Chrome version. Finish its welcome screen if prompted. You do not need to delete your WarmLink account.
+- On iPhone, use Safari → Share → Add to Home Screen → Add. Live work requires an internet connection.
 - Create an account, verify the emailed code and sign in. The owner approves the requested role. Returning members keep approval unless access was revoked or 90 days have passed without a login or more recent approval. The owner is exempt.
 
 ### Who does what

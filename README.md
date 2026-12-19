@@ -1,6 +1,8 @@
 # WarmLink
 
-[Judge walkthrough](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#judges) · [Android and Windows](https://github.com/sanjutalari/WarmLink/releases/tag/v1.0.0) · [Plain-English guide](QUICK-GUIDE.md) · [Current video script](film/STORY.md) · [Release procedure](RELEASE.md)
+**Windows notice** · The 1.0.0 installer has been withdrawn after a security alert. Leave it blocked. [Install directly from Edge](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/#install). Android users with the old app can install the signed 1.0.1 update over it.
+
+[Judge walkthrough](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/demo#judges) · [Install WarmLink](https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/#install) · [Android update](https://github.com/sanjutalari/WarmLink/releases/latest) · [Plain-English guide](QUICK-GUIDE.md) · [Current video script](film/STORY.md) · [Release procedure](RELEASE.md)
 
 **Move winter supplies when shelter needs change.** A coordinator can dispatch two loads, then discover another group has already covered part of a shelter’s request. WarmLink finds a useful destination, asks the carrier to confirm and waits for the shelter’s count before reporting a delivery.
 
