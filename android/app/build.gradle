@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' version '8.10.1' }
+android {
+    namespace 'org.warmlink.relief'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'org.warmlink.relief'
+        minSdk 24
+        targetSdk 36
+        versionCode 10000
+        versionName "1.0.0"
+    }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.7.0' }

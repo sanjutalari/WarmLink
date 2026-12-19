@@ -1,0 +1,62 @@
+name: WarmLink applications
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'desktop/**'
+      - 'public/.well-known/**'
+      - '.github/workflows/apps.yml'
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build Android release for offline signing
+        run: |
+          gradle -p android --no-daemon assembleRelease
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk WarmLink-unsigned.apk
+          unzip -tq WarmLink-unsigned.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-for-signing
+          path: WarmLink-unsigned.apk
+          if-no-files-found: error
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build Windows launcher and per-user installer
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe /platform:anycpu /win32icon:WarmLink.ico /out:WarmLink.exe WarmLink.cs
+          if ($LASTEXITCODE) { throw "Compilation failed" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" WarmLink.iss
+          if ($LASTEXITCODE) { throw "Packaging failed" }
+          $dest = Join-Path $env:RUNNER_TEMP "WarmLinkSmoke"
+          $test = Start-Process -FilePath .\out\WarmLink-Windows.exe -ArgumentList "/VERYSILENT /NORESTART /DIR=`"$dest`"" -Wait -PassThru -WindowStyle Hidden
+          if ($test.ExitCode -or !(Test-Path "$dest\WarmLink.exe")) { throw "Install test failed" }
+          $remove = Start-Process -FilePath "$dest\unins000.exe" -ArgumentList "/VERYSILENT /NORESTART" -Wait -PassThru -WindowStyle Hidden
+          if ($remove.ExitCode -or (Test-Path "$dest\WarmLink.exe")) { throw "Uninstall test failed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: desktop/out/WarmLink-Windows.exe
+          if-no-files-found: error

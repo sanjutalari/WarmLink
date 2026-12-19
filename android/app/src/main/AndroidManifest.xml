@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <queries>
+    <intent><action android:name="android.support.customtabs.action.CustomTabsService"/></intent>
+  </queries>
+  <application android:label="WarmLink" android:icon="@drawable/launcher" android:allowBackup="false"
+    android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <meta-data android:name="asset_statements" android:resource="@string/asset_statements"/>
+    <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
+      android:exported="true" android:alwaysRetainTaskState="true">
+      <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/"/>
+      <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/pine"/>
+      <meta-data android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR" android:resource="@color/pine"/>
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" android:exported="false"/>
+  </application>
+</manifest>

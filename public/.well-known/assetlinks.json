@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "org.warmlink.relief",
+    "sha256_cert_fingerprints": ["49:55:F7:64:55:27:68:D0:DB:73:5A:54:A5:24:D6:19:A9:57:D5:C7:A8:BA:8A:CC:60:55:95:59:B7:E5:F2:F8"]
+  }
+}]
