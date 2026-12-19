@@ -49,6 +49,11 @@ const assert = require("node:assert/strict");
     await role("maya");
     await click("Claim pickup");
     await page.locator(".wl-ticket").waitFor();
+    const streetMap = page.locator(".wl-dispatch-map");
+    const mapToggle = page.getByRole("button", { name: /^(Show|Hide) map$/ });
+    assert.equal(await streetMap.count(), 0);
+    assert.equal(await mapToggle.count(), 0);
+    await page.getByRole("link", { name: "Preview in Google Maps" }).waitFor();
     await click("Ask guide");
     await click("Navigation");
     await click("Find my stop");
@@ -59,11 +64,15 @@ const assert = require("node:assert/strict");
       "28.56,77.21",
     );
     await click("Navigate in map");
+    await streetMap.locator(".leaflet-container").waitFor();
+    assert.equal(await mapToggle.count(), 0);
     await page
       .getByText("Direct guide · straight line, not road directions")
       .waitFor();
     await fits();
     await click("End navigation");
+    assert.equal(await streetMap.count(), 0);
+    assert.equal(await mapToggle.count(), 0);
     await click("Show Google Maps here");
     await click("Use current GPS in Google Maps");
     const preview = page.locator(".wl-google iframe");

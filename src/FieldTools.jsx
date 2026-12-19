@@ -619,6 +619,7 @@ export function Directions({
       {!navigating && (
         <small>
           Use while stopped. Navigate in map keeps you on this page.
+          Navigation shares the map area with OpenStreetMap.
           {query &&
             " Starting in-map navigation sends your position to Amazon Location for a driving route."}
         </small>
@@ -719,16 +720,12 @@ export function Directions({
         ]}
         fix={fix}
         line={estimate?.line}
-        nav={
-          navigating
-            ? {
-                active: true,
-                mode: guide?.mode || "direct",
-                along: guide?.mode === "route" ? guide.along : null,
-                heading: guide?.heading ?? null,
-              }
-            : null
-        }
+        nav={{
+          active: navigating,
+          mode: guide?.mode || "direct",
+          along: guide?.mode === "route" ? guide.along : null,
+          heading: guide?.heading ?? null,
+        }}
       />
       {fix && query && (
         <>

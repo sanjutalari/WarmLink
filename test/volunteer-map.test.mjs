@@ -22,15 +22,14 @@ const directions = (destination) =>
     React.createElement(module.exports.Directions, { destination }),
   );
 
-test("Street map is opt-in and navigation stays in the page", () => {
+test("Volunteer directions keep GPS and navigation without a street map preview", () => {
   const html = directions({
     name: "Campus depot",
     point: [77.21, 28.56],
     address: "Example desk",
   });
   assert.match(html, /Next · Campus depot/);
-  assert.match(html, /Show map/);
-  assert.match(html, /aria-expanded="false"/);
+  assert.doesNotMatch(html, /Show map|Hide map|wl-dispatch-map/);
   assert.match(html, /Start GPS/);
   assert.match(html, /Navigate in map/);
   assert.doesNotMatch(html, /Google Maps|google\.com\/maps|destination=/);
@@ -61,5 +60,10 @@ test("Start is a direct Maps link for accepted live stops, previews never reques
     );
     assert.equal(html.includes("dir_action=navigate"), !sample);
     assert.ok(html.includes("destination=28%2C77"));
+    assert.doesNotMatch(html, /Show map|Hide map|wl-dispatch-map/);
+    assert.match(html, /Show Google Maps here/);
+    assert.match(html, /Road directions in Google Maps/);
+    assert.match(html, /travelmode=walking/);
+    assert.match(html, /travelmode=driving/);
   }
 });

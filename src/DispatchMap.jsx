@@ -380,15 +380,20 @@ export default function DispatchMap({
 }) {
   const [open, setOpen] = useState(false);
   const id = useId();
-  const navOn = !!nav?.active;
-  useEffect(() => {
-    if (navOn) setOpen(true);
-  }, [navOn]);
   const shown = places.filter((p) => valid(p?.point));
   if (!places.length) return null;
+  const coverageWarning =
+    (shown.length !== places.length || (fix && !valid(fix))) && (
+      <small>Some locations are outside street map coverage.</small>
+    );
+  // Trip maps only appear during navigation. Team locations keep the toggle.
+  if (nav && !nav.active) return coverageWarning;
   return (
     <div className="wl-dispatch-map">
-      {!!shown.length && (
+      {!!shown.length && nav && (
+        <StreetMap places={shown} fix={fix} line={line} nav={nav} />
+      )}
+      {!!shown.length && !nav && (
         <>
           <button
             type="button"
@@ -410,9 +415,7 @@ export default function DispatchMap({
           </div>
         </>
       )}
-      {(shown.length !== places.length || (fix && !valid(fix))) && (
-        <small>Some locations are outside street map coverage.</small>
-      )}
+      {coverageWarning}
     </div>
   );
 }
