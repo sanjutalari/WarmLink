@@ -1,31 +1,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-permission android:name="android.permission.INTERNET"/>
-  <queries>
-    <intent><action android:name="android.support.customtabs.action.CustomTabsService"/></intent>
-  </queries>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.CAMERA"/>
+  <uses-feature android:name="android.hardware.camera" android:required="false"/>
+  <uses-feature android:name="android.hardware.location" android:required="false"/>
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
   <application android:label="WarmLink" android:icon="@drawable/launcher" android:allowBackup="false"
-    android:manageSpaceActivity="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
     android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
-    <meta-data android:name="asset_statements" android:resource="@string/asset_statements"/>
-    <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
-      android:exported="true" android:alwaysRetainTaskState="true">
-      <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/"/>
-      <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/pine"/>
-      <meta-data android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR" android:resource="@color/pine"/>
+    <activity android:name=".MainActivity" android:launchMode="singleTop" android:exported="true"
+      android:windowSoftInputMode="adjustResize">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>
-      </intent-filter>
-    </activity>
-    <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" android:exported="false"/>
-    <activity android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
-      android:exported="true" android:enabled="false" android:excludeFromRecents="true"
-      android:theme="@android:style/Theme.Translucent.NoTitleBar">
-      <meta-data android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL"
-        android:value="https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/"/>
-      <intent-filter>
-        <action android:name="android.intent.action.APPLICATION_PREFERENCES"/>
-        <category android:name="android.intent.category.DEFAULT"/>
       </intent-filter>
     </activity>
   </application>
