@@ -8,10 +8,12 @@ for i in {1..24}; do
   sleep 2
   if adb logcat -b crash -d | grep -q 'Process: org.warmlink.relief'; then exit 1; fi
   adb shell uiautomator dump /sdcard/window.xml >/dev/null || continue
-  if adb exec-out cat /sdcard/window.xml | grep -iE 'Welcome back|Join the team' >/dev/null; then
+  adb exec-out cat /sdcard/window.xml > current.xml
+  if grep -qiE 'Welcome back|Join the team' current.xml; then
     echo 'WarmLink sign-in screen is visible'
     exit 0
   fi
 done
 adb shell dumpsys activity activities | grep 'mResumedActivity' || true
+grep -oE 'text="[^"]+"' current.xml | head -20 || true
 exit 1

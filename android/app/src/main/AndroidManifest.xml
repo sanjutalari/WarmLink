@@ -4,6 +4,7 @@
     <intent><action android:name="android.support.customtabs.action.CustomTabsService"/></intent>
   </queries>
   <application android:label="WarmLink" android:icon="@drawable/launcher" android:allowBackup="false"
+    android:manageSpaceActivity="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
     android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
     <meta-data android:name="asset_statements" android:resource="@string/asset_statements"/>
     <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
@@ -17,5 +18,15 @@
       </intent-filter>
     </activity>
     <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" android:exported="false"/>
+    <activity android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
+      android:exported="true" android:enabled="false" android:excludeFromRecents="true"
+      android:theme="@android:style/Theme.Translucent.NoTitleBar">
+      <meta-data android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL"
+        android:value="https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws/"/>
+      <intent-filter>
+        <action android:name="android.intent.action.APPLICATION_PREFERENCES"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
   </application>
 </manifest>
