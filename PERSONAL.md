@@ -27,7 +27,7 @@ Lambda evaluates each shift or network delivery write and includes a review in t
 | --- | --- |
 | AWS Lambda and HTTPS Function URL | Show the working site, planning logic, guide and server-side permission checks. |
 | Amazon DynamoDB | Two volunteers try to reserve one load. A conditional transaction gives it to one volunteer. Show accepted counts and returns. |
-| Amazon Cognito Lite | Show a verified member and the coordinator approval process. Keep private details out of recordings. |
+| Amazon Cognito Lite | Show a verified member and the owner approval process. Keep private details out of recordings. |
 | AWS CloudFormation, IAM and CloudWatch Logs | Show the Sydney stack and function status with identifiers redacted. The runtime uses a scoped role and three-day log retention. |
 | Amazon S3 | The private release bucket stores the package with automatic expiry after seven days. Keep a local copy for rollback. |
 | Leaflet and OpenStreetMap | In-app maps display permitted locations and the volunteer's GPS pin. GPS requires permission. Street tiles are requested only when a map opens. |
@@ -50,6 +50,8 @@ Open [the relay script](RELAY.md) for the new live four-person rehearsal.
 The [official Winter Hacks rules](https://www.wemakedevs.org/aws/winter/rules) require a public repository, a YouTube video under three minutes and a write-up. Credit AI tools and third-party assets. Show the working AWS integration in the video. No ranking is guaranteed.
 
 ## Maintenance
+
+**19 December 2026.** The winter theme went live through a code-only Lambda update. The CloudFormation release parameter still references the prior ZIP. Read the [handoff and release details](agent.md#verification-and-release-history) before updating this stack or choosing a rollback artifact.
 
 The CloudFormation stack is `warmlink-personal` in `ap-southeast-2`. Use `infra/personal.yml` for this copy. The old `infra/publish.ps1` targets Mumbai. Never use it for the personal copy.
 

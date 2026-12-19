@@ -36,7 +36,7 @@ The baseline is a calculated comparison. Two recorded receipts establish the rer
 
 ## Documentation
 
-[Owner setup](ADMIN.md) · [Release and test log](agent.md) · [Field workflow](NETWORK.md) · [Role rehearsal](RELAY.md) · [Sydney deployment](PERSONAL.md)
+[Start here for developers and AI assistants](agent.md) · [Owner setup](ADMIN.md) · [Field workflow](NETWORK.md) · [Role rehearsal](RELAY.md) · [Sydney deployment](PERSONAL.md)
 
 ## Local setup
 
@@ -64,4 +64,4 @@ For deployment, build the client and run `node infra/package.mjs`. Upload the ge
 
 ## Credits
 
-Built with assistance from OpenAI ChatGPT and Codex for research, architecture, implementation, testing and documentation. OpenCode Big Pickle assisted with the first-login regression test. The original illustrative winter artwork was generated with OpenAI image generation. This repository uses React, Vite, AWS SDK for JavaScript v3, Transformers.js, Qwen, Playwright, Lucide, jsQR, qrcode.react, web-push, Leaflet, DM Sans and Manrope. See the package manifests, bundled notices and [model card](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) for dependencies and terms. Map attribution remains visible in the application.
+Built with assistance from OpenAI ChatGPT and Codex for research, architecture, implementation, testing and documentation. OpenCode Big Pickle assisted with the first-login regression test. The original illustrative winter artwork was generated with OpenAI image generation. This repository uses React, Vite, AWS SDK for JavaScript v3, Transformers.js, Qwen, Playwright, Lucide, jsQR, qrcode.react, web-push, Leaflet, Motion, DM Sans, Lora and Manrope. See the package manifests, bundled notices and [model card](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) for dependencies and terms. Map attribution remains visible in the application.
