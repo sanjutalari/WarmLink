@@ -91,3 +91,12 @@ test("Google Maps only receives a validated destination, no origin, codes, names
   for (const invalid of [null, [NaN, 1], [181, 0], [1, 89], ["5", 7], [8]])
     assert.equal(mapDirections(invalid), null);
 });
+
+test("Google navigation follows the current stop and validates an opt-in origin", () => {
+  const params = (p, o) => new URL(mapDirections(p, "driving", o)).searchParams;
+  const route = params([77.23, 28.51], [77.19, 28.61]);
+  assert.equal(route.get("origin"), "28.61,77.19");
+  assert.equal(route.get("destination"), "28.51,77.23");
+  assert.equal(route.get("dir_action"), "navigate");
+  assert.equal(params([77, 28], [0, 101]).has("origin"), false);
+});

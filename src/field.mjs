@@ -49,7 +49,12 @@ export function distanceKm([lng, lat], [x, y]) {
       Math.sin(((lng - x) * rad) / 2) ** 2;
   return 12742 * Math.asin(Math.sqrt(Math.min(1, h)));
 }
-export function mapDirections(point, mode = "driving") {
+export function mapDirections(
+  point,
+  mode = "driving",
+  origin,
+  preview = false,
+) {
   if (
     !Array.isArray(point) ||
     point.length !== 2 ||
@@ -65,5 +70,14 @@ export function mapDirections(point, mode = "driving") {
     travelmode: mode,
     dir_action: "navigate",
   });
+  if (preview) params.delete("dir_action");
+  if (
+    Array.isArray(origin) &&
+    origin.length === 2 &&
+    origin.every(Number.isFinite) &&
+    Math.abs(origin[0]) <= 180 &&
+    Math.abs(origin[1]) <= 90
+  )
+    params.set("origin", origin[1] + "," + origin[0]);
   return "https://www.google.com/maps/dir/?" + params;
 }

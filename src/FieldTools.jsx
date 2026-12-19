@@ -30,14 +30,20 @@ function Maneuver({ kind }) {
   return <Icon size={26} aria-hidden="true" />;
 }
 
-export function GoogleRoute({ destination, origin, fix, sample = false }) {
-  const [open, show] = useState(sample),
+export function GoogleRoute({
+  destination,
+  origin,
+  fix,
+  sample = false,
+  preview = sample,
+}) {
+  const [open, show] = useState(preview),
     [from, start] = useState(origin),
     [mode, choose] = useState("d");
   const [follow, track] = useState(false),
     last = useRef(0);
   useEffect(() => {
-    if (!fix && !sample) {
+    if (!fix && !origin) {
       track(false);
       start(origin);
       return;
@@ -72,6 +78,42 @@ export function GoogleRoute({ destination, origin, fix, sample = false }) {
     "&output=embed";
   return (
     <div className="wl-google" style={{ width: "100%", minWidth: 0 }}>
+      {mapDirections(destination.point) && (
+        <div style={{ marginBottom: 12 }}>
+          <a
+            className="primary"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              minHeight: 46,
+              padding: "10px 16px",
+              borderRadius: 14,
+              background: "#205749",
+              color: "white",
+            }}
+            href={mapDirections(
+              destination.point,
+              "driving",
+              origin || fix,
+              sample,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerPolicy="no-referrer"
+          >
+            <Navigation size={18} />{" "}
+            {sample ? "Preview in Google Maps" : "Start in Google Maps"}
+          </a>
+          <small style={{ display: "block", marginTop: 6 }}>
+            {sample
+              ? "Sample destination only. Do not travel."
+              : fix
+                ? "Shares your GPS position and this stop with Google. Start while parked."
+                : "Google Maps uses your current location. Start while parked."}
+          </small>
+        </div>
+      )}
       {!open ? (
         <>
           <button type="button" onClick={() => show(true)}>
@@ -104,12 +146,12 @@ export function GoogleRoute({ destination, origin, fix, sample = false }) {
                 <option value="w">Walking</option>
               </select>
             )}
-            {fix && !sample && !follow && (
+            {fix && !origin && !follow && (
               <button type="button" onClick={() => start([...fix])}>
                 Use current GPS in Google Maps
               </button>
             )}
-            {fix && !sample && (
+            {fix && !origin && (
               <button
                 type="button"
                 className="primary"
@@ -491,7 +533,14 @@ export function Directions({
   return (
     <div className="wl-tool">
       <b>Next · {destination.name}</b>
-      {external && <GoogleRoute destination={destination} fix={fix} />}
+      {external && (
+        <GoogleRoute
+          destination={destination}
+          fix={fix}
+          sample={sample}
+          preview={false}
+        />
+      )}
       {external && mapDirections(destination.point) && (
         <details className="wl-roads">
           <summary>Road directions in Google Maps</summary>
@@ -506,7 +555,12 @@ export function Directions({
             {["driving", "walking"].map((mode) => (
               <a
                 key={mode}
-                href={mapDirections(destination.point, mode)}
+                href={mapDirections(
+                  destination.point,
+                  mode,
+                  sample ? undefined : fix,
+                  sample,
+                )}
                 target="_blank"
                 rel="noreferrer noopener"
               >
@@ -554,7 +608,7 @@ export function Directions({
         ) : (
           <button
             type="button"
-            className="primary wl-nav-start"
+            className="wl-nav-start"
             onClick={startNavigation}
           >
             <Navigation size={16} />

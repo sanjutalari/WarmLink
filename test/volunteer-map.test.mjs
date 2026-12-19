@@ -46,3 +46,20 @@ test("Names remain plain text, polar coordinates keep the in-page guide", () => 
   assert.match(html, /Navigate in map/);
   assert.doesNotMatch(html, /<img|Show map|Google Maps|target="_blank"/);
 });
+
+test("Start is a direct Maps link for accepted live stops, previews never request navigation", () => {
+  for (const sample of [true, false]) {
+    const html = renderToStaticMarkup(
+      React.createElement(module.exports.Directions, {
+        external: true,
+        sample,
+        destination: { name: "Park", point: [77, 28] },
+      }),
+    );
+    assert.ok(
+      html.includes(sample ? "Preview in Google Maps" : "Start in Google Maps"),
+    );
+    assert.equal(html.includes("dir_action=navigate"), !sample);
+    assert.ok(html.includes("destination=28%2C77"));
+  }
+});

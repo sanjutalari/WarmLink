@@ -43,6 +43,10 @@ export default function Guide({
   useEffect(() => {
     if (expanded) input.current?.focus({ preventScroll: true });
   }, [expanded]);
+  const compact =
+    !!window.WarmLinkPhone ||
+    /Android|iPhone|iPad/i.test(navigator.userAgent) ||
+    window.matchMedia("(max-width: 800px), (pointer: coarse)").matches;
   const [history, remember] = useState([]),
     [mode, model] = useState("off"),
     [progress, percent] = useState(0),
@@ -67,7 +71,13 @@ export default function Guide({
     write("");
     if (worker.current) resetAI();
   }, [role, board?.id]);
+  useEffect(() => {
+    if (mode !== "loading" && !thinking) return;
+    const timer = setTimeout(() => resetAI("failed"), thinking ? 30000 : 90000);
+    return () => clearTimeout(timer);
+  }, [mode, thinking, progress]);
   function connect() {
+    if (compact) return;
     model("loading");
     try {
       const w = new Worker(new URL("./brain.worker.js", import.meta.url), {
@@ -201,131 +211,135 @@ export default function Guide({
         </div>
       </div>
       <AnimatePresence initial={false}>
-      {expanded && (
-        <m.div
-          key="guide-panel"
-          className="guide-body"
-          initial={{ opacity: 0, height: 0, y: -6 }}
-          animate={{ opacity: 1, height: "auto", y: 0 }}
-          exit={{ opacity: 0, height: 0, y: -6 }}
-          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          style={{ overflow: "hidden" }}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              toggle(false);
-              trigger.current.focus();
-            }
-          }}
-        >
-          <div className="guide-copy" aria-live="polite">
-            {history.length > 0 && (
-              <details className="conversation">
-                <summary>Earlier messages ({history.length})</summary>
-                {history.map((h, i) => (
-                  <div key={i}>
-                    <b>{h.q}</b>
-                    <p>{h.text}</p>
-                  </div>
-                ))}
-              </details>
-            )}
-            {question && <small>You asked · {question}</small>}
-            {thinking && <p>Writing a reply on this device…</p>}
-            {generated && (
-              <div className="chat-reply">
-                <small>AI reply · Verify against current records</small>
-                {generated}
-              </div>
-            )}
-            <strong>{answer.title}</strong>
-            <p>{answer.detail}</p>
-            {answer.target && (
-              <button
-                type="button"
-                disabled={locked}
-                onClick={() => follow(answer)}
-              >
-                {answer.label}
-                <ArrowRight />
-              </button>
-            )}
-          </div>
-          <div className="guide-ask">
-            <div className="guide-chips">
-              {questions.map((q) => (
+        {expanded && (
+          <m.div
+            key="guide-panel"
+            className="guide-body"
+            initial={{ opacity: 0, height: 0, y: -6 }}
+            animate={{ opacity: 1, height: "auto", y: 0 }}
+            exit={{ opacity: 0, height: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            style={{ overflow: "hidden" }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                toggle(false);
+                trigger.current.focus();
+              }
+            }}
+          >
+            <div className="guide-copy" aria-live="polite">
+              {history.length > 0 && (
+                <details className="conversation">
+                  <summary>Earlier messages ({history.length})</summary>
+                  {history.map((h, i) => (
+                    <div key={i}>
+                      <b>{h.q}</b>
+                      <p>{h.text}</p>
+                    </div>
+                  ))}
+                </details>
+              )}
+              {question && <small>You asked · {question}</small>}
+              {thinking && <p>Writing a reply on this device…</p>}
+              {generated && (
+                <div className="chat-reply">
+                  <small>AI reply · Verify against current records</small>
+                  {generated}
+                </div>
+              )}
+              <strong>{answer.title}</strong>
+              <p>{answer.detail}</p>
+              {answer.target && (
                 <button
-                  key={q}
                   type="button"
-                  aria-pressed={question === q}
-                  disabled={thinking}
-                  onClick={() => askNow(q)}
+                  disabled={locked}
+                  onClick={() => follow(answer)}
                 >
-                  {q}
+                  {answer.label}
+                  <ArrowRight />
                 </button>
-              ))}
+              )}
             </div>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (message.trim()) {
-                  askNow(message.trim(), true);
-                }
-              }}
-            >
-              <input
-                ref={input}
-                aria-label="Ask WarmLink guide"
-                placeholder="What should I do next?"
-                value={message}
-                maxLength={180}
-                onChange={(e) => write(e.target.value)}
-              />
-              <button
-                className="primary"
-                disabled={!message.trim() || thinking}
-                aria-label="Ask question"
+            <div className="guide-ask">
+              <div className="guide-chips">
+                {questions.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    aria-pressed={question === q}
+                    disabled={thinking}
+                    onClick={() => askNow(q)}
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (message.trim()) {
+                    askNow(message.trim(), true);
+                  }
+                }}
               >
-                <Send />
-              </button>
-            </form>
-            <div className="guide-chips">
-              {mode === "ready" || mode === "loading" ? (
-                <button type="button" onClick={() => resetAI()}>
-                  {mode === "ready"
-                    ? "AI on · Turn off"
-                    : "Loading " + progress + " MB · Cancel"}
-                </button>
-              ) : (
-                <button type="button" onClick={connect}>
-                  Enable conversational AI
-                </button>
-              )}
-              {question && (
+                <input
+                  ref={input}
+                  aria-label="Ask WarmLink guide"
+                  placeholder="What should I do next?"
+                  value={message}
+                  maxLength={180}
+                  onChange={(e) => write(e.target.value)}
+                />
                 <button
-                  disabled={thinking}
-                  onClick={() => {
-                    remember([]);
-                    ask("");
-                    reply("");
-                    write("");
-                  }}
+                  className="primary"
+                  disabled={!message.trim() || thinking}
+                  aria-label="Ask question"
                 >
-                  Clear chat
+                  <Send />
                 </button>
-              )}
+              </form>
+              <div className="guide-chips">
+                {compact ? (
+                  <small>Mobile Guide · Ready</small>
+                ) : mode === "ready" || mode === "loading" ? (
+                  <button type="button" onClick={() => resetAI()}>
+                    {mode === "ready"
+                      ? "AI on · Turn off"
+                      : "Loading " + progress + " MB · Cancel"}
+                  </button>
+                ) : (
+                  <button type="button" onClick={connect}>
+                    Enable conversational AI
+                  </button>
+                )}
+                {question && (
+                  <button
+                    disabled={thinking}
+                    onClick={() => {
+                      remember([]);
+                      ask("");
+                      reply("");
+                      write("");
+                    }}
+                  >
+                    Clear chat
+                  </button>
+                )}
+              </div>
+              <small>
+                {compact
+                  ? "The built-in topic model answers from current records. No extra download. "
+                  : mode === "failed"
+                    ? "Model unavailable here. Check memory and network, or use guided answers. "
+                    : mode === "ready"
+                      ? "Qwen 2.5 runs locally. "
+                      : "Guided answers are active. Optional local AI may download several hundred MB. Use Wi-Fi. "}
+                {demo ? "Sample data." : "Only question topics are logged."} You
+                confirm every change.
+              </small>
             </div>
-            <small>
-              {mode === "failed"
-                ? "Model unavailable here. Check memory and network, or use guided answers. "
-                : mode === "ready"
-                  ? "Qwen 2.5 runs locally. "
-                  : "Guided answers are active. Optional local AI may download several hundred MB. Use Wi-Fi. "}
-              {demo ? "Sample data." : "Only question topics are logged."} You
-              confirm every change.
-            </small>
-          </div>
-        </m.div>
-      )}
+          </m.div>
+        )}
       </AnimatePresence>
     </aside>
   );

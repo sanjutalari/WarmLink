@@ -24,6 +24,8 @@ const assert = require("node:assert/strict");
     await page.goto(url + "demo");
     await page.getByText("Redirect 40 blankets", { exact: true }).waitFor();
     await click("Ask guide");
+    await page.getByText("Mobile Guide · Ready").waitFor();
+    assert.equal(await page.getByText("Enable conversational AI").count(),0);
     await page.getByLabel("Ask WarmLink guide").fill("What changed?");
     await click("Ask question");
     await page.getByText("Latest recorded change").waitFor();

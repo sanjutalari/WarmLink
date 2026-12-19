@@ -232,7 +232,7 @@ export function answerGuide(input, { board: b, role, network, advice, demo }) {
       if (t && !t.proposal && t.status !== "arrived")
         return answer(
           "Use the current stop",
-          "While parked, choose Show Google Maps here and Start GPS. Use current GPS to share your origin for a road route. Drive or Walk opens full Google navigation.",
+          "While parked, tap Start in Google Maps for the accepted stop. Google Maps uses your location. After accepting a reroute, start again for the new stop. Demo stops are previews only.",
           "trip-" + t.id,
           "Find my stop",
         );
