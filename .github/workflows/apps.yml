@@ -57,6 +57,7 @@ jobs:
             launch.png
             launch-start.png
             sign-in.png
+            alerts-dark.png
             update-check.png
             crash.txt
             boot-log.txt

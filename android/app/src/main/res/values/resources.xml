@@ -4,7 +4,14 @@
     <item name="android:windowBackground">#EFF4FF</item>
     <item name="android:statusBarColor">#EFF4FF</item>
     <item name="android:windowLightStatusBar">true</item>
-    <item name="android:navigationBarColor">#080F20</item>
+    <item name="android:navigationBarColor">#000000</item>
+  </style>
+  <style name="NightDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+    <item name="android:colorAccent">#8EC0FF</item>
+    <item name="android:colorBackground">#111111</item>
+    <item name="android:windowBackground">@drawable/night_dialog</item>
+    <item name="android:textColorPrimary">#F5F4F1</item>
+    <item name="android:textColorSecondary">#C4C4C4</item>
   </style>
   <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://k3f3jrld6aa26qflqc67ciwsva0hgxkx.lambda-url.ap-southeast-2.on.aws\"}}]</string>
 </resources>

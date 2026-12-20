@@ -374,8 +374,7 @@ export function Gate({ children }) {
             in South Delhi
           </h1>
           <p>
-            One shared record for every pickup, route change and confirmed
-            delivery.
+            See who’s on the road, which shelters still need blankets, and what arrived.
           </p>
         </div>
       </aside>

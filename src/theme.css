@@ -53,42 +53,48 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #080f20;
-  --surface: #14243ccb;
-  --surface-solid: #14233a;
-  --bg-frosted: #182c46cd;
-  --bg-frosted-solid: #152541;
-  --surface-alt: #223553b5;
-  --surface-hover: #2a4568ef;
-  --header-bg: #101d36ce;
-  --glass-bg: #101c33bc;
-  --glass-tint: #253a57ab;
-  --glass-rim: #ffffff45;
-  --glass-edge: #cce5ff33;
-  --border: #374d6d;
-  --border-glass: #b9d6ff30;
-  --border-strong: #627fa5;
-  --ink: #f7faff;
-  --ink-soft: #d4e5ff;
-  --mute: #b3c9e6;
-  --primary: #0065db;
-  --primary-hover: #0055ca;
-  --primary-ink: #ffffff;
-  --primary-soft: #63a9ff29;
-  --primary-tint: #183967;
-  --accent: #ac9dff;
-  --accent-solid: #6353d2;
-  --accent-hover: #5546c8;
-  --accent-soft: #2c2757;
-  --accent-border: #615aa2;
-  --accent-ink: #dedaff;
-  --dark: #12203b;
-  --green: #89c6ff;
-  --line: #354967;
-  --line-strong: #6081ab;
-  --sheen: #b4d8ff1c;
-  --shade: 0 3 16;
-  --action: #91ccff;
+  --bg: #000;
+  --surface: #101010;
+  --surface-solid: #111;
+  --surface-alt: #191919;
+  --surface-hover: #242424;
+  --bg-frosted: #1c1c1c;
+  --bg-frosted-solid: #1c1c1c;
+  --header-bg: #101010f2;
+  --glass-bg: #111111ef;
+  --glass-tint: #141414;
+  --glass-rim: #ffffff15;
+  --glass-edge: #ffffff0a;
+  --border: #303030;
+  --border-glass: #ffffff1c;
+  --border-strong: #575757;
+  --ink: #f6f5f1;
+  --ink-soft: #dad9d6;
+  --mute: #aeaeae;
+  --primary: #1461b7;
+  --primary-hover: #185eaa;
+  --primary-ink: #fff;
+  --primary-soft: #97c4ff19;
+  --primary-tint: #192738;
+  --accent: #edb66c;
+  --accent-solid: #945215;
+  --accent-hover: #7d420b;
+  --accent-soft: #201a12;
+  --accent-border: #57442b;
+  --accent-ink: #ffcf8f;
+  --dark: #111;
+  --green: #a7cdf9;
+  --line: var(--border);
+  --line-strong: var(--border-strong);
+  --action: #98c6ff;
+  --radius-lg: 20px;
+  --radius-md: 15px;
+  --sheen: #ffffff06;
+  --shade: 0 0 0;
+  --glass-sheen: linear-gradient(168deg, var(--sheen), transparent 50%);
+  --shadow-card: 0 1px 3px #0005;
+  --shadow-dock: inset 0 1px #ffffff08, 0 6px 18px #0005;
+  --shadow-pop: 0 16px 44px #0009;
 }
 
 /* Base canvas */
@@ -119,12 +125,7 @@ body::before {
     radial-gradient(ellipse 68% 105% at 103% 12%, #b9adff7a, transparent 72%),
     radial-gradient(ellipse 90% 90% at 78% 120%, #8feaff75, transparent 70%);
 }
-[data-theme="dark"] body::before {
-  background:
-    radial-gradient(ellipse 68% 98% at 4% -18%, #094483, transparent 74%),
-    radial-gradient(ellipse 58% 99% at 100% 17%, #312662, transparent 72%),
-    radial-gradient(ellipse 76% 85% at 72% 117%, #073451, transparent 71%);
-}
+[data-theme="dark"] body::before { display: none; }
 
 /* Hidden SVG optical lens filter definition */
 .wl-liquid-defs {
@@ -788,7 +789,7 @@ button.accent {
 }
 
 [data-theme="dark"] button.accent {
-  color: #141A1D;
+  color: #fff;
 }
 
 button.accent:hover:not(:disabled) {
@@ -819,8 +820,8 @@ button.accent:hover:not(:disabled) {
   [data-theme="dark"] {
     --surface: var(--surface-solid);
     --bg-frosted: var(--bg-frosted-solid);
-    --surface-alt: #132745;
-    --surface-hover: #243e61;
+    --surface-alt: #181818;
+    --surface-hover: #242424;
     --header-bg: var(--surface-solid);
     --glass-bg: var(--surface-solid);
     --glass-tint: var(--bg-frosted-solid);

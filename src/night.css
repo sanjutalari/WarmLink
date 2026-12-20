@@ -1,0 +1,152 @@
+/* The night shift. Keep the canvas black and give colour a job. */
+html[data-theme="dark"] {
+  --drop: radial-gradient(ellipse 84% 60% at 50% -24%, #ffffff52, transparent 95%),
+    linear-gradient(#206cbe, #1255a1 75%, #165eac);
+  --drop-edge: inset 0 1px #ffffff42, inset 0 -1px #ffffff15;
+  --story: "Lora Variable", Georgia, serif;
+}
+[data-theme="dark"] :is(.wl-header-wrap,.wl-mobile-nav,.wl-mode-strip) {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-dock);
+}
+[data-theme="dark"] :is(.wl-header-wrap,.wl-mobile-nav) {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+[data-theme="dark"] .wl-header-wrap::before { background: none; }
+[data-theme="dark"] :is(.wl-mode-strip,.wl-nav,.rl-tabs) {
+  background: #101010;
+  box-shadow: none;
+}
+[data-theme="dark"] :is(.wl-nav-pill,.rl-tabs a[aria-current]) {
+  background: linear-gradient(#303030, #242424);
+  border-color: #444;
+  box-shadow: inset 0 1px #ffffff17, 0 1px 3px #0006;
+}
+[data-theme="dark"] :is(.wl-nav-item.active,.wl-mode-chip.is-active) svg { color: var(--action); }
+[data-theme="dark"] .wl-brand-mark { color: var(--ink); background: #222; box-shadow: inset 0 0 0 1px #ffffff18; }
+[data-theme="dark"] :is(.wl-nav-item, .wl-mode-chip, .rl-tabs a):hover { color: var(--ink); }
+[data-theme="dark"] :is(.card,.metric,.rl-box,.wl-network article,.ad-grid section,.judge-links a,.loginbox,.guide,.prefs-group) {
+  box-shadow: none;
+  background-image: none;
+  border-color: #282828;
+}
+[data-theme="dark"] button.primary:hover:not(:disabled) {
+  box-shadow: var(--drop-edge);
+  border-color: #8dc6ff80;
+}
+[data-theme="dark"] button.primary::after { display: none; }
+[data-theme="dark"] :is(input:not([type=checkbox],[type=radio]),select,textarea) {
+  background: #161616;
+  color: var(--ink);
+  border-color: #424242;
+}
+[data-theme="dark"] :is(input,textarea)::placeholder { color: #9a9a9a; }
+[data-theme="dark"] :is(.wl-icon-btn,.wl-user-btn) {
+  background: #191919 !important;
+  border-color: #343434 !important;
+  box-shadow: none;
+}
+[data-theme="dark"] :is(.guide-alert,.wl-feedback,.wl-proposal) {
+  background: #17140f;
+  border: 1px solid #453725;
+}
+[data-theme="dark"] .guide-alert .guide-mark {
+  background: #34291c;
+  color: var(--accent);
+  border-radius: 50%;
+}
+[data-theme="dark"] button.accent {
+  color: #211606;
+  background: #eac087;
+  border-color: #eac087;
+  box-shadow: none;
+}
+[data-theme="dark"] button.accent:hover:not(:disabled) { background: #fbd39c; border-color: #fbd39c; }
+[data-theme="dark"] :is(.wl-nav-card,.wl-network .wl-nav) {
+  background: #131313;
+  border-color: var(--border);
+  color: var(--ink);
+}
+[data-theme="dark"] dialog { background-color: var(--surface-solid); }
+[data-theme="dark"] dialog::backdrop { background: #000b; }
+[data-theme="dark"] .toast { background: #222; color: var(--ink); border-color: #474747; }
+[data-theme="dark"] :is(.wl-journey,.metric,.card,.guide,.rl-box,.wl-mode-strip,.wl-network article,.loginbox) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Preserve the warmth of the street lights in the South Delhi illustration. */
+[data-theme="dark"] .portal aside {
+  background-image: linear-gradient(20deg, #000 4%, #0009 29%, #0002 68%, #0008), url("/shift.webp");
+  box-shadow: none;
+}
+[data-theme="dark"] :is(.portal aside h1,.judges-cover h1) {
+  font-family: var(--story);
+  font-weight: 520;
+  line-height: 1.14;
+  color: #fff8eb;
+}
+[data-theme="dark"] .portal aside p { color: #e2ddd3; }
+[data-theme="dark"] .loginbox {
+  background: #090909;
+  border: 1px solid #262626;
+  border-radius: 24px;
+}
+[data-theme="dark"] .loginbox .tag {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #c6c3bc;
+}
+[data-theme="dark"] .loginbox h1 { margin-top: 9px; font-weight: 620; }
+[data-theme="dark"] .portal-demo-grid a {
+  background: #141414;
+  border-color: #292929;
+  color: var(--ink-soft);
+  box-shadow: none;
+}
+[data-theme="dark"] .portal-demo-grid svg { color: #aaa; }
+[data-theme="dark"] .portal-demo-grid a:hover { color: white; background: #202020; }
+[data-theme="dark"] .portal-demo-grid a:first-child svg { color: var(--accent); }
+[data-theme="dark"] .judges-cover {
+  background: linear-gradient(100deg,#060606f5 10%,#060606bf 65%, #0007), url("/shift.webp") left center / cover;
+  border: 1px solid #292929;
+  box-shadow: none;
+}
+[data-theme="dark"] .judges-cover :is(p,span) { color: #d6d4cf; }
+[data-theme="dark"] .judges-cover small { color: #f4c686; }
+[data-theme="dark"] .judge-math {
+  background: #101010ed;
+  border-color: #ffffff24;
+  box-shadow: none;
+}
+[data-theme="dark"] .judge-math strong { font-size: 30px; font-weight: 560; }
+[data-theme="dark"] .judge-math i { background: linear-gradient(90deg, #e7b877 60%, #373737 60%); }
+[data-theme="dark"] .judge-math i:last-of-type { background: #aecbb7; }
+[data-theme="dark"] .judge-play { background: #f5efe3; color: #17130e; }
+[data-theme="dark"] .judge-play:hover { background: white; }
+[data-theme="dark"] .judge-steps article {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #373737;
+  border-radius: 0;
+  padding-inline: 2px;
+}
+[data-theme="dark"] .judge-steps { gap: 24px; }
+[data-theme="dark"] .judge-steps article div { color: #ddbc8b; }
+@media (max-width: 760px) {
+  [data-theme="dark"] .portal aside {
+    background-image: linear-gradient(0deg,#000, #0004 84%), url("/shift.webp");
+    border-radius: 0;
+    background-position: left 34%;
+  }
+  [data-theme="dark"] .portal section { padding-top: 0; }
+  [data-theme="dark"] .loginbox { background: #000; padding-inline: 5px; border: none; }
+  [data-theme="dark"] .judges-cover {
+    background: linear-gradient(#0009,#0b0b0b 48%), url("/shift.webp") left top / auto 55% no-repeat;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="dark"] .judge-math { background: #111; }
+}

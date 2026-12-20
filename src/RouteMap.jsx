@@ -46,7 +46,7 @@ export default function RouteMap({ run: r, p, detail, large }) {
             patternTransform="rotate(-19)"
             patternUnits="userSpaceOnUse"
           >
-            <rect width="88" height="69" fill="#eff4ff" />
+            <rect width="88" height="69" fill="var(--paper, #eff4ff)" />
             {[
               [2, 2, 27, 22],
               [32, 2, 54, 22],
@@ -62,13 +62,13 @@ export default function RouteMap({ run: r, p, detail, large }) {
                 width={w}
                 height={h}
                 rx="2"
-                fill={i % 2 ? "#dce7f7" : "#dbe3f2"}
+                fill={i % 2 ? "var(--block, #dce7f7)" : "var(--block-alt, #dbe3f2)"}
               />
             ))}
           </pattern>
         </defs>
         <rect width="600" height="288" fill="url(#blocks)" />
-        <g fill="#c6e7e7">
+        <g fill="var(--park, #c6e7e7)">
           {[
             "M0 20 L89 35 70 94 25 89 0 69",
             "M130 214 L165 180 207 189 185 252 133 273",
@@ -81,7 +81,7 @@ export default function RouteMap({ run: r, p, detail, large }) {
         </g>
         <path
           d="M588 -10Q517 50 588 103 T596 310"
-          stroke="#b5cbe4"
+          stroke="var(--river, #b5cbe4)"
           strokeWidth="31"
           fill="none"
         />
@@ -90,7 +90,7 @@ export default function RouteMap({ run: r, p, detail, large }) {
             key={w}
             fill="none"
             strokeLinejoin="round"
-            stroke={w === 11 ? "#c4d6f1" : "#ffffff"}
+            stroke={w === 11 ? "var(--road-edge, #c4d6f1)" : "var(--road, #ffffff)"}
             strokeWidth={w}
           >
             {street.map((d, i) => (
@@ -98,7 +98,7 @@ export default function RouteMap({ run: r, p, detail, large }) {
             ))}
           </g>
         ))}
-        <g fontSize="10" letterSpacing="1.3" fontWeight="600" fill="#415c80">
+        <g fontSize="10" letterSpacing="1.3" fontWeight="600" fill="var(--district, #415c80)">
           <text x="174" y="49">
             KIDWAI NAGAR
           </text>
@@ -117,7 +117,7 @@ export default function RouteMap({ run: r, p, detail, large }) {
             key={i}
             d={route(active[i], q)}
             fill="none"
-            stroke="#0061d5"
+            stroke="var(--route, #0061d5)"
             strokeWidth="5"
             strokeLinejoin="round"
           />
@@ -128,7 +128,7 @@ export default function RouteMap({ run: r, p, detail, large }) {
               key={i}
               d={route(i ? next[i - 1] : r?.from || 0, q)}
               fill="none"
-              stroke="#6453e2"
+              stroke="var(--redirect, #6453e2)"
               strokeWidth="4.5"
               strokeDasharray="8 6"
             />
@@ -154,12 +154,12 @@ export default function RouteMap({ run: r, p, detail, large }) {
               r="16"
               fill={
                 !i
-                  ? "#10203b"
+                  ? "var(--depot, #10203b)"
                   : next.includes(i) && !current.includes(i)
-                    ? "#6453e2"
-                    : "#0061d5"
+                    ? "var(--alt-pin, #6453e2)"
+                    : "var(--pin, #0061d5)"
               }
-              stroke="white"
+              stroke="var(--pin-edge, white)"
               strokeWidth="3"
             />
             {i ? (
@@ -182,12 +182,12 @@ export default function RouteMap({ run: r, p, detail, large }) {
                 width="114"
                 height="24"
                 rx="6"
-                fill="white"
+                fill="var(--label-bg, white)"
               />
               <text
                 textAnchor="middle"
                 y="4"
-                fill="#10203b"
+                fill="var(--label-text, #10203b)"
                 fontSize="11.3"
                 fontWeight="800"
               >
@@ -198,7 +198,7 @@ export default function RouteMap({ run: r, p, detail, large }) {
         ))}
         {r?.status === "moving" && !r.from && current[0] === 1 && (
           <g transform="translate(184 144)">
-            <circle r="15" fill="#6453e2" stroke="#FFFFFF" strokeWidth="2" />
+            <circle r="15" fill="var(--alt-pin, #6453e2)" stroke="#FFFFFF" strokeWidth="2" />
             <Truck x="-9" y="-9" size="18" color="#FFFFFF" />
           </g>
         )}

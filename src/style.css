@@ -348,7 +348,23 @@ small {
   background: #e2eaf8;
 }
 [data-theme="dark"] .map {
-  filter: brightness(0.86) contrast(1.04) saturate(0.82);
+  background: #111;
+  --paper: #131313;
+  --block: #1e1e1e;
+  --block-alt: #212121;
+  --park: #1d2c23;
+  --river: #1b2b3c;
+  --road-edge: #151515;
+  --road: #383838;
+  --district: #aaa;
+  --route: #78b6ff;
+  --redirect: #f5b357;
+  --pin: #175da4;
+  --alt-pin: #904812;
+  --depot: #161616;
+  --pin-edge: #e8e8e8;
+  --label-bg: #080808;
+  --label-text: #f7f7f7;
 }
 .map svg {
   display: block;

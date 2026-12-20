@@ -30,6 +30,8 @@ def capture(filename):
     with open(filename, "wb") as image:
         subprocess.run(["adb","exec-out","screencap","-p"], stdout=image, timeout=25, check=True)
 
+tap("Switch to dark winter theme")
+time.sleep(1)
 capture("sign-in.png")
 tap("Settings and about")
 tap("Check for updates")
@@ -48,6 +50,8 @@ for _ in range(10):
 else:
     raise RuntimeError("Timed out while checking for updates")
 tap("Android alerts")
+time.sleep(1)
+capture("alerts-dark.png")
 tap("Test in 30 seconds")
 time.sleep(3)
 before = shell("pidof",PACKAGE)

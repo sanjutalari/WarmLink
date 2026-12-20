@@ -33,6 +33,7 @@ import {
   Activity,
 } from "lucide-react";
 import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/lora";
 import { flushSync } from "react-dom";
 import "./theme.css";
 import "./style.css";
@@ -1420,6 +1421,7 @@ function Workspace({ route }) {
 }
 import { Preferences, JudgeWalkthrough } from "./Companion.jsx";
 import "./liquid.css";
+import "./night.css";
 
 // Keep the active shift and the authentication gate mounted during in-app
 // navigation. The install sheet belongs to Preferences, not the route tree.

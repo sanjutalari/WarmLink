@@ -50,6 +50,7 @@ export function Preferences() {
     const sync = () => update(navigator.onLine);
     const prompt = () => install(!!installPrompt);
     const reveal = () => {
+      setSnow(snowDefault());
       setDark(document.documentElement.dataset.theme === "dark");
       open(true);
       if (!ref.current.open) ref.current.showModal();
@@ -180,6 +181,7 @@ export function Preferences() {
                   onChange={(e) => {
                     setDark(e.target.checked);
                     change("wltheme", e.target.checked ? "dark" : "light");
+                    setSnow(snowDefault(e.target.checked));
                   }}
                 />
               </label>
@@ -299,8 +301,7 @@ export function JudgeWalkthrough() {
             <small>JUDGE WALKTHROUGH · DELHI SIMULATION</small>
             <h1>Two vans. One change of plan.</h1>
             <p>
-              Another group reaches Park first. Can you get the remaining
-              blankets to the right doors?
+              A partner delivers 40 blankets to Park before Maya arrives. Station still needs 40. Can you redirect her in time?
             </p>
             <a className="judge-play" href="/demo#relay">
               <Play size={18} fill="currentColor" />
@@ -311,17 +312,16 @@ export function JudgeWalkthrough() {
           <div className="judge-math">
             <div>
               <Layers size={19} />
-              Useful team blankets
+              Team blankets reaching a shelter
             </div>
-            <span>Fixed routes · calculated</span>
+            <span>If both vans stay on course</span>
             <strong>60 / 100</strong>
             <i />
-            <span>After the two handoffs · target</span>
+            <span>If Maya takes the new route</span>
             <strong>100 / 100</strong>
             <i />
             <p>
-              Another 40 come from the partner. Keep those separate from the
-              team’s 100.
+              The partner’s 40 blankets are counted separately.
             </p>
           </div>
         </section>

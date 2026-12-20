@@ -5,11 +5,11 @@ export const appVersion = phone
   ? navigator.userAgent.match(/WarmLinkAndroid\/([\d.]+)/)?.[1]
   : null;
 export const releases = "https://github.com/sanjutalari/WarmLink/releases/latest";
-export const snowDefault = () => {
+export const snowDefault = (dark = document.documentElement.dataset.theme === "dark") => {
   try {
     const value = localStorage.getItem("wl-snow");
-    return value == null ? !phone : value === "on";
-  } catch { return !phone; }
+    return value == null ? !phone && !dark : value === "on";
+  } catch { return !phone && !dark; }
 };
 
 if (phone) document.documentElement.dataset.phone = "android";

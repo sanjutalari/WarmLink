@@ -29,7 +29,7 @@ export function initTheme() {
     const theme = saved === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#080f20" : "#eff4ff");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#eff4ff");
     return theme;
   } catch {
     return "light";
@@ -55,7 +55,7 @@ export function useTheme() {
       localStorage.setItem("wltheme", theme);
     } catch {}
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#080f20" : "#eff4ff");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#eff4ff");
   }, [theme]);
   const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
   return { theme, toggle };
@@ -282,12 +282,13 @@ export function MotionRoot({ children }) {
   useEffect(() => {
     initTheme();
     const root = document.documentElement;
-    const syncBars = () => window.WarmLinkPhone?.postMessage(root.dataset.theme === "dark" ? "dark" : "light");
+    const syncBars = () => {
+      window.WarmLinkPhone?.postMessage(root.dataset.theme === "dark" ? "dark" : "light");
+      setSnow(snowDefault());
+    };
     const observer = new MutationObserver(syncBars);
-    if (phone) {
-      syncBars();
-      observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-    }
+    syncBars();
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     const sync = ({ detail }) => {
       if (detail.key === "wl-snow") setSnow(detail.value === "on");
     };

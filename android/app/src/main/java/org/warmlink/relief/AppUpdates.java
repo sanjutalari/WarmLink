@@ -1,6 +1,5 @@
 package org.warmlink.relief;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
@@ -24,22 +23,22 @@ final class AppUpdates {
     static final int PERMISSION=87;
     private static final String REPO="sanjutalari/WarmLink";
     private static final String RELEASE="https://github.com/"+REPO+"/releases/";
-    private final Activity host;
+    private final MainActivity host;
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
     private File ready;
     private boolean busy;
-    AppUpdates(Activity host){this.host=host;}
+    AppUpdates(MainActivity host){this.host=host;}
     void close(){worker.shutdownNow();}
     private boolean alive(){return !host.isFinishing() && !host.isDestroyed();}
     private void result(Runnable action){
         host.runOnUiThread(()->{busy=false;if(alive())action.run();});
     }
     private void message(String title,String body){
-        if(alive())new AlertDialog.Builder(host).setTitle(title).setMessage(body)
+        if(alive())host.dialog().setTitle(title).setMessage(body)
             .setPositiveButton("Done",null).show();
     }
     private void failed(){
-        result(()->new AlertDialog.Builder(host).setTitle("Update unavailable")
+        result(()->host.dialog().setTitle("Update unavailable")
             .setMessage("Could not verify a release. Your app has not changed. Check your connection or try again later.")
             .setNegativeButton("Close",null)
             .setPositiveButton("Release page",(d,i)->{
@@ -48,7 +47,7 @@ final class AppUpdates {
             }).show());
     }
     private AlertDialog progress(String text){
-        AlertDialog dlg=new AlertDialog.Builder(host).setTitle("WarmLink "+BuildConfig.VERSION_NAME)
+        AlertDialog dlg=host.dialog().setTitle("WarmLink "+BuildConfig.VERSION_NAME)
             .setMessage(text).setCancelable(false).create();
         dlg.show();
         return dlg;
@@ -115,7 +114,7 @@ final class AppUpdates {
                     if(size<1 || size>52428800 || !digest.matches("sha256:[a-f0-9]{64}"))throw new IOException();
                     result(()->{
                         dlg.dismiss();
-                        new AlertDialog.Builder(host).setTitle("WarmLink "+version+" available")
+                        host.dialog().setTitle("WarmLink "+version+" available")
                             .setMessage(String.format(Locale.US,"Download %.1f MB from WarmLink on GitHub? Android will ask before installing.",size/1048576.0))
                             .setNegativeButton("Later",null)
                             .setPositiveButton("Download",(d,k)->download(version,code,file,size,digest)).show();
@@ -157,7 +156,7 @@ final class AppUpdates {
                 result(()->{
                     dlg.dismiss();ready=apk;
                     if(Build.VERSION.SDK_INT>=26 && !pm.canRequestPackageInstalls()){
-                        new AlertDialog.Builder(host).setTitle("Allow this update")
+                        host.dialog().setTitle("Allow this update")
                             .setMessage("Android requires permission for WarmLink to open its signed updates. You can revoke it after installation.")
                             .setNegativeButton("Cancel",null)
                             .setPositiveButton("Settings",(d,k)->{

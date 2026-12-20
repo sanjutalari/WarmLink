@@ -60,7 +60,7 @@ button.primary:hover:not(:disabled), button.accent:hover:not(:disabled) {
     radial-gradient(ellipse at 84% 30%, #74cffa60, transparent 68%);
   opacity: .84;
 }
-[data-theme="dark"] .portal section::before { opacity: .42; }
+[data-theme="dark"] .portal section::before { display: none; }
 .loginbox {
   border-radius: 32px;
   width: min(432px,100%);
@@ -212,9 +212,9 @@ html[data-phone] {
   --glass-tint: #dfedfff2;
 }
 html[data-phone][data-theme="dark"] {
-  --surface: #13243cef;
-  --glass-bg: #131f38f5;
-  --glass-tint: #1b3050f5;
+  --surface: #101010;
+  --glass-bg: #121212;
+  --glass-tint: #151515;
 }
 html[data-phone] body :where(*, *::before, *::after),
 html[data-phone] .companion::backdrop {

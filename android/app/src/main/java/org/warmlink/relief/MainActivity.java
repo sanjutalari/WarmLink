@@ -35,8 +35,21 @@ public class MainActivity extends Activity {
     private static final int ICE = Color.rgb(239,244,255);
     private LinearLayout root;
     private AppUpdates updates;
+    private boolean night;
+    private int ink(){return night?Color.rgb(244,243,240):INK;}
+    AlertDialog.Builder dialog(){
+        return night ? new AlertDialog.Builder(this,R.style.NightDialog) : new AlertDialog.Builder(this);
+    }
     private void appearance(boolean dark){
-        int bar=dark?Color.rgb(8,15,32):ICE;
+        night=dark;
+        getSharedPreferences("appearance", MODE_PRIVATE).edit().putBoolean("night",dark).apply();
+        int bar=dark?Color.BLACK:ICE;
+        content.setBackgroundColor(bar);
+        if(web!=null) web.setBackgroundColor(bar);
+        if(offline!=null){
+            offline.setTextColor(ink());
+            offline.setBackgroundColor(bar);
+        }
         root.setBackgroundColor(bar);
         Window window=getWindow();
         if(Build.VERSION.SDK_INT>=30) {
@@ -89,17 +102,18 @@ public class MainActivity extends Activity {
         content.setBackgroundColor(ICE);
         root.addView(content,new LinearLayout.LayoutParams(-1,-1));
         setContentView(root);
-        appearance(false);
+        appearance(getSharedPreferences("appearance",MODE_PRIVATE).getBoolean("night",false));
         progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
         progress.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.rgb(0,110,238)));
         content.addView(progress,new FrameLayout.LayoutParams(-1,dp(2),Gravity.TOP));
         offline=new TextView(this);
         offline.setGravity(Gravity.CENTER); offline.setPadding(dp(30),dp(24),dp(30),dp(24));
-        offline.setBackgroundColor(ICE); offline.setTextColor(INK); offline.setTextSize(18);
+        offline.setBackgroundColor(night?Color.BLACK:ICE); offline.setTextColor(ink()); offline.setTextSize(18);
         offline.setVisibility(View.GONE); offline.setOnClickListener(v->load(target));
         content.addView(offline,-1,-1);
         try {
             web=new WebView(this);
+            web.setBackgroundColor(night?Color.BLACK:ICE);
             content.addView(web,0,new FrameLayout.LayoutParams(-1,-1));
             WebSettings settings=web.getSettings();
             settings.setUserAgentString(settings.getUserAgentString()+" WarmLinkAndroid/"+BuildConfig.VERSION_NAME);
@@ -229,14 +243,14 @@ public class MainActivity extends Activity {
         }
     }
     private void menu(){
-        new AlertDialog.Builder(this).setTitle("WarmLink")
+        dialog().setTitle("WarmLink")
             .setItems(new String[]{"Team workspace","Judge walkthrough","Reload page","About WarmLink","Check for updates","Android alerts"},(d,i)->{
                 if(i==0)load(Alerts.ORIGIN+"/");
                 if(i==1)load(Alerts.ORIGIN+"/demo#judges");
                 if(i==2 && web!=null)web.reload();
                 if(i==4)updates.check();
                 if(i==5)alerts();
-                if(i==3)new AlertDialog.Builder(this).setTitle("WarmLink "+BuildConfig.VERSION_NAME)
+                if(i==3)dialog().setTitle("WarmLink "+BuildConfig.VERSION_NAME)
                     .setMessage("Winter relief coordination\n\nYour Android app uses the live AWS workspace. Sample shifts stay separate. A connection is required. Manage notifications in Alerts.")
                     .setPositiveButton("Done",null).show();
             }).show();
@@ -257,13 +271,13 @@ public class MainActivity extends Activity {
         String last=checked==0 ? "Waiting for the first check" : "Last sync · "+DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(checked));
         LinearLayout panel=new LinearLayout(this); panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(20),dp(12),dp(20),dp(10));
-        TextView text=new TextView(this); text.setTextColor(INK); text.setTextSize(15);
+        TextView text=new TextView(this); text.setTextColor(ink()); text.setTextSize(15);
         text.setText((active ? "Team alerts enabled\n"+last : "Sign in with an approved account to enable team alerts.")+
             "\n\nAndroid checks AWS about every 15 minutes. Battery limits or poor signal can delay alerts. Force stop pauses checks.\n\nThe sample test runs after 30 seconds. Close the app normally to try it.");
         panel.addView(text);
         ScrollView scroll=new ScrollView(this);
         scroll.addView(panel);
-        AlertDialog dlg=new AlertDialog.Builder(this).setTitle("Android alerts").setView(scroll).setPositiveButton("Done",null).create();
+        AlertDialog dlg=dialog().setTitle("Android alerts").setView(scroll).setPositiveButton("Done",null).create();
         String[] names={active?"Check now":"Enable team alerts","Test in 30 seconds","Android settings",active?"Turn off team alerts":""};
         for(String name:names){
             if(name.isEmpty())continue;
@@ -280,7 +294,7 @@ public class MainActivity extends Activity {
                 else if(name.equals(names[2]))settings();
                 else {disable();note("Team alerts turned off on this phone.");}
             });
-            button.setTextColor(INK); button.setGravity(Gravity.CENTER_VERTICAL);
+            button.setTextColor(ink()); button.setGravity(Gravity.CENTER_VERTICAL);
             panel.addView(button,-1,dp(48));
         }
         dlg.show();
