@@ -150,6 +150,6 @@ public final class Alerts extends Worker {
         c.getSystemService(NotificationManager.class).notify(kind, id.hashCode(), b.setSmallIcon(R.drawable.ic_alert)
             .setContentTitle(title).setContentText(message).setContentIntent(open).setAutoCancel(true)
             .setOnlyAlertOnce(true).setVisibility(Notification.VISIBILITY_PRIVATE)
-            .setColor(Color.rgb(33,70,64)).build());
+            .setColor(Color.rgb(0,102,220)).build());
     }
 }

@@ -14,14 +14,15 @@ def tap(label):
         shell("uiautomator", "dump", "/sdcard/window.xml")
         root = ET.fromstring(shell("cat", "/sdcard/window.xml"))
         for n in root.iter("node"):
-            if n.get("text", "").lower() == label.lower() and n.get("package") == PACKAGE:
+            if label.lower() in (n.get("text", "").lower(), n.get("content-desc", "").lower()) and n.get("package") == PACKAGE:
                 l, t, r, b = map(int,re.findall(r"\d+", n.get("bounds")))
                 shell("input", "tap", str((l+r)//2),str((t+b)//2))
                 return
         time.sleep(1)
     raise RuntimeError("Control missing: " + label)
 
-tap("Alerts")
+tap("Settings and about")
+tap("Android alerts")
 tap("Test in 30 seconds")
 time.sleep(3)
 before = shell("pidof",PACKAGE)

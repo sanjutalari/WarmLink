@@ -31,8 +31,28 @@ public class MainActivity extends Activity {
     private boolean busy;
     private int generation;
     private String target;
-    private static final int PINE = Color.rgb(31,68,62);
-    private static final int CREAM = Color.rgb(249,247,239);
+    private static final int INK = Color.rgb(15,33,62);
+    private static final int ICE = Color.rgb(239,244,255);
+    private LinearLayout root;
+    private AppUpdates updates;
+    private void appearance(boolean dark){
+        int bar=dark?Color.rgb(8,15,32):ICE;
+        root.setBackgroundColor(bar);
+        Window window=getWindow();
+        if(Build.VERSION.SDK_INT>=30) {
+            int icons=WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS |
+                      WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            WindowInsetsController controller=window.getInsetsController();
+            if(controller!=null) controller.setSystemBarsAppearance(dark?0:icons,icons);
+            window.setNavigationBarContrastEnforced(false);
+        } else {
+            int icons=View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if(Build.VERSION.SDK_INT>=26) icons|=View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            window.getDecorView().setSystemUiVisibility(dark?0:icons);
+            window.setStatusBarColor(bar);
+            if(Build.VERSION.SDK_INT>=26) window.setNavigationBarColor(bar);
+        }
+    }
     private int dp(int value) { return Math.round(value*getResources().getDisplayMetrics().density); }
     private void note(String s) { if (!isFinishing() && !isDestroyed()) Toast.makeText(this,s,Toast.LENGTH_LONG).show(); }
     private boolean allowed(String permission) { return checkSelfPermission(permission)==PackageManager.PERMISSION_GRANTED; }
@@ -54,9 +74,9 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         target=destination(getIntent());
-        LinearLayout root = new LinearLayout(this);
+        root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(PINE);
+        updates=new AppUpdates(this);
         if (Build.VERSION.SDK_INT>=30) {
             getWindow().setDecorFitsSystemWindows(false);
             root.setOnApplyWindowInsetsListener((v,in)->{
@@ -65,31 +85,24 @@ public class MainActivity extends Activity {
                 return WindowInsets.CONSUMED;
             });
         }
-        LinearLayout header=new LinearLayout(this);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(dp(14),0,dp(4),0);
-        TextView title=new TextView(this);
-        title.setText("WarmLink"); title.setTextSize(21); title.setTextColor(CREAM);
-        title.setTypeface(Typeface.SERIF,Typeface.BOLD);
-        header.addView(title,new LinearLayout.LayoutParams(0,-2,1));
-        header.addView(action("Alerts",this::alerts));
-        header.addView(action("Menu",this::menu));
-        root.addView(header,-1,dp(52));
-        progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
-        root.addView(progress,-1,dp(3));
         content=new FrameLayout(this);
-        content.setBackgroundColor(CREAM);
-        root.addView(content,new LinearLayout.LayoutParams(-1,0,1));
+        content.setBackgroundColor(ICE);
+        root.addView(content,new LinearLayout.LayoutParams(-1,-1));
         setContentView(root);
+        appearance(false);
+        progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+        progress.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.rgb(0,110,238)));
+        content.addView(progress,new FrameLayout.LayoutParams(-1,dp(2),Gravity.TOP));
         offline=new TextView(this);
         offline.setGravity(Gravity.CENTER); offline.setPadding(dp(30),dp(24),dp(30),dp(24));
-        offline.setBackgroundColor(CREAM); offline.setTextColor(PINE); offline.setTextSize(18);
+        offline.setBackgroundColor(ICE); offline.setTextColor(INK); offline.setTextSize(18);
         offline.setVisibility(View.GONE); offline.setOnClickListener(v->load(target));
         content.addView(offline,-1,-1);
         try {
             web=new WebView(this);
             content.addView(web,0,new FrameLayout.LayoutParams(-1,-1));
             WebSettings settings=web.getSettings();
+            settings.setUserAgentString(settings.getUserAgentString()+" WarmLinkAndroid/"+BuildConfig.VERSION_NAME);
             settings.setJavaScriptEnabled(true);
             settings.setDomStorageEnabled(true);
             settings.setAllowFileAccess(false);
@@ -102,6 +115,10 @@ public class MainActivity extends Activity {
                     (view,msg,origin,main,proxy)->{
                         if (!main || !trusted(origin)) return;
                         if ("alerts".equals(msg.getData())) alerts();
+                        if ("menu".equals(msg.getData())) menu();
+                        if ("update".equals(msg.getData())) updates.check();
+                        if ("dark".equals(msg.getData())) appearance(true);
+                        if ("light".equals(msg.getData())) appearance(false);
                         if ("off".equals(msg.getData())) disable();
                     });
             } else {
@@ -126,8 +143,8 @@ public class MainActivity extends Activity {
                     progress.setVisibility(View.VISIBLE);
                 }
                 @Override public void onPageFinished(WebView v,String url) {
-                    progress.setVisibility(View.INVISIBLE);
-                    CookieManager.getInstance().flush();
+                    progress.setVisibility(View.GONE);
+                    io.execute(()->CookieManager.getInstance().flush());
                 }
                 @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e) {
                     if (r.isForMainFrame()) error("Check your internet connection.");
@@ -165,7 +182,7 @@ public class MainActivity extends Activity {
     }
 
     private void error(String text) {
-        progress.setVisibility(View.INVISIBLE);
+        progress.setVisibility(View.GONE);
         offline.setText(text+"\n\nTap to retry");
         offline.setVisibility(View.VISIBLE);
     }
@@ -182,7 +199,12 @@ public class MainActivity extends Activity {
         super.onNewIntent(i); setIntent(i);
         load(destination(i).replace(Alerts.ORIGIN+"/",Alerts.ORIGIN+"/?opened="+System.currentTimeMillis()));
     }
+    @Override protected void onActivityResult(int request,int result,Intent data) {
+        super.onActivityResult(request,result,data);
+        if(request==AppUpdates.PERMISSION && updates!=null) updates.resumeInstall();
+    }
     @Override protected void onDestroy(){
+        if(updates!=null) updates.close();
         if(web!=null) { content.removeView(web); web.destroy(); }
         io.shutdown(); super.onDestroy();
     }
@@ -208,11 +230,13 @@ public class MainActivity extends Activity {
     }
     private void menu(){
         new AlertDialog.Builder(this).setTitle("WarmLink")
-            .setItems(new String[]{"Team workspace","Judge walkthrough","Reload page","About WarmLink"},(d,i)->{
+            .setItems(new String[]{"Team workspace","Judge walkthrough","Reload page","About WarmLink","Check for updates","Android alerts"},(d,i)->{
                 if(i==0)load(Alerts.ORIGIN+"/");
                 if(i==1)load(Alerts.ORIGIN+"/demo#judges");
                 if(i==2 && web!=null)web.reload();
-                if(i==3)new AlertDialog.Builder(this).setTitle("WarmLink 1.1.0")
+                if(i==4)updates.check();
+                if(i==5)alerts();
+                if(i==3)new AlertDialog.Builder(this).setTitle("WarmLink "+BuildConfig.VERSION_NAME)
                     .setMessage("Winter relief coordination\n\nYour Android app uses the live AWS workspace. Sample shifts stay separate. A connection is required. Manage notifications in Alerts.")
                     .setPositiveButton("Done",null).show();
             }).show();
@@ -233,7 +257,7 @@ public class MainActivity extends Activity {
         String last=checked==0 ? "Waiting for the first check" : "Last sync · "+DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(checked));
         LinearLayout panel=new LinearLayout(this); panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(20),dp(12),dp(20),dp(10));
-        TextView text=new TextView(this); text.setTextColor(PINE); text.setTextSize(15);
+        TextView text=new TextView(this); text.setTextColor(INK); text.setTextSize(15);
         text.setText((active ? "Team alerts enabled\n"+last : "Sign in with an approved account to enable team alerts.")+
             "\n\nAndroid checks AWS about every 15 minutes. Battery limits or poor signal can delay alerts. Force stop pauses checks.\n\nThe sample test runs after 30 seconds. Close the app normally to try it.");
         panel.addView(text);
@@ -256,7 +280,7 @@ public class MainActivity extends Activity {
                 else if(name.equals(names[2]))settings();
                 else {disable();note("Team alerts turned off on this phone.");}
             });
-            button.setTextColor(PINE); button.setGravity(Gravity.CENTER_VERTICAL);
+            button.setTextColor(INK); button.setGravity(Gravity.CENTER_VERTICAL);
             panel.addView(button,-1,dp(48));
         }
         dlg.show();
