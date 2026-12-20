@@ -38,16 +38,20 @@ jobs:
         run: sudo setfacl -m u:$USER:rw /dev/kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 34
+          ram-size: 3072M
+          heap-size: 512M
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: bash android/smoke.sh
+          script: timeout 420 bash android/smoke.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: launch-diagnostics
           path: |
             launch.png
+            launch-start.png
             crash.txt
+            current.xml
           retention-days: 7

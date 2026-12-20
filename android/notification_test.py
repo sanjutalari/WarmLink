@@ -7,12 +7,17 @@ import xml.etree.ElementTree as ET
 PACKAGE = "org.warmlink.relief"
 
 def shell(*args):
-    return subprocess.run(["adb", "shell", *args], capture_output=True, text=True).stdout.strip()
+    return subprocess.run(["adb", "shell", *args], capture_output=True, text=True, timeout=25).stdout.strip()
 
 def tap(label):
+    print("Checking", label, flush=True)
     for _ in range(6):
         shell("uiautomator", "dump", "/sdcard/window.xml")
-        root = ET.fromstring(shell("cat", "/sdcard/window.xml"))
+        try:
+            root = ET.fromstring(shell("cat", "/sdcard/window.xml"))
+        except ET.ParseError:
+            time.sleep(1)
+            continue
         for n in root.iter("node"):
             if label.lower() in (n.get("text", "").lower(), n.get("content-desc", "").lower()) and n.get("package") == PACKAGE:
                 l, t, r, b = map(int,re.findall(r"\d+", n.get("bounds")))

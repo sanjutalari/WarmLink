@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Bound individual commands so an offline emulator cannot hang the job.
+adb() { timeout 25s "$(type -P adb)" "$@"; }
 trap 'adb exec-out screencap -p > launch.png || true; adb logcat -b crash -d | tee crash.txt || true' EXIT
 # Exercise the same release APK as the signing artifact with an ephemeral CI key.
 signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
 keytool -genkeypair -keystore "$RUNNER_TEMP/emulator.p12" -alias emulator -keyalg RSA -keysize 2048 \
   -validity 1 -dname "CN=Disposable Emulator" -storepass android -keypass android
 "$signer" sign --ks "$RUNNER_TEMP/emulator.p12" --ks-pass pass:android --out smoke.apk WarmLink-unsigned.apk
-adb install -r smoke.apk
+adb install --no-incremental -r smoke.apk
+adb shell wm size 720x1280
+adb shell wm density 300
 adb shell pm grant org.warmlink.relief android.permission.POST_NOTIFICATIONS
 # Fresh Android images sometimes boot before the emulator has a default network.
 for attempt in {1..30}; do
@@ -15,8 +19,11 @@ for attempt in {1..30}; do
 done
 adb logcat -c
 adb shell am start -W -n org.warmlink.relief/.MainActivity
+sleep 4
+adb exec-out screencap -p > launch-start.png
 for i in {1..24}; do
   sleep 2
+  echo "Checking sign-in screen ($i)"
   if adb logcat -b crash -d | grep -q 'Process: org.warmlink.relief'; then exit 1; fi
   adb shell uiautomator dump /sdcard/window.xml >/dev/null || continue
   adb exec-out cat /sdcard/window.xml > current.xml
