@@ -39,6 +39,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader -feature -Vulkan -camera-back none
           ram-size: 3072M
           heap-size: 512M
           target: google_apis
@@ -53,5 +54,6 @@ jobs:
             launch.png
             launch-start.png
             crash.txt
+            boot-log.txt
             current.xml
           retention-days: 7

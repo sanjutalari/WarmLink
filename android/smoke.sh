@@ -18,9 +18,10 @@ for attempt in {1..30}; do
   sleep 2
 done
 adb logcat -c
+timeout 130 adb logcat -v brief ActivityManager:I AndroidRuntime:E chromium:W WebViewFactory:I ActivityTaskManager:I libc:E "*:S" > boot-log.txt 2>&1 &
 adb shell am start -W -n org.warmlink.relief/.MainActivity
 sleep 4
-adb exec-out screencap -p > launch-start.png
+adb exec-out screencap -p > launch-start.png || true
 for i in {1..24}; do
   sleep 2
   echo "Checking sign-in screen ($i)"
