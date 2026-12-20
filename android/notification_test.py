@@ -26,7 +26,27 @@ def tap(label):
         time.sleep(1)
     raise RuntimeError("Control missing: " + label)
 
+def capture(filename):
+    with open(filename, "wb") as image:
+        subprocess.run(["adb","exec-out","screencap","-p"], stdout=image, timeout=25, check=True)
+
+capture("sign-in.png")
 tap("Settings and about")
+tap("Check for updates")
+for _ in range(10):
+    shell("uiautomator", "dump", "/sdcard/update.xml")
+    screen = shell("cat", "/sdcard/update.xml")
+    if "Installed version " in screen or "Download " in screen and "MB from WarmLink" in screen:
+        capture("update-check.png")
+        print("Native update lookup completed. No installation requested.", flush=True)
+        shell("input", "keyevent", "KEYCODE_BACK")
+        break
+    if "Update unavailable" in screen:
+        capture("update-check.png")
+        raise RuntimeError("Could not confirm public update metadata")
+    time.sleep(1)
+else:
+    raise RuntimeError("Timed out while checking for updates")
 tap("Android alerts")
 tap("Test in 30 seconds")
 time.sleep(3)
