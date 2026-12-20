@@ -4,6 +4,16 @@ import { seed, view, transition } from "../api/shift.mjs";
 import { shiftAdvice, networkAdvice } from "../api/advisor.mjs";
 import { answerGuide } from "../src/guide.mjs";
 import { mapDirections } from "../src/field.mjs";
+test("App updates use the same explicit action for every role, separate from relief changes", () => {
+  for (const board of [{ admin: true }, { relay: true }, {}, null]) {
+    for (const question of ["Update app", "Check for updates", "How do I update WarmLink?"]) {
+      assert.equal(answerGuide(question, { board }).target, "app-update");
+    }
+  }
+  const s = seed("change");
+  const ctx = { board: view(s, "co"), role: "co", advice: shiftAdvice(s, "co") };
+  assert.notEqual(answerGuide("Update shelter stock in the app", ctx).target, "app-update");
+});
 test("A delivery change is explained, then routed to the carrier, without automatic writes", () => {
   const s = seed("change"),
     before = structuredClone(s);

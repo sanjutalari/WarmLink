@@ -2,6 +2,13 @@ import { predict } from "./intent.mjs";
 // All intents resolve to plain text and an allowlisted destination, never to a write.
 export function answerGuide(input, { board: b, role, network, advice, demo }) {
   let q = input.toLowerCase().trim();
+  if (/^(update|upgrade|check for updates?)$|\b(update|upgrade|install|download|version)\b.*\b(apk|app|android|warmlink)\b|\b(apk|app|android|warmlink)\b.*\b(updates?|upgrade|version)\b/.test(q) && !/blanket|stock|shelter|route|inventory|request|delivery/.test(q))
+    return {
+      title: "Update WarmLink for Android",
+      detail: "Check the latest signed APK. Keep WarmLink installed to preserve your settings. Android will ask before installing.",
+      target: "app-update",
+      label: "Check for updates",
+    };
   const topic = predict(q);
   if (b?.admin) {
     const answer = (

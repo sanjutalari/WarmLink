@@ -123,3 +123,115 @@ button.primary:hover:not(:disabled), button.accent:hover:not(:disabled) {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
 }
+
+/* Curved highlights above and a soft cyan rim below give small controls depth
+   without a second backdrop capture or a constantly running animation. */
+:root {
+  --drop:
+    radial-gradient(ellipse 75% 45% at 50% 0%, #ffffff7a, transparent 91%),
+    radial-gradient(ellipse 62% 46% at 52% 111%, #5ceaffad, transparent 96%),
+    linear-gradient(165deg, #117ddd 0%, #0355ce 48%, #064ac0 70%, #1679ed);
+  --drop-edge:
+    inset 0 1.5px 1px #ffffffab, inset 1px 0 2px #83eaff91,
+    inset -1px -1px 1px #aeedff94, inset 0 -3px 6px #0940bf69,
+    0 1px 2px #062b7330, 0 4px 9px -4px #0066fc88;
+}
+.wl-nav-pill, .wl-brand-mark, button.primary,
+.rl-tabs a[aria-current], .prefs-group input[role="switch"]:checked {
+  background: var(--drop);
+  border-color: #0069de80;
+  box-shadow: var(--drop-edge);
+  color: #fff;
+}
+button.primary:hover:not(:disabled) {
+  background: var(--drop);
+  box-shadow: var(--drop-edge), 0 5px 15px -6px #0066fc88;
+}
+:is(.wl-mode-chip,.wl-nav-item,.rl-tabs a,button.primary):active:not(:disabled) {
+  scale: .97;
+}
+.wl-mode-strip {
+  max-width: 100%;
+  border-radius: 26px;
+  padding: 5px;
+  isolation: isolate;
+}
+.wl-mode-chip {
+  min-width: 0;
+  max-width: 100%;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.wl-mode-chip svg { flex: none; }
+.wl-mode-chip:focus-visible { outline-offset: 1px; }
+.phone-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0 4px;
+}
+.phone-tools :is(small, a, .primary, button:only-of-type) { grid-column: 1 / -1; }
+.phone-tools small { text-align:center; color:var(--mute); line-height:1.4; }
+.phone-tools button { padding: 6px 9px; }
+.phone-tools a { color: var(--action); padding: 10px; text-align:center; }
+
+@media (max-width: 640px) {
+  .wl-mode-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    border-radius: 25px;
+    overflow: clip;
+  }
+  .wl-mode-strip[data-count="1"] { grid-template-columns: 1fr; }
+  .wl-mode-strip .wl-mode-chip {
+    font-size: clamp(12px, 3.36vw, 14px) !important;
+    padding: 6px 4px !important;
+    min-height: 41px !important;
+    gap: 5px;
+  }
+  .wl-mode-strip:not([data-count="1"]) .wl-mode-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .wl-mode-chip svg { width: 14px; }
+  .wl-mode-chip { overflow: hidden; }
+  .wl-mode-chip .wl-nav-pill { inset: 0; }
+  .wl-header-right { min-width: 0; }
+  .wl-shift-shortcut { white-space: nowrap; }
+  .wl-mode-strip, .wl-journey { margin-inline: 0; }
+}
+@media (max-width: 355px) {
+  .wl-mode-chip svg { display:none; }
+  .wl-header-right .wl-actions { gap: 2px; }
+}
+/* WebView: use pre-tinted glass instead of blurring each scrolling layer.
+   Keep only the fixed toolbar translucent over moving text. */
+html[data-phone] {
+  --surface: #ffffffdb;
+  --glass-bg: #f5f9ffed;
+  --glass-tint: #dfedfff2;
+}
+html[data-phone][data-theme="dark"] {
+  --surface: #13243cef;
+  --glass-bg: #131f38f5;
+  --glass-tint: #1b3050f5;
+}
+html[data-phone] body :where(*, *::before, *::after),
+html[data-phone] .companion::backdrop {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-phone] .wl-mobile-nav,
+html[data-phone] .wl-header-wrap {
+  background-color: var(--glass-bg);
+}
+html[data-phone] button.primary::after { display:none; }
+html[data-phone] :is(button,a,select) { touch-action: manipulation; }
+html[data-phone] .wl-snow-canvas { pointer-events: none; }
+@media (prefers-reduced-transparency: reduce) {
+  html[data-phone][data-theme] {
+    --surface: var(--surface-solid);
+    --glass-bg: var(--surface-solid);
+    --glass-tint: var(--bg-frosted-solid);
+  }
+}

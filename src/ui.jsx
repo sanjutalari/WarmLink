@@ -6,6 +6,7 @@ import {
   m,
   AnimatePresence,
 } from "motion/react";
+import { phone, snowDefault } from "./phone";
 import { Layers, Sun, Moon, Settings2 } from "lucide-react";
 
 export const spring = {
@@ -103,7 +104,7 @@ export function Snowfall({ count = 78 }) {
     let width = 0;
     let height = 0;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = phone ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
     const makeFlake = (randomY = true) => {
       const radius = 1 + Math.random() * 2; // 2–6px diameter
@@ -133,7 +134,13 @@ export function Snowfall({ count = 78 }) {
     const flakes = Array.from({ length: count }, () => makeFlake(true));
 
     let tick = 0;
-    const draw = () => {
+    let last = 0;
+    const draw = (now) => {
+      if (phone && now - last < 50) {
+        raf = window.requestAnimationFrame(draw);
+        return;
+      }
+      last = now;
       tick += 1;
       const isDark = document.documentElement.dataset.theme === "dark";
       ctx.clearRect(0, 0, width, height);
@@ -271,22 +278,30 @@ function LiquidLensFilter() {
 }
 
 export function MotionRoot({ children }) {
-  const [snow, setSnow] = useState(() => {
-    try { return localStorage.getItem("wl-snow") !== "off" } catch { return true }
-  });
+  const [snow, setSnow] = useState(snowDefault);
   useEffect(() => {
     initTheme();
+    const root = document.documentElement;
+    const syncBars = () => window.WarmLinkPhone?.postMessage(root.dataset.theme === "dark" ? "dark" : "light");
+    const observer = new MutationObserver(syncBars);
+    if (phone) {
+      syncBars();
+      observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    }
     const sync = ({ detail }) => {
       if (detail.key === "wl-snow") setSnow(detail.value === "on");
     };
     window.addEventListener("wl-preference", sync);
-    return () => window.removeEventListener("wl-preference", sync);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("wl-preference", sync);
+    };
   }, []);
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domMax}>
-        <LiquidLensFilter />
-        {snow && <Snowfall count={78} />}
+        {!phone && <LiquidLensFilter />}
+        {snow && <Snowfall count={phone ? 20 : 78} />}
         {children}
       </LazyMotion>
     </MotionConfig>
@@ -390,7 +405,7 @@ export function GlassBar({
 
 export function ModeStrip({ modes, active }) {
   return (
-    <div className="wl-mode-strip" role="navigation" aria-label="Workspace mode">
+    <div className="wl-mode-strip" data-count={modes.length} role="navigation" aria-label="Workspace mode">
       {modes.map((mode) => {
         const I = mode.icon;
         const isActive = active === mode.key;
@@ -409,7 +424,7 @@ export function ModeStrip({ modes, active }) {
           >
             {isActive && (
               <m.span
-                layoutId="wl-mode-pill"
+                layoutId={phone ? undefined : "wl-mode-pill"}
                 className="wl-nav-pill"
                 transition={spring}
               />
@@ -456,6 +471,7 @@ export function JourneyRail({ steps, currentIndex }) {
 }
 
 export function MotionStage({ idKey, children, className }) {
+  if (phone) return <div key={idKey} className={className}>{children}</div>;
   return (
     <AnimatePresence mode="wait" initial={false}>
       <m.div

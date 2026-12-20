@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { m, AnimatePresence } from "motion/react";
 import "./guide.css";
+import { appVersion, phone, releases } from "./phone";
 import { answerGuide } from "./guide.mjs";
 import { predict } from "./intent.mjs";
 
@@ -114,6 +115,7 @@ export default function Guide({
     write("");
     reply("");
     const fact = answerGuide(q, { board, role, network, advice, demo });
+    if (fact.target === "app-update") return;
     if (!demo)
       fetch("/control", {
         method: "POST",
@@ -249,7 +251,14 @@ export default function Guide({
               )}
               <strong>{answer.title}</strong>
               <p>{answer.detail}</p>
-              {answer.target && (
+              {answer.target === "app-update" && (appVersion ? (
+                <button type="button" onClick={() => window.WarmLinkPhone.postMessage("update")}>
+                  Check for updates <ArrowRight />
+                </button>
+              ) : (
+                <a href={releases} rel="noreferrer">Get the Android APK on GitHub</a>
+              ))}
+              {answer.target && answer.target !== "app-update" && (
                 <button
                   type="button"
                   disabled={locked}
@@ -262,7 +271,7 @@ export default function Guide({
             </div>
             <div className="guide-ask">
               <div className="guide-chips">
-                {questions.map((q) => (
+                {(phone ? ["Update app", ...questions] : questions).map((q) => (
                   <button
                     key={q}
                     type="button"

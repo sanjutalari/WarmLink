@@ -19,6 +19,7 @@ import {
 import { GlassBar } from "./ui.jsx";
 import { account, demo, label } from "./Login.jsx";
 import Push from "./Push.jsx";
+import { phone, appVersion, releases, snowDefault } from "./phone";
 import "./companion.css";
 
 let installPrompt;
@@ -35,21 +36,13 @@ if (isSecureContext && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 const repo = "https://github.com/sanjutalari/WarmLink";
-const download = repo + "/releases/latest";
-const setting = (key) => {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-};
 
 export function Preferences() {
   const ref = useRef(null);
   const installTitle = useRef(null);
   const [show, open] = useState(false);
   const [dark, setDark] = useState(false);
-  const [snow, setSnow] = useState(setting("wl-snow") !== "off");
+  const [snow, setSnow] = useState(snowDefault);
   const [canInstall, install] = useState(!!installPrompt);
   const [message, note] = useState("");
   const [online, update] = useState(navigator.onLine);
@@ -144,7 +137,7 @@ export function Preferences() {
           </div>
           <div className="prefs-body">
             <div className="app-sign">
-              <img alt="" src="/icon-192.png" />
+              <span className="wl-brand-mark"><Layers size={20} /></span>
               <div>
                 <strong>WarmLink</strong>
                 <p>
@@ -159,6 +152,22 @@ export function Preferences() {
                 </p>
               </div>
             </div>
+            {phone && (
+              <div className="phone-tools">
+                <button onClick={() => window.WarmLinkPhone.postMessage("alerts")}>
+                  <Bell size={17} />Android alerts
+                </button>
+                {appVersion && <button onClick={() => window.WarmLinkPhone.postMessage("menu")}>App menu</button>}
+                {appVersion ? (
+                  <button className="primary" onClick={() => window.WarmLinkPhone.postMessage("update")}>
+                    <Download size={17} />Check for updates
+                  </button>
+                ) : (
+                  <a href={releases} rel="noreferrer">Get the new APK on GitHub</a>
+                )}
+                <small>Android · {appVersion || "Legacy build"} · {appVersion ? "Updates require your approval." : "Install the signed APK over this version once to enable in-app updates."}</small>
+              </div>
+            )}
             <h3>Appearance</h3>
             <div className="prefs-group">
               <label>
@@ -192,12 +201,12 @@ export function Preferences() {
             <h3>
               <Bell size={17} /> Notifications
             </h3>
-            {approved ? (
+            {approved && !phone ? (
               <Push user={account} />
             ) : (
               <p>
-                Sign in with an approved account to enable and test alerts on
-                this device. Sample rooms use on-screen alerts.
+                {phone ? "Open Android alerts above to run a test. Team alerts require an approved sign-in." :
+                  "Sign in with an approved account to enable alerts. Sample rooms use on-screen alerts."}
               </p>
             )}
             <h3 tabIndex={-1} ref={installTitle} style={{ scrollMarginTop: 84 }}>
@@ -211,24 +220,24 @@ export function Preferences() {
               </button>
             ) : null}
             <p role="status">{message}</p>
-            <div className="prefs-group">
+            {!phone && <div className="prefs-group">
               <strong>Windows</strong>
               <p>In Edge, open … → More tools → Apps → Install this site as an app.
                 The old Windows installer was withdrawn. Keep it blocked.</p>
               <strong>Android</strong>
                 <p>Install the signed APK. Sign in, open Alerts and enable team alerts.
                 Allow notifications when Android asks.</p>
-              <a href={download} target="_blank" rel="noreferrer">
+              <a href={releases} target="_blank" rel="noreferrer">
                 Android update on GitHub <ArrowUpRight size={15} />
               </a>
               <p><strong>iPhone and iPad</strong><br />
                 In Safari, tap Share → Add to Home Screen, then Add.</p>
-            </div>
+            </div>}
             <h3>
               <Info size={17} /> About WarmLink
             </h3>
             <p>
-              Winter relief · App 1.1.0
+              Winter relief · {phone ? "Android " + (appVersion || "legacy") : "Web app"}
               <br />
               Coordinate pickups, check changing shelter needs and record what
               each desk receives. Live records require a connection.

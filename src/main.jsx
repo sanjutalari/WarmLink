@@ -1434,6 +1434,7 @@ function Routes() {
         window.scrollTo({ top: 0, behavior: "instant" });
       };
       if (
+        !window.WarmLinkPhone &&
         document.startViewTransition &&
         !matchMedia("(prefers-reduced-motion: reduce)").matches
       ) {
