@@ -1,154 +1,94 @@
-/* ==========================================================================
-   WarmLink — Calm Winter Liquid Glass Design System
-   Natural, muted palette: Pine (#2F4A44) + Cabin Lamp (#C07A3A)
-   + warm snow & slate neutrals, paired with optical Liquid Glass floating
-   capsule docks and subtle natural ambient mist refraction.
-   Type pairing: Lora (serif headings) + DM Sans (body).
-   ========================================================================== */
-
+/* Liquid Glass • shared colors, elevation and motion */
 :root {
   color-scheme: light;
-
-  /* Neutrals & frosted winter glass surfaces */
-  --bg: #F4F1EA;                            /* Warm snow off-white */
-  --surface: rgba(255, 255, 255, 0.72);     /* Glass card surface */
-  --surface-solid: #FFFFFF;                 /* Solid fallback */
-  --bg-frosted: rgba(230, 236, 238, 0.74);  /* Frosted section tint */
-  --bg-frosted-solid: #E6ECEE;              /* Solid fallback */
-  --surface-alt: rgba(250, 248, 244, 0.78); /* Subtle inset surface */
-  --surface-hover: rgba(238, 242, 243, 0.88);
-  --header-bg: rgba(255, 255, 255, 0.62);   /* Floating capsule dock glass */
-  --glass-bg: rgba(255, 255, 255, 0.58);
-  --glass-tint: rgba(230, 236, 238, 0.62);
-  --glass-rim: rgba(255, 255, 255, 0.85);
-  --glass-edge: rgba(47, 74, 68, 0.14);
-  --glass-sheen: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.44) 0%,
-    rgba(255, 255, 255, 0.1) 52%,
-    rgba(255, 255, 255, 0) 100%
-  );
-
-  --border: #D5DDE0;
-  --border-glass: rgba(47, 74, 68, 0.14);
-  --border-strong: #BCC7CB;
-
-  /* Text (WCAG AA+ on #F4F1EA, #E6ECEE, #FFFFFF) */
-  --ink: #232B2E;             /* Charcoal */
-  --ink-soft: #3D494E;
-  --mute: #5E6B70;            /* Secondary text */
-
-  /* 1 Primary — Pine */
-  --primary: #2F4A44;
-  --primary-hover: #253B36;
-  --primary-ink: #FFFFFF;
-  --primary-soft: rgba(47, 74, 68, 0.09);
-  --primary-tint: #E6ECEE;
-
-  /* 1 Accent — Cabin Lamp (warm amber-ochre, used sparingly) */
-  --accent: #C07A3A;
-  --accent-solid: #A3632B;    /* Darker tint for WCAG AA white text on buttons */
-  --accent-hover: #8C5322;
-  --accent-soft: #F7EFE5;
-  --accent-border: #E2CBB1;
-  --accent-ink: #6E3F16;      /* WCAG AA on #F7EFE5 and #FFFFFF */
-
-  /* Subtle semantic aliases (strictly Pine + Cabin Lamp + Neutral) */
-  --dark: #2F4A44;
-  --green: #2F4A44;
-  --line: #D5DDE0;
-  --line-strong: #BCC7CB;
-
-  /* Elevation — soft, natural winter depth */
-  --shadow-sm: 0 1px 2px rgba(35, 43, 46, 0.06);
-  --shadow-card:
-    0 4px 16px -4px rgba(35, 43, 46, 0.08),
-    0 1px 2px rgba(35, 43, 46, 0.04);
-  --shadow-dock:
-    0 14px 36px -12px rgba(35, 43, 46, 0.16),
-    0 4px 12px -4px rgba(35, 43, 46, 0.07),
-    inset 0 1px 0 var(--glass-rim),
-    inset 0 -1px 0 rgba(47, 74, 68, 0.06);
-  --shadow-pop:
-    0 16px 40px -10px rgba(35, 43, 46, 0.16),
-    0 2px 8px rgba(35, 43, 46, 0.05);
-
-  /* Typography */
-  --head: "Lora Variable", Georgia, serif;
-  --body: "DM Sans Variable", system-ui, sans-serif;
-
-  /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --bg: #eff4ff;
+  --surface: #ffffffa8;
+  --surface-solid: #ffffff;
+  --bg-frosted: #e6efffb5;
+  --bg-frosted-solid: #e6efff;
+  --surface-alt: #ffffff94;
+  --surface-hover: #ffffffed;
+  --header-bg: #ffffffaa;
+  --glass-bg: #ffffff98;
+  --glass-tint: #e1edff99;
+  --glass-rim: #fffffff5;
+  --glass-edge: #31588c29;
+  --border: #b9cbe3;
+  --border-glass: #304d801e;
+  --border-strong: #86a5cd;
+  --ink: #0d1a33;
+  --ink-soft: #263c5c;
+  --mute: #465a76;
+  --primary: #0061d5;
+  --primary-hover: #004fb8;
+  --primary-ink: #ffffff;
+  --primary-soft: #006ae612;
+  --primary-tint: #e2efff;
+  --accent: #6152de;
+  --accent-solid: #5446ce;
+  --accent-hover: #4637b9;
+  --accent-soft: #eaeaff;
+  --accent-border: #c1c1ff;
+  --accent-ink: #3c319a;
+  --dark: #102959;
+  --green: #005ac2;
+  --line: #c6d5e9;
+  --line-strong: #88a7d2;
+  --sheen: #ffffff88;
+  --shade: 28 64 122;
+  --action: #005cc7;
+  --head: -apple-system, BlinkMacSystemFont, "SF Pro Display", "DM Sans Variable", "Segoe UI", sans-serif;
+  --body: var(--head);
+  --radius-sm: 13px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
   --radius-pill: 999px;
-
-  /* Transitions */
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --glass-sheen: linear-gradient(150deg, var(--sheen), transparent 38%, transparent 76%, var(--sheen));
+  --shadow-sm: 0 2px 6px rgb(var(--shade) / 8%);
+  --shadow-card: 0 12px 32px -16px rgb(var(--shade) / 24%), 0 2px 6px rgb(var(--shade) / 5%);
+  --shadow-dock: 0 16px 40px -14px rgb(var(--shade) / 32%), inset 0 1px 1px var(--glass-rim), inset 0 -1px 1px var(--glass-edge);
+  --shadow-pop: 0 24px 56px -12px rgb(var(--shade) / 27%), 0 2px 8px rgb(var(--shade) / 9%);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-
-  --bg: #171D20;
-  --surface: rgba(34, 43, 47, 0.72);
-  --surface-solid: #222B2F;
-  --bg-frosted: rgba(29, 37, 41, 0.74);
-  --bg-frosted-solid: #1D2529;
-  --surface-alt: rgba(28, 36, 39, 0.78);
-  --surface-hover: rgba(41, 52, 57, 0.88);
-  --header-bg: rgba(29, 37, 41, 0.68);
-  --glass-bg: rgba(29, 37, 41, 0.64);
-  --glass-tint: rgba(23, 29, 32, 0.56);
-  --glass-rim: rgba(232, 236, 236, 0.22);
-  --glass-edge: rgba(232, 236, 236, 0.14);
-  --glass-sheen: linear-gradient(
-    180deg,
-    rgba(232, 236, 236, 0.1) 0%,
-    rgba(232, 236, 236, 0.025) 52%,
-    rgba(232, 236, 236, 0) 100%
-  );
-
-  --border: #323E43;
-  --border-glass: rgba(232, 236, 236, 0.14);
-  --border-strong: #435258;
-
-  --ink: #E8ECEC;
-  --ink-soft: #C8D1D3;
-  --mute: #9BA8AC;
-
-  /* Pine (lifted for legibility on dark charcoal) */
-  --primary: #4B746B;
-  --primary-hover: #5A877D;
-  --primary-ink: #FFFFFF;
-  --primary-soft: rgba(114, 158, 148, 0.16);
-  --primary-tint: #283635;
-
-  /* Cabin Lamp accent */
-  --accent: #D48E4E;
-  --accent-solid: #B57236;
-  --accent-hover: #C88242;
-  --accent-soft: #31271E;
-  --accent-border: #5C432D;
-  --accent-ink: #F2CFA8;
-
-  --dark: #1D2529;
-  --green: #8FB8AE;
-  --line: #323E43;
-  --line-strong: #435258;
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --shadow-card:
-    0 4px 18px -4px rgba(0, 0, 0, 0.34),
-    0 1px 2px rgba(0, 0, 0, 0.22);
-  --shadow-dock:
-    0 18px 42px -12px rgba(0, 0, 0, 0.56),
-    0 4px 14px -4px rgba(0, 0, 0, 0.32),
-    inset 0 1px 0 var(--glass-rim),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.28);
-  --shadow-pop:
-    0 16px 40px -10px rgba(0, 0, 0, 0.55),
-    0 2px 8px rgba(0, 0, 0, 0.3);
+  --bg: #080f20;
+  --surface: #14243ccb;
+  --surface-solid: #14233a;
+  --bg-frosted: #182c46cd;
+  --bg-frosted-solid: #152541;
+  --surface-alt: #223553b5;
+  --surface-hover: #2a4568ef;
+  --header-bg: #101d36ce;
+  --glass-bg: #101c33bc;
+  --glass-tint: #253a57ab;
+  --glass-rim: #ffffff45;
+  --glass-edge: #cce5ff33;
+  --border: #374d6d;
+  --border-glass: #b9d6ff30;
+  --border-strong: #627fa5;
+  --ink: #f7faff;
+  --ink-soft: #d4e5ff;
+  --mute: #b3c9e6;
+  --primary: #0065db;
+  --primary-hover: #0055ca;
+  --primary-ink: #ffffff;
+  --primary-soft: #63a9ff29;
+  --primary-tint: #183967;
+  --accent: #ac9dff;
+  --accent-solid: #6353d2;
+  --accent-hover: #5546c8;
+  --accent-soft: #2c2757;
+  --accent-border: #615aa2;
+  --accent-ink: #dedaff;
+  --dark: #12203b;
+  --green: #89c6ff;
+  --line: #354967;
+  --line-strong: #6081ab;
+  --sheen: #b4d8ff1c;
+  --shade: 0 3 16;
+  --action: #91ccff;
 }
 
 /* Base canvas */
@@ -167,8 +107,7 @@ body {
     color 0.2s var(--ease);
 }
 
-/* Subtle natural winter mist depth layer behind snow so glass refraction
-   has soft tonal variation to bend (strictly muted mist & faint warm lamp) */
+/* One ambient layer behind the interface keeps the cards inexpensive. */
 body::before {
   content: "";
   position: fixed;
@@ -176,18 +115,15 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(64% 48% at 14% 8%, rgba(230, 236, 238, 0.92) 0%, rgba(230, 236, 238, 0) 70%),
-    radial-gradient(56% 42% at 86% 12%, rgba(247, 239, 229, 0.8) 0%, rgba(247, 239, 229, 0) 68%),
-    radial-gradient(52% 46% at 72% 84%, rgba(230, 236, 238, 0.72) 0%, rgba(230, 236, 238, 0) 72%),
-    radial-gradient(48% 40% at 18% 78%, rgba(247, 239, 229, 0.48) 0%, rgba(247, 239, 229, 0) 70%);
+    radial-gradient(ellipse 70% 100% at 5% -12%, #90caff9c, transparent 73%),
+    radial-gradient(ellipse 68% 105% at 103% 12%, #b9adff7a, transparent 72%),
+    radial-gradient(ellipse 90% 90% at 78% 120%, #8feaff75, transparent 70%);
 }
-
 [data-theme="dark"] body::before {
   background:
-    radial-gradient(60% 46% at 14% 10%, rgba(40, 54, 53, 0.62) 0%, rgba(23, 29, 32, 0) 70%),
-    radial-gradient(52% 40% at 86% 14%, rgba(49, 39, 30, 0.56) 0%, rgba(23, 29, 32, 0) 68%),
-    radial-gradient(54% 44% at 74% 86%, rgba(34, 43, 47, 0.72) 0%, rgba(23, 29, 32, 0) 72%),
-    radial-gradient(46% 38% at 18% 80%, rgba(49, 39, 30, 0.34) 0%, rgba(23, 29, 32, 0) 70%);
+    radial-gradient(ellipse 68% 98% at 4% -18%, #094483, transparent 74%),
+    radial-gradient(ellipse 58% 99% at 100% 17%, #312662, transparent 72%),
+    radial-gradient(ellipse 76% 85% at 72% 117%, #073451, transparent 71%);
 }
 
 /* Hidden SVG optical lens filter definition */
@@ -297,7 +233,7 @@ body::before {
   display: grid;
   place-items: center;
   background: var(--primary);
-  color: #F4F1EA;
+  color: #eff4ff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     var(--shadow-sm);
@@ -368,7 +304,7 @@ body::before {
   height: 16px;
 }
 
-/* Crisp Pine spring-morphing active pill with specular top highlight */
+/* Blue spring-morphing active pill with specular top highlight */
 .wl-nav-pill {
   position: absolute;
   inset: 0;
@@ -376,7 +312,7 @@ body::before {
   background: var(--primary);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 4px 12px -4px rgba(35, 43, 46, 0.28);
+    0 4px 12px -4px rgba(9, 27, 60, 0.28);
   z-index: 1;
 }
 
@@ -835,7 +771,7 @@ button.primary:hover:not(:disabled) {
   border-color: var(--primary-hover);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 6px 16px -6px rgba(35, 43, 46, 0.34);
+    0 6px 16px -6px rgba(9, 27, 60, 0.34);
 }
 
 button.primary:hover:not(:disabled)::after {
@@ -873,8 +809,8 @@ button.accent:hover:not(:disabled) {
   :root {
     --surface: var(--surface-solid);
     --bg-frosted: var(--bg-frosted-solid);
-    --surface-alt: #FAF8F4;
-    --surface-hover: #EEF2F3;
+    --surface-alt: #f6faff;
+    --surface-hover: #edf4ff;
     --header-bg: var(--surface-solid);
     --glass-bg: var(--surface-solid);
     --glass-tint: var(--bg-frosted-solid);
@@ -883,8 +819,8 @@ button.accent:hover:not(:disabled) {
   [data-theme="dark"] {
     --surface: var(--surface-solid);
     --bg-frosted: var(--bg-frosted-solid);
-    --surface-alt: #1C2427;
-    --surface-hover: #293439;
+    --surface-alt: #132745;
+    --surface-hover: #243e61;
     --header-bg: var(--surface-solid);
     --glass-bg: var(--surface-solid);
     --glass-tint: var(--bg-frosted-solid);

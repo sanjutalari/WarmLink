@@ -16,6 +16,18 @@ const assert = require("node:assert/strict");
       .click();
   try {
     await p.goto((process.env.WL_URL || "http://127.0.0.1:4188/") + "demo");
+    await p.getByRole("button", { name: "Review change" }).first().waitFor();
+    const shift = p.url();
+    const documentStart = await p.evaluate(() => performance.timeOrigin);
+    const modes = p.getByRole("navigation", { name: "Workspace mode" });
+    await modes.getByRole("link", { name: "Dispatch network" }).click();
+    await p.locator(".wl-network").first().waitFor();
+    assert.equal(p.url(), shift + "#network");
+    await p.goBack();
+    await p.getByRole("button", { name: "Review change" }).first().waitFor();
+    assert.equal(p.url(), shift);
+    assert.equal(await p.evaluate(() => performance.timeOrigin), documentStart);
+    console.log("Dispatch and Back kept the same shift and document");
     await click("Review change");
     await click("Send to volunteer");
     await click("Review proposal");

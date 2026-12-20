@@ -9,10 +9,10 @@
 .portal aside {
   position: relative;
   background:
-    linear-gradient(10deg, rgba(35, 43, 46, 0.92), rgba(47, 74, 68, 0.48) 62%, rgba(35, 43, 46, 0.68)),
+    linear-gradient(10deg, rgba(9, 27, 60, 0.92), rgba(12, 56, 131, 0.48) 62%, rgba(9, 27, 60, 0.68)),
     url("/shift.webp") left center/max(200%, 150vh) auto;
-  background-color: #2F4A44;
-  color: #F4F1EA;
+  background-color: #0061d5;
+  color: #eff4ff;
   padding: 7%;
   display: flex;
   flex-direction: column;
@@ -22,10 +22,10 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  color: #F4F1EA;
+  color: #eff4ff;
 }
 .portal aside p {
-  color: #E6ECEE;
+  color: #e0efff;
   max-width: 400px;
   font-size: 17px;
   line-height: 1.6;

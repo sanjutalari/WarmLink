@@ -33,7 +33,7 @@ import {
   Activity,
 } from "lucide-react";
 import "@fontsource-variable/dm-sans";
-import "@fontsource-variable/lora";
+import { flushSync } from "react-dom";
 import "./theme.css";
 import "./style.css";
 import { MotionRoot, GlassBar, ModeStrip, JourneyRail, MotionStage, PineDivider } from "./ui.jsx";
@@ -1405,32 +1405,58 @@ function App() {
     </>
   );
 }
-function Workspace() {
+function Workspace({ route }) {
   if (
     account?.role === "audit" ||
-    (location.hash === "#admin" && (demo || account?.owner))
+    (route === "#admin" && (demo || account?.owner))
   )
     return <Admin />;
-  if (demo && location.hash === "#relay") return <Relay />;
-  return location.hash === "#network" || account?.role === "donor" ? (
+  if (demo && route === "#relay") return <Relay />;
+  return route === "#network" || account?.role === "donor" ? (
     <Network shift={id} />
   ) : (
     <App />
   );
 }
 import { Preferences, JudgeWalkthrough } from "./Companion.jsx";
-window.addEventListener("hashchange", () => location.reload());
+import "./liquid.css";
+
+// Keep the active shift and the authentication gate mounted during in-app
+// navigation. The install sheet belongs to Preferences, not the route tree.
+function Routes() {
+  const [route, setRoute] = useState(location.hash);
+  useEffect(() => {
+    function navigate() {
+      const next = location.hash;
+      if (next === "#install") return;
+      const render = () => {
+        flushSync(() => setRoute(next));
+        window.scrollTo({ top: 0, behavior: "instant" });
+      };
+      if (
+        document.startViewTransition &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        // A second navigation can skip the animation without skipping the update.
+        const transition = document.startViewTransition(render);
+        transition.ready.catch(() => {});
+      } else render();
+    }
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+  if (demo && route === "#judges") return <JudgeWalkthrough />;
+  if (!demo && route === "#give") return <PublicNeeds />;
+  return (
+    <Gate key={route === "#donor" ? "donor" : "team"}>
+      <Workspace route={route} />
+    </Gate>
+  );
+}
+
 createRoot(document.getElementById("root")).render(
   <MotionRoot>
     <Preferences />
-    {demo && location.hash === "#judges" ? (
-      <JudgeWalkthrough />
-    ) : location.hash === "#give" && !demo ? (
-      <PublicNeeds />
-    ) : (
-      <Gate>
-        <Workspace />
-      </Gate>
-    )}
+    <Routes />
   </MotionRoot>,
 );

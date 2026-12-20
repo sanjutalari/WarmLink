@@ -345,7 +345,7 @@ small {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border);
-  background: #EDEBE4;
+  background: #e2eaf8;
 }
 [data-theme="dark"] .map {
   filter: brightness(0.86) contrast(1.04) saturate(0.82);
@@ -449,20 +449,20 @@ small {
 .counts span:nth-child(2):before {
   background: repeating-linear-gradient(
     -55deg,
-    rgba(47, 74, 68, 0.35),
-    rgba(47, 74, 68, 0.35) 4px,
-    rgba(47, 74, 68, 0.16) 4px,
-    rgba(47, 74, 68, 0.16) 7px
+    rgba(12, 56, 131, 0.35),
+    rgba(12, 56, 131, 0.35) 4px,
+    rgba(12, 56, 131, 0.16) 4px,
+    rgba(12, 56, 131, 0.16) 7px
   ) !important;
 }
 [data-theme="dark"] .striped,
 [data-theme="dark"] .counts span:nth-child(2):before {
   background: repeating-linear-gradient(
     -55deg,
-    rgba(143, 184, 174, 0.5),
-    rgba(143, 184, 174, 0.5) 4px,
-    rgba(143, 184, 174, 0.22) 4px,
-    rgba(143, 184, 174, 0.22) 7px
+    rgba(141, 204, 255, 0.5),
+    rgba(141, 204, 255, 0.5) 4px,
+    rgba(141, 204, 255, 0.22) 4px,
+    rgba(141, 204, 255, 0.22) 7px
   ) !important;
 }
 .counts {
@@ -531,9 +531,9 @@ input:focus {
 .art {
   align-self: stretch;
   background:
-    linear-gradient(95deg, rgba(35, 43, 46, 0.92) 10%, rgba(47, 74, 68, 0.84) 52%, rgba(47, 74, 68, 0.35) 100%),
+    linear-gradient(95deg, rgba(9, 27, 60, 0.92) 10%, rgba(12, 56, 131, 0.84) 52%, rgba(12, 56, 131, 0.35) 100%),
     url("/shift.webp") right center/200% auto;
-  color: #F4F1EA;
+  color: #eff4ff;
   display: flex;
   align-items: center;
   padding: 28px;
@@ -544,11 +544,11 @@ input:focus {
   max-width: 68%;
 }
 .art p {
-  color: #E6ECEE;
+  color: #e0efff;
 }
 .art span {
   font-weight: 700;
-  color: #E6BE94;
+  color: #9be6ff;
   font-size: 11px;
   letter-spacing: 1.4px;
 }
@@ -627,7 +627,7 @@ dialog {
   box-shadow: var(--shadow-pop), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 dialog::backdrop {
-  background: rgba(23, 29, 32, 0.42);
+  background: rgba(8, 15, 32, 0.42);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
@@ -660,10 +660,10 @@ dialog:has(.large) {
   accent-color: var(--primary);
 }
 .toast {
-  background: rgba(35, 43, 46, 0.86);
+  background: rgba(9, 27, 60, 0.86);
   backdrop-filter: blur(16px) saturate(135%);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
-  color: #F4F1EA;
+  color: #eff4ff;
   border: 1px solid rgba(255, 255, 255, 0.14);
   position: fixed;
   bottom: 24px;
@@ -678,7 +678,7 @@ dialog:has(.large) {
 }
 [data-theme="dark"] .toast {
   background: rgba(232, 236, 236, 0.9);
-  color: #171D20;
+  color: #080f20;
   border-color: rgba(255, 255, 255, 0.45);
   box-shadow: var(--shadow-pop), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }

@@ -142,14 +142,16 @@ html:has(.companion[open]) {
 }
 .judges-cover {
   background:
-    radial-gradient(circle at 67% 0%, #36665e, transparent 65%), #143932;
+    radial-gradient(ellipse 68% 145% at 110% -18%, #6deaff, transparent 67%),
+    radial-gradient(ellipse 62% 126% at 105% 128%, #815ef6, transparent 76%),
+    linear-gradient(126deg, #051739 0%, #0b337f 53%, #006fe4);
   border-radius: 30px;
   padding: clamp(24px, 5vw, 60px);
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   gap: 36px;
   align-items: center;
-  color: #fffaf1;
+  color: #ffffff;
   box-shadow: var(--shadow-dock);
 }
 .judges-cover h1 {
@@ -160,12 +162,12 @@ html:has(.companion[open]) {
 }
 .judges-cover p {
   font-size: 17px;
-  color: #deebe5;
+  color: #e3f0ff;
   line-height: 1.55;
   max-width: 46ch;
 }
 .judges-cover small {
-  color: #ffcf88;
+  color: #a5edff;
   letter-spacing: 0.1em;
   font-weight: 700;
   font-size: 11px;
@@ -173,34 +175,35 @@ html:has(.companion[open]) {
 .judge-play {
   display: inline-flex;
   margin: 10px 0;
-  background: #ffce89;
+  background: #a5edff;
   padding: 14px 22px;
   min-height: 48px;
-  color: #173831;
+  color: #0a2548;
   font-weight: 750;
   border-radius: 40px;
   text-decoration: none;
 }
 .judge-play:hover {
-  background: #ffdbab;
+  background: #ecfbff;
 }
 .judges-cover span {
   display: block;
   font-size: 13px;
-  color: #deebe5;
+  color: #e3f0ff;
 }
 .judge-math {
   border: 1px solid #ffffff38;
   border-radius: 24px;
   padding: 24px;
-  background: #ffffff0b;
+  background: linear-gradient(130deg, #ffffff26, #ffffff05 66%), #0a235851;
+  box-shadow: inset 0 1px 1px #fff5, 0 16px 38px #00113533;
 }
 .judge-math div {
   font-weight: 650;
   margin-bottom: 20px;
 }
 .judge-math strong {
-  color: #fffaf1;
+  color: #ffffff;
   font: 600 26px var(--head);
   display: block;
   margin: 5px 0;
@@ -209,11 +212,11 @@ html:has(.companion[open]) {
   display: block;
   height: 8px;
   border-radius: 8px;
-  background: linear-gradient(90deg, #ffce89 60%, #ffffff26 60%);
+  background: linear-gradient(90deg, #a5edff 60%, #ffffff26 60%);
   margin-bottom: 16px;
 }
 .judge-math i:last-of-type {
-  background: #9bd1bb;
+  background: #8ff4e6;
 }
 .judge-math p {
   font-size: 13px;

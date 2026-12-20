@@ -81,11 +81,11 @@
   display: block;
 }
 .wl-dispatch-map .wl-stop {
-  --pin: #C07A3A;
+  --pin: #6453e2;
   --text: #FFFFFF;
 }
 .wl-dispatch-map .wl-depot {
-  --pin: #2F4A44;
+  --pin: #0061d5;
   --text: #FFFFFF;
 }
 .wl-pin span,
@@ -105,7 +105,7 @@
   width: 34px;
   height: 34px;
   border: 2px solid #FFFFFF;
-  box-shadow: 0 2px 6px rgba(35, 43, 46, 0.35);
+  box-shadow: 0 2px 6px rgba(9, 27, 60, 0.35);
   font-size: 15px;
 }
 .wl-pin span:after {
@@ -155,12 +155,12 @@
 }
 .wl-me svg {
   display: block;
-  filter: drop-shadow(0 2px 3px rgba(35, 43, 46, 0.35));
+  filter: drop-shadow(0 2px 3px rgba(9, 27, 60, 0.35));
 }
 .wl-map-key:before {
   display: inline-block;
   content: "";
-  background: #2F4A44;
+  background: #0061d5;
   width: 10px;
   height: 10px;
   border: 2px solid #FFFFFF;

@@ -1,6 +1,12 @@
 import React, { useState, useEffect } from "react";
 import {
   Layers,
+  BookOpen,
+  HeartHandshake,
+  LayoutDashboard,
+  Users,
+  ShieldCheck,
+  Smartphone,
   ArrowRight,
   UserRoundCheck,
   LogOut,
@@ -523,21 +529,27 @@ export function Gate({ children }) {
           <hr />
           <div className="portal-demo-grid">
             <a href="/demo#judges">
+              <BookOpen size={18} aria-hidden="true" />
               <span>Judge walkthrough</span> <ArrowRight size={16} />
             </a>
             <a href="/#give">
+              <HeartHandshake size={18} aria-hidden="true" />
               <span>Match a donation</span> <ArrowRight size={16} />
             </a>
             <a href="/demo">
+              <LayoutDashboard size={18} aria-hidden="true" />
               <span>Explore the judges’ demo</span> <ArrowRight size={16} />
             </a>
             <a href="/demo#relay">
+              <Users size={18} aria-hidden="true" />
               <span>Play the four-person relay</span> <ArrowRight size={16} />
             </a>
             <a href="/demo#admin">
+              <ShieldCheck size={18} aria-hidden="true" />
               <span>Preview admin dashboard</span> <ArrowRight size={16} />
             </a>
             <a href="#install">
+              <Smartphone size={18} aria-hidden="true" />
               <span>Install WarmLink on this device</span> <ArrowRight size={16} />
             </a>
           </div>
