@@ -39,7 +39,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
-          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu off -feature -Vulkan -camera-back none
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -feature -Vulkan -camera-back none
           ram-size: 3072M
           heap-size: 512M
           target: default
