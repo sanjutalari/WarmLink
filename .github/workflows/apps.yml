@@ -38,14 +38,17 @@ jobs:
         run: sudo setfacl -m u:$USER:rw /dev/kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
-          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader -feature -Vulkan -camera-back none
+          api-level: 35
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu off -feature -Vulkan -camera-back none
           ram-size: 3072M
           heap-size: 512M
-          target: google_apis
+          target: default
           arch: x86_64
           disable-animations: true
-          script: timeout 420 bash android/smoke.sh
+          script: timeout 275 bash android/smoke.sh
+      - name: Check for emulator memory pressure
+        if: failure()
+        run: sudo dmesg | grep -iE "out of memory|oom-kill|killed process|segfault" | tail -15 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -17,6 +17,7 @@ for attempt in {1..30}; do
   if adb shell dumpsys connectivity | grep 'NET_CAPABILITY_VALIDATED\|&VALIDATED' >/dev/null; then break; fi
   sleep 2
 done
+sleep 20
 adb logcat -c
 timeout 130 adb logcat -v brief ActivityManager:I AndroidRuntime:E chromium:W WebViewFactory:I ActivityTaskManager:I libc:E "*:S" > boot-log.txt 2>&1 &
 adb shell am start -W -n org.warmlink.relief/.MainActivity
@@ -25,6 +26,7 @@ adb exec-out screencap -p > launch-start.png || true
 for i in {1..24}; do
   sleep 2
   echo "Checking sign-in screen ($i)"
+  adb get-state || exit 1
   if adb logcat -b crash -d | grep -q 'Process: org.warmlink.relief'; then exit 1; fi
   adb shell uiautomator dump /sdcard/window.xml >/dev/null || continue
   adb exec-out cat /sdcard/window.xml > current.xml
