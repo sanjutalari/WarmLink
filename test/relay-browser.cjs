@@ -50,15 +50,11 @@ const { chromium } = require("playwright"),
     await Promise.all(pickups.map(([p, name]) => click(p, name)));
     await Promise.all(
       pickups.map(async ([p, name]) => {
-        await p.locator("iframe, [role=alert]").first().waitFor();
+        await p.getByText(/Destination ·/).or(p.getByRole("alert")).first().waitFor();
         if (await p.getByRole("button", { name, exact: true }).isVisible())
           await click(p, name);
-        await p.locator("iframe").waitFor();
+        await p.getByText(/Destination · Park shelter/i).first().waitFor();
       }),
-    );
-    assert.match(
-      await m.locator("iframe").getAttribute("src"),
-      /daddr=28.55,77.2/,
     );
     await click(staff, "Record 40 from partner");
     await m.getByText("Accept new route").waitFor();
@@ -66,22 +62,14 @@ const { chromium } = require("playwright"),
     await m.screenshot({ path: ".local/relay-phone.png" });
     await click(m, "Accept new route");
     await m.getByLabel("Shelter code").waitFor();
-    assert.match(
-      await m.locator("iframe").getAttribute("src"),
-      /daddr=28.57,77.22/,
-    );
+    await m.getByText(/Destination · Station shelter/i).first().waitFor();
+    await d.getByText(/Destination · Park shelter/i).first().waitFor();
     await staff.locator(".rl-desk .wl-ticket strong").nth(1).waitFor();
     await check(staff);
     const codes = await staff
       .locator(".rl-desk .wl-ticket strong")
       .allTextContents();
-    const frame = m.frameLocator("iframe").first();
-    await frame
-      .getByText(/Map data|Keyboard shortcuts|Terms/)
-      .first()
-      .waitFor({ timeout: 24000 });
-    await m.locator("iframe").screenshot({ path: ".local/relay-google.png" });
-    console.log("Embedded Google map loaded. Shared route changed.");
+    console.log("Maya rerouted to Station. Dev remains assigned to Park.");
     for (const [p, i, n, q, site] of [
       [m, 1, "Maya", 40, "Station"],
       [d, 0, "Dev", 60, "Park"],
